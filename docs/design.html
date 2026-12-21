@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="vi" class="antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Pro - Ôn thi học kỳ</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Hiệu ứng lật thẻ 3D cho Flashcard */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Hiệu ứng chuyển màn hình mượt mà */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+
+  <!-- Thanh điều hướng cố định trên cùng -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+      <!-- Logo Study Pro mới (SVG sắc nét: quyển sách mở + tia sáng/mũ tốt nghiệp tối giản) -->
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-blue-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Mũ tốt nghiệp / tia sáng tri thức phía trên -->
+            <path d="M14 4L21.5 7.5L14 11L6.5 7.5L14 4Z" fill="white" fill-opacity="0.95"/>
+            <path d="M21.5 7.5V11.5" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- Quyển sách mở phía dưới -->
+            <path d="M5.5 14.5C5.5 13.6716 6.17157 13 7 13H10.5C12.433 13 14 14.567 14 16.5V22.5C14 21.1193 12.8807 20 11.5 20H7C6.17157 20 5.5 19.3284 5.5 18.5V14.5Z" fill="white" fill-opacity="0.92"/>
+            <path d="M22.5 14.5C22.5 13.6716 21.8284 13 21 13H17.5C15.567 13 14 14.567 14 16.5V22.5C14 21.1193 15.1193 20 16.5 20H21C21.8284 20 22.5 19.3284 22.5 18.5V14.5Z" fill="white" fill-opacity="0.72"/>
+          </svg>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">Study</span>
+          <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-indigo-600 to-blue-500 text-white shadow-sm">
+            Pro
+          </span>
+        </div>
+      </button>
+
+      <!-- Nút chức năng bên phải -->
+      <div class="flex items-center gap-2">
+        <button onclick="openHistoryModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Lịch sử làm bài">
+          <i data-lucide="clock" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Lịch sử</span>
+        </button>
+
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Chuyển giao diện Sáng/Tối" title="Chuyển Sáng/Tối">
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+          <i data-lucide="moon" class="w-5 h-5 block dark:hidden text-indigo-600"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main id="app" class="max-w-3xl mx-auto px-4 py-6 pb-20"></main>
+
+  <!-- Modal Lịch sử điểm -->
+  <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onclick="if(event.target === this) closeHistoryModal()">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[85vh] animate-fade-in">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <i data-lucide="history" class="w-4 h-4"></i>
+          </span>
+          <h2 class="font-bold text-lg">Lịch sử làm bài</h2>
+        </div>
+        <button onclick="closeHistoryModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="historyList" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+      <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex items-center justify-between">
+        <div id="clearHistoryControls" class="flex items-center gap-2">
+          <button onclick="askClearHistory()" class="text-sm font-medium text-rose-600 dark:text-rose-400 hover:underline">Xóa lịch sử</button>
+        </div>
+        <button onclick="closeHistoryModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-semibold hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU MẪU (3 MÔN HỌC, MỖI MÔN 2 CHỦ ĐỀ)
+    // =========================================================================
+    const SUBJECTS_DATA = [
+      {
+        id: 'triet-hoc',
+        name: 'Triết học Mác - Lênin',
+        shortDesc: 'Vấn đề cơ bản của triết học, vật chất, ý thức và phép biện chứng duy vật.',
+        badge: 'Đại cương',
+        topics: [
+          {
+            id: 'th-c1',
+            title: 'Chương 1: Khái luận về Triết học',
+            theory: [
+              {
+                heading: 'Nguồn gốc của Triết học',
+                content: 'Triết học ra đời vào khoảng thế kỷ VIII – VI TCN tại các trung tâm văn minh cổ đại (Ấn Độ, Trung Quốc, Hy Lạp) từ 2 nguồn gốc: nguồn gốc nhận thức (tư duy trừu tượng phát triển) và nguồn gốc xã hội (phân công lao động trí óc và chân tay, xã hội có giai cấp).'
+              },
+              {
+                heading: 'Vấn đề cơ bản của Triết học',
+                content: 'Là mối quan hệ giữa tư duy và tồn tại (hay vật chất và ý thức). Gồm 2 mặt: Mặt thứ nhất (Bản thể luận) hỏi cái nào có trước, cái nào quyết định; Mặt thứ hai (Nhận thức luận) hỏi con người có khả năng nhận thức thế giới hay không.'
+              },
+              {
+                heading: 'Chủ nghĩa duy vật & Chủ nghĩa duy tâm',
+                content: 'Chủ nghĩa duy vật khẳng định vật chất có trước, quyết định ý thức. Chủ nghĩa duy tâm khẳng định ý thức, tinh thần có trước và quyết định vật chất.'
+              }
+            ],
+            questions: [
+              {
+                id: 'th_c1_1',
+                question: 'Vấn đề cơ bản của triết học gồm mấy mặt?',
+                options: ['1 mặt', '2 mặt', '3 mặt', '4 mặt'],
+                correctIndex: 1,
+                explanation: 'Theo Ph. Ăngghen, vấn đề cơ bản của triết học gồm 2 mặt: mặt thứ nhất (bản thể luận) và mặt thứ hai (nhận thức luận).'
+              },
+              {
+                id: 'th_c1_2',
+                question: 'Trường phái nào khẳng định vật chất có trước, ý thức có sau và vật chất quyết định ý thức?',
+                options: ['Chủ nghĩa duy vật', 'Chủ nghĩa duy tâm chủ quan', 'Chủ nghĩa duy tâm khách quan', 'Thuyết nhị nguyên'],
+                correctIndex: 0,
+                explanation: 'Chủ nghĩa duy vật coi vật chất là tính thứ nhất, ý thức là tính thứ hai và do vật chất quyết định.'
+              },
+              {
+                id: 'th_c1_3',
+                question: 'Mặt thứ hai của vấn đề cơ bản của triết học trả lời câu hỏi nào?',
+                options: [
+                  'Vật chất hay ý thức có trước?',
+                  'Con người có khả năng nhận thức được thế giới hay không?',
+                  'Thế giới vận động theo quy luật nào?',
+                  'Bản chất của xã hội loài người là gì?'
+                ],
+                correctIndex: 1,
+                explanation: 'Mặt thứ hai là mặt nhận thức luận, giải quyết câu hỏi con người có thể nhận thức được thế giới hay không.'
+              },
+              {
+                id: 'th_c1_4',
+                question: 'Hình thức phát triển cao nhất của chủ nghĩa duy vật trong lịch sử là gì?',
+                options: [
+                  'Chủ nghĩa duy vật chất phác',
+                  'Chủ nghĩa duy vật siêu hình',
+                  'Chủ nghĩa duy vật biện chứng',
+                  'Chủ nghĩa duy vật tự phát'
+                ],
+                correctIndex: 2,
+                explanation: 'Chủ nghĩa duy vật biện chứng do C. Mác và Ph. Ăngghen xây dựng là hình thức phát triển cao nhất của chủ nghĩa duy vật.'
+              }
+            ]
+          },
+          {
+            id: 'th-c2',
+            title: 'Chương 2: Vật chất, Ý thức & Phép biện chứng',
+            theory: [
+              {
+                heading: 'Định nghĩa vật chất của V.I. Lênin',
+                content: 'Vật chất là một phạm trù triết học dùng để chỉ thực tại khách quan được đem lại cho con người trong cảm giác, được cảm giác của chúng ta chép lại, chụp lại, phản ánh, và tồn tại không lệ thuộc vào cảm giác.'
+              },
+              {
+                heading: 'Thuộc tính cơ bản nhất của vật chất',
+                content: 'Thuộc tính cơ bản nhất để phân biệt vật chất với ý thức là "tồn tại khách quan" (tồn tại độc lập, không phụ thuộc vào ý thức con người).'
+              },
+              {
+                heading: 'Ba quy luật cơ bản của phép biện chứng duy vật',
+                content: '1) Quy luật Lượng - Chất (cách thức vận động); 2) Quy luật Mâu thuẫn (nguồn gốc, động lực vận động); 3) Quy luật Phủ định của phủ định (khuynh hướng phát triển theo đường xoáy ốc).'
+              }
+            ],
+            questions: [
+              {
+                id: 'th_c2_1',
+                question: 'Theo định nghĩa của V.I. Lênin, thuộc tính cơ bản nhất của vật chất là gì?',
+                options: ['Có khối lượng và năng lượng', 'Tồn tại khách quan', 'Có thể nhìn thấy bằng mắt thường', 'Không bao giờ biến đổi'],
+                correctIndex: 1,
+                explanation: 'Thực tại khách quan (tồn tại khách quan, không lệ thuộc vào cảm giác) là thuộc tính chung nhất, cơ bản nhất của mọi dạng vật chất.'
+              },
+              {
+                id: 'th_c2_2',
+                question: 'Quy luật nào chỉ ra nguồn gốc, động lực cơ bản của sự vận động và phát triển?',
+                options: [
+                  'Quy luật Lượng - Chất',
+                  'Quy luật Thống nhất và đấu tranh của các mặt đối lập (Mâu thuẫn)',
+                  'Quy luật Phủ định của phủ định',
+                  'Quy luật Quan hệ sản xuất phù hợp với lực lượng sản xuất'
+                ],
+                correctIndex: 1,
+                explanation: 'Quy luật mâu thuẫn là hạt nhân của phép biện chứng, chỉ ra nguồn gốc và động lực bên trong của mọi sự phát triển.'
+              },
+              {
+                id: 'th_c2_3',
+                question: 'Phương thức tồn tại của vật chất theo quan điểm duy vật biện chứng là gì?',
+                options: ['Đứng im tuyệt đối', 'Vận động', 'Ý thức', 'Không gian trống rỗng'],
+                correctIndex: 1,
+                explanation: 'Vận động là phương thức tồn tại của vật chất, là thuộc tính cố hữu của vật chất; không có vật chất không vận động.'
+              },
+              {
+                id: 'th_c2_4',
+                question: 'Khuynh hướng phát triển của sự vật theo quy luật phủ định của phủ định có hình dạng như thế nào?',
+                options: ['Đường thẳng đi lên', 'Vòng tròn khép kín', 'Đường xoáy ốc', 'Đường gấp khúc ngẫu nhiên'],
+                correctIndex: 2,
+                explanation: 'Sự phát triển diễn ra theo đường xoáy ốc: dường như quay lại cái cũ nhưng trên cơ sở cao hơn.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mang-may-tinh',
+        name: 'Mạng máy tính',
+        shortDesc: 'Mô hình OSI, bộ giao thức TCP/IP, địa chỉ IP và các giao thức tầng ứng dụng.',
+        badge: 'Chuyên ngành',
+        topics: [
+          {
+            id: 'mmt-c1',
+            title: 'Chương 1: Mô hình OSI & TCP/IP',
+            theory: [
+              {
+                heading: '7 tầng của mô hình OSI',
+                content: 'Từ dưới lên trên (1 -> 7): 1. Physical (Vật lý), 2. Data Link (Liên kết dữ liệu), 3. Network (Mạng), 4. Transport (Giao vận), 5. Session (Phiên), 6. Presentation (Trình diễn), 7. Application (Ứng dụng).'
+              },
+              {
+                heading: 'Đơn vị dữ liệu (PDU) tại các tầng',
+                content: 'Tầng 1: Bit | Tầng 2: Frame (Khung) | Tầng 3: Packet (Gói tin) | Tầng 4: Segment (TCP) hoặc Datagram (UDP).'
+              },
+              {
+                heading: 'Thiết bị mạng tương ứng với các tầng',
+                content: 'Hub / Repeater hoạt động ở Tầng 1 (Physical). Switch / Bridge ở Tầng 2 (Data Link, dùng địa chỉ MAC). Router ở Tầng 3 (Network, dùng địa chỉ IP).'
+              }
+            ],
+            questions: [
+              {
+                id: 'mmt_c1_1',
+                question: 'Thiết bị Router hoạt động chủ yếu ở tầng nào trong mô hình OSI?',
+                options: ['Tầng 1 - Physical', 'Tầng 2 - Data Link', 'Tầng 3 - Network', 'Tầng 4 - Transport'],
+                correctIndex: 2,
+                explanation: 'Router thực hiện định tuyến gói tin dựa trên địa chỉ IP, thuộc Tầng 3 (Network).'
+              },
+              {
+                id: 'mmt_c1_2',
+                question: 'Đơn vị dữ liệu (PDU) ở tầng Data Link (Tầng 2) được gọi là gì?',
+                options: ['Bit', 'Frame', 'Packet', 'Segment'],
+                correctIndex: 1,
+                explanation: 'Tầng 2 đóng gói dữ liệu thành Frame (Khung) kèm địa chỉ MAC nguồn và đích.'
+              },
+              {
+                id: 'mmt_c1_3',
+                question: 'Mô hình TCP/IP chuẩn thường được chia thành mấy tầng?',
+                options: ['4 tầng', '5 tầng', '6 tầng', '7 tầng'],
+                correctIndex: 0,
+                explanation: 'Mô hình TCP/IP kinh điển gồm 4 tầng: Network Access (Link), Internet, Transport và Application.'
+              },
+              {
+                id: 'mmt_c1_4',
+                question: 'Thiết bị Switch sử dụng loại địa chỉ nào để chuyển tiếp khung dữ liệu?',
+                options: ['Địa chỉ IP', 'Địa chỉ MAC', 'Số hiệu cổng (Port)', 'Tên miền (Domain)'],
+                correctIndex: 1,
+                explanation: 'Switch hoạt động ở Tầng 2 nên dựa vào bảng địa chỉ MAC (MAC Address Table) để chuyển tiếp Frame.'
+              }
+            ]
+          },
+          {
+            id: 'mmt-c2',
+            title: 'Chương 2: Giao thức TCP, UDP & HTTP',
+            theory: [
+              {
+                heading: 'So sánh TCP và UDP',
+                content: 'TCP hướng kết nối (bắt tay 3 bước), truyền tin cậy, kiểm soát luồng và tắc nghẽn nhưng chậm hơn. UDP phi kết nối, không đảm bảo độ tin cậy nhưng nhanh, phù hợp gọi video, game online, DNS.'
+              },
+              {
+                heading: 'Bắt tay 3 bước (3-way Handshake) của TCP',
+                content: 'Bước 1: Client gửi SYN -> Bước 2: Server trả về SYN-ACK -> Bước 3: Client gửi ACK để thiết lập kết nối.'
+              },
+              {
+                heading: 'Các cổng (Port) phổ biến cần nhớ',
+                content: 'HTTP: 80 | HTTPS: 443 | DNS: 53 | SSH: 22 | FTP: 21 | SMTP: 25.'
+              }
+            ],
+            questions: [
+              {
+                id: 'mmt_c2_1',
+                question: 'Giao thức HTTPS sử dụng cổng (Port) mặc định nào?',
+                options: ['80', '443', '22', '53'],
+                correctIndex: 1,
+                explanation: 'HTTP dùng cổng 80, còn HTTPS (có mã hóa SSL/TLS) dùng cổng mặc định là 443.'
+              },
+              {
+                id: 'mmt_c2_2',
+                question: 'Trình tự đúng của quá trình bắt tay 3 bước trong TCP là gì?',
+                options: [
+                  'SYN -> ACK -> SYN-ACK',
+                  'SYN -> SYN-ACK -> ACK',
+                  'ACK -> SYN -> FIN',
+                  'SYN-ACK -> SYN -> ACK'
+                ],
+                correctIndex: 1,
+                explanation: 'Client khởi tạo bằng SYN, Server xác nhận bằng SYN-ACK, và Client hoàn tất bằng ACK.'
+              },
+              {
+                id: 'mmt_c2_3',
+                question: 'Ứng dụng nào sau đây thường ưu tiên sử dụng giao thức UDP?',
+                options: ['Truyền file FTP', 'Gửi email SMTP', 'Gọi thoại/Video trực tuyến (VoIP)', 'Truy cập web HTTPS'],
+                correctIndex: 2,
+                explanation: 'VoIP/Video call ưu tiên độ trễ thấp (thời gian thực) hơn là truyền lại từng gói tin bị mất nên dùng UDP.'
+              },
+              {
+                id: 'mmt_c2_4',
+                question: 'Giao thức DNS có chức năng chính là gì?',
+                options: [
+                  'Cấp phát địa chỉ IP động',
+                  'Phân giải tên miền thành địa chỉ IP',
+                  'Mã hóa dữ liệu truyền trên mạng',
+                  'Định tuyến gói tin giữa các mạng'
+                ],
+                correctIndex: 1,
+                explanation: 'DNS (Domain Name System) giúp dịch tên miền dễ nhớ (vd: google.com) sang địa chỉ IP.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'co-so-du-lieu',
+        name: 'Cơ sở dữ liệu',
+        shortDesc: 'Mô hình quan hệ, chuẩn hóa dữ liệu (1NF-3NF) và ngôn ngữ truy vấn SQL.',
+        badge: 'Chuyên ngành',
+        topics: [
+          {
+            id: 'csdl-c1',
+            title: 'Chương 1: Mô hình quan hệ & Khóa',
+            theory: [
+              {
+                heading: 'Khóa chính (Primary Key)',
+                content: 'Là thuộc tính (hoặc tập thuộc tính) dùng để phân biệt duy nhất mỗi bộ (hàng) trong bảng. Giá trị khóa chính không được trùng lặp và không được mang giá trị NULL.'
+              },
+              {
+                heading: 'Khóa ngoại (Foreign Key)',
+                content: 'Là thuộc tính trong bảng này tham chiếu tới khóa chính của bảng khác, giúp đảm bảo tính toàn vẹn tham chiếu giữa các bảng.'
+              },
+              {
+                heading: 'Các dạng chuẩn cơ bản (1NF, 2NF, 3NF)',
+                content: '1NF: Mọi thuộc tính đều chứa giá trị nguyên tố (đơn trị). 2NF: Đạt 1NF và không có phụ thuộc hàm bộ phận vào khóa chính. 3NF: Đạt 2NF và không có phụ thuộc bắc cầu.'
+              }
+            ],
+            questions: [
+              {
+                id: 'csdl_c1_1',
+                question: 'Đặc điểm nào sau đây ĐÚNG với Khóa chính (Primary Key)?',
+                options: [
+                  'Có thể chứa giá trị NULL',
+                  'Giá trị phải duy nhất và không được NULL',
+                  'Một bảng có thể có nhiều khóa chính khác nhau',
+                  'Chỉ được phép gồm đúng 1 cột duy nhất'
+                ],
+                correctIndex: 1,
+                explanation: 'Khóa chính bắt buộc phải duy nhất (Unique) và khác rỗng (NOT NULL). Một bảng chỉ có 1 khóa chính (có thể gồm nhiều cột ghép lại).'
+              },
+              {
+                id: 'csdl_c1_2',
+                question: 'Một bảng đạt dạng chuẩn 1 (1NF) khi nào?',
+                options: [
+                  'Không có phụ thuộc bắc cầu',
+                  'Mọi giá trị trong các ô đều là giá trị nguyên tố (không đa trị)',
+                  'Có ít nhất một khóa ngoại',
+                  'Mọi cột đều là kiểu số nguyên'
+                ],
+                correctIndex: 1,
+                explanation: 'Điều kiện của 1NF là mỗi thuộc tính chỉ chứa giá trị đơn (nguyên tố), không chứa danh sách hay nhóm lặp.'
+              },
+              {
+                id: 'csdl_c1_3',
+                question: 'Khóa ngoại (Foreign Key) dùng để làm gì?',
+                options: [
+                  'Tăng tốc độ sắp xếp dữ liệu',
+                  'Liên kết dữ liệu và đảm bảo toàn vẹn tham chiếu giữa các bảng',
+                  'Mã hóa mật khẩu người dùng',
+                  'Xóa tự động các hàng trùng lặp'
+                ],
+                correctIndex: 1,
+                explanation: 'Khóa ngoại tạo mối liên kết giữa 2 bảng và ngăn việc nhập giá trị không tồn tại ở bảng tham chiếu.'
+              },
+              {
+                id: 'csdl_c1_4',
+                question: 'Dạng chuẩn 3 (3NF) yêu cầu bảng đạt 2NF và loại bỏ loại phụ thuộc nào?',
+                options: ['Phụ thuộc đầy đủ', 'Phụ thuộc bắc cầu', 'Phụ thuộc đa trị', 'Phụ thuộc khóa ngoại'],
+                correctIndex: 1,
+                explanation: '3NF loại bỏ phụ thuộc bắc cầu (thuộc tính không khóa phụ thuộc vào một thuộc tính không khóa khác).'
+              }
+            ]
+          },
+          {
+            id: 'csdl-c2',
+            title: 'Chương 2: Truy vấn SQL cơ bản',
+            theory: [
+              {
+                heading: 'Thứ tự thực thi của câu lệnh SELECT',
+                content: 'Mặc dù viết SELECT trước, nhưng hệ quản trị CSDL thực thi theo thứ tự: FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT.'
+              },
+              {
+                heading: 'Phân biệt WHERE và HAVING',
+                content: 'WHERE dùng để lọc từng dòng dữ liệu TRƯỚC khi gom nhóm (GROUP BY). HAVING dùng để lọc các nhóm SAU khi đã gom nhóm (thường dùng với hàm COUNT, SUM, AVG...).'
+              },
+              {
+                heading: 'Các lệnh DDL và DML thường gặp',
+                content: 'DDL (Định nghĩa cấu trúc): CREATE, ALTER, DROP. DML (Thao tác dữ liệu): SELECT, INSERT, UPDATE, DELETE.'
+              }
+            ],
+            questions: [
+              {
+                id: 'csdl_c2_1',
+                question: 'Mệnh đề nào dùng để lọc điều kiện trên các hàm tổng hợp (như COUNT, SUM) sau khi dùng GROUP BY?',
+                options: ['WHERE', 'HAVING', 'ORDER BY', 'DISTINCT'],
+                correctIndex: 1,
+                explanation: 'HAVING được dùng để lọc kết quả sau bước GROUP BY, nơi các hàm tổng hợp như COUNT(), SUM() được tính toán.'
+              },
+              {
+                id: 'csdl_c2_2',
+                question: 'Từ khóa nào dùng để loại bỏ các dòng kết quả trùng lặp trong câu lệnh SELECT?',
+                options: ['UNIQUE', 'DISTINCT', 'DIFFERENT', 'ONLY'],
+                correctIndex: 1,
+                explanation: 'SELECT DISTINCT giúp trả về các giá trị khác nhau, loại bỏ các bản ghi trùng lặp.'
+              },
+              {
+                id: 'csdl_c2_3',
+                question: 'Trong SQL, lệnh nào sau đây thuộc nhóm DDL (Data Definition Language)?',
+                options: ['INSERT', 'UPDATE', 'CREATE TABLE', 'DELETE'],
+                correctIndex: 2,
+                explanation: 'CREATE TABLE định nghĩa cấu trúc bảng nên thuộc nhóm DDL; INSERT, UPDATE, DELETE thuộc nhóm DML.'
+              },
+              {
+                id: 'csdl_c2_4',
+                question: 'Phép nối nào trả về TẤT CẢ các bản ghi của bảng bên trái và các bản ghi khớp từ bảng bên phải?',
+                options: ['INNER JOIN', 'LEFT JOIN', 'RIGHT JOIN', 'CROSS JOIN'],
+                correctIndex: 1,
+                explanation: 'LEFT JOIN (hay LEFT OUTER JOIN) giữ lại toàn bộ hàng của bảng trái; nếu bảng phải không khớp sẽ điền NULL.'
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. QUẢN LÝ TRẠNG THÁI & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      THEME: 'studypro_theme',
+      HISTORY: 'studypro_history',
+      WRONG: 'studypro_wrong_questions'
+    };
+
+    let state = {
+      view: 'home', // 'home' | 'subject' | 'theory' | 'quiz-setup' | 'quiz' | 'result'
+      subjectId: null,
+      topicId: null,
+      isWrongReview: false,
+
+      // Lý thuyết
+      theoryMode: 'accordion', // 'accordion' | 'flashcard'
+      openAccordionIndex: 0,
+      flashcardIndex: 0,
+      isCardFlipped: false,
+
+      // Trắc nghiệm
+      quizMode: 'practice', // 'practice' | 'exam'
+      shuffleEnabled: true,
+      quizQuestions: [],
+      currentQIndex: 0,
+      userAnswers: {},
+      timerSeconds: 0,
+      timerInterval: null,
+      lastResult: null,
+      showReviewDetail: false
+    };
+
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY)) || []; }
+      catch { return []; }
+    }
+    function saveHistory(entry) {
+      const history = getHistory();
+      history.unshift(entry);
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history.slice(0, 50)));
+    }
+    function getWrongMap() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.WRONG)) || {}; }
+      catch { return {}; }
+    }
+    function updateWrongQuestions(subjectId, wrongIds, correctIds) {
+      const map = getWrongMap();
+      const current = new Set(map[subjectId] || []);
+      wrongIds.forEach(id => current.add(id));
+      correctIds.forEach(id => current.delete(id));
+      map[subjectId] = Array.from(current);
+      localStorage.setItem(STORAGE_KEYS.WRONG, JSON.stringify(map));
+    }
+
+    // =========================================================================
+    // 3. TIỆN ÍCH (THEME, SHUFFLE, FORMAT, TOAST)
+    // =========================================================================
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function formatDate(isoStr) {
+      const d = new Date(isoStr);
+      return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' - ' +
+             d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('opacity-0'), 2200);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function getCurrentSubject() {
+      return SUBJECTS_DATA.find(s => s.id === state.subjectId);
+    }
+
+    function getCurrentTopic() {
+      const sub = getCurrentSubject();
+      return sub ? sub.topics.find(t => t.id === state.topicId) : null;
+    }
+
+    // =========================================================================
+    // 4. ĐIỀU HƯỚNG & RENDER
+    // =========================================================================
+    function navigate(view, params = {}) {
+      stopTimer();
+      state.view = view;
+      if (params.subjectId !== undefined) state.subjectId = params.subjectId;
+      if (params.topicId !== undefined) state.topicId = params.topicId;
+      if (params.isWrongReview !== undefined) state.isWrongReview = params.isWrongReview;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      switch (state.view) {
+        case 'home': app.innerHTML = renderHome(); break;
+        case 'subject': app.innerHTML = renderSubject(); break;
+        case 'theory': app.innerHTML = renderTheory(); break;
+        case 'quiz-setup': app.innerHTML = renderQuizSetup(); break;
+        case 'quiz': app.innerHTML = renderQuiz(); break;
+        case 'result': app.innerHTML = renderResult(); break;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // --- MÀN HÌNH 1: TRANG CHỦ ---
+    function renderHome() {
+      const history = getHistory();
+      const wrongMap = getWrongMap();
+
+      const cardsHtml = SUBJECTS_DATA.map(sub => {
+        const totalQuestions = sub.topics.reduce((sum, t) => sum + t.questions.length, 0);
+        const latest = history.find(h => h.subjectId === sub.id);
+        const wrongCount = (wrongMap[sub.id] || []).length;
+
+        return `
+          <div onclick="navigate('subject', { subjectId: '${sub.id}', isWrongReview: false })"
+               class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-400 dark:hover:border-indigo-500 transition-all active:scale-[0.99]">
+            <div class="flex items-start justify-between gap-3 mb-2.5">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+                ${sub.badge}
+              </span>
+              ${latest ? `
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400">
+                  Gần nhất: ${latest.score}/${latest.total}
+                </span>
+              ` : `
+                <span class="text-xs font-medium text-slate-400 dark:text-slate-500">Chưa làm bài</span>
+              `}
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              ${sub.name}
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+              ${sub.shortDesc}
+            </p>
+
+            <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span>${sub.topics.length} chủ đề</span>
+                <span>•</span>
+                <span>${totalQuestions} câu hỏi</span>
+                ${wrongCount > 0 ? `<span class="text-amber-600 dark:text-amber-400 font-semibold">• ${wrongCount} câu sai</span>` : ''}
+              </div>
+              <span class="text-indigo-600 dark:text-indigo-400 font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform shrink-0">
+                Vào ôn
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="animate-fade-in space-y-6">
+          <div class="space-y-1.5">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Chọn môn ôn thi</h1>
+            <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400">Ôn nhanh lý thuyết và luyện trắc nghiệm ngay trên điện thoại.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-4">
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MÀN HÌNH 2: MÔN HỌC (CHỌN CHỦ ĐỀ) ---
+    function renderSubject() {
+      const sub = getCurrentSubject();
+      if (!sub) return navigate('home');
+
+      const wrongIds = getWrongMap()[sub.id] || [];
+
+      const wrongBanner = wrongIds.length > 0 ? `
+        <div class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-2xl p-4 sm:p-5 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+              <i data-lucide="alert-circle" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-base">Ôn lại các câu hay sai (${wrongIds.length} câu)</h3>
+              <p class="text-xs sm:text-sm text-amber-50">Tập trung làm lại những câu bạn từng chọn nhầm để nhớ lâu hơn.</p>
+            </div>
+          </div>
+          <button onclick="startWrongReview()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white text-orange-600 font-bold text-sm hover:bg-amber-50 active:scale-95 transition-all shrink-0 shadow-sm">
+            Ôn ngay
+          </button>
+        </div>
+      ` : '';
+
+      const topicsHtml = sub.topics.map(topic => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">${topic.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              ${topic.theory.length} mục lý thuyết • ${topic.questions.length} câu trắc nghiệm
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="openTheory('${topic.id}')"
+                    class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-colors active:scale-[0.98]">
+              <i data-lucide="book-open" class="w-4 h-4 text-indigo-500"></i>
+              Học lý thuyết
+            </button>
+            <button onclick="openQuizSetup('${topic.id}')"
+                    class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors active:scale-[0.98]">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              Làm trắc nghiệm
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="animate-fade-in space-y-5">
+          <button onclick="navigate('home')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            Danh sách môn học
+          </button>
+
+          <div>
+            <h1 class="text-2xl font-extrabold tracking-tight">${sub.name}</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">${sub.shortDesc}</p>
+          </div>
+
+          ${wrongBanner}
+
+          <div class="space-y-4">
+            ${topicsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MÀN HÌNH 3: HỌC LÝ THUYẾT ---
+    function openTheory(topicId) {
+      state.topicId = topicId;
+      state.theoryMode = 'accordion';
+      state.openAccordionIndex = 0;
+      state.flashcardIndex = 0;
+      state.isCardFlipped = false;
+      navigate('theory');
+    }
+
+    function setTheoryMode(mode) {
+      state.theoryMode = mode;
+      state.isCardFlipped = false;
+      render();
+    }
+
+    function toggleAccordion(idx) {
+      state.openAccordionIndex = state.openAccordionIndex === idx ? -1 : idx;
+      render();
+    }
+
+    function flipFlashcard() {
+      state.isCardFlipped = !state.isCardFlipped;
+      render();
+    }
+
+    function moveFlashcard(delta) {
+      const topic = getCurrentTopic();
+      const len = topic.theory.length;
+      state.flashcardIndex = (state.flashcardIndex + delta + len) % len;
+      state.isCardFlipped = false;
+      render();
+    }
+
+    function renderTheory() {
+      const topic = getCurrentTopic();
+      if (!topic) return navigate('subject');
+
+      let contentHtml = '';
+      if (state.theoryMode === 'accordion') {
+        contentHtml = `
+          <div class="space-y-3">
+            ${topic.theory.map((item, idx) => {
+              const isOpen = state.openAccordionIndex === idx;
+              return `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-sm">
+                  <button onclick="toggleAccordion(${idx})" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <span class="flex items-center gap-3">
+                      <span class="w-6 h-6 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <span>${item.heading}</span>
+                    </span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i>
+                  </button>
+                  ${isOpen ? `
+                    <div class="px-5 pb-5 pt-2 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800/80">
+                      ${item.content}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        const card = topic.theory[state.flashcardIndex];
+        contentHtml = `
+          <div class="space-y-5">
+            <div class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer" onclick="flipFlashcard()">
+              <div class="relative w-full h-full transition-transform duration-500 transform-style-3d ${state.isCardFlipped ? 'rotate-y-180' : ''}">
+                <!-- Mặt trước -->
+                <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 rounded-3xl border-2 border-indigo-100 dark:border-indigo-900/60 shadow-md p-6 flex flex-col items-center justify-center text-center">
+                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-500 mb-3">Khái niệm ${state.flashcardIndex + 1} / ${topic.theory.length}</span>
+                  <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">${card.heading}</h3>
+                  <span class="mt-6 text-xs text-slate-400 dark:text-slate-500">Chạm để lật xem nội dung</span>
+                </div>
+                <!-- Mặt sau -->
+                <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-600 to-blue-600 dark:from-indigo-800 dark:to-blue-900 rounded-3xl shadow-md p-6 flex flex-col items-center justify-center text-center text-white">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-indigo-200 mb-3">Nội dung ghi nhớ</span>
+                  <p class="text-sm sm:text-base leading-relaxed font-medium">${card.content}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <button onclick="moveFlashcard(-1)" class="flex-1 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all">
+                ← Thẻ trước
+              </button>
+              <button onclick="flipFlashcard()" class="px-5 py-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 font-semibold text-sm hover:bg-indigo-100 dark:hover:bg-indigo-900/60 active:scale-95 transition-all">
+                Lật thẻ
+              </button>
+              <button onclick="moveFlashcard(1)" class="flex-1 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all">
+                Thẻ sau →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="animate-fade-in space-y-5">
+          <div class="flex items-center justify-between">
+            <button onclick="navigate('subject')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              Quay lại
+            </button>
+            <button onclick="openQuizSetup('${topic.id}')" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+              Làm trắc nghiệm →
+            </button>
+          </div>
+
+          <h1 class="text-xl sm:text-2xl font-extrabold">${topic.title}</h1>
+
+          <!-- Chuyển đổi chế độ học -->
+          <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/80">
+            <button onclick="setTheoryMode('accordion')" class="py-2 rounded-lg text-sm font-semibold transition-all ${state.theoryMode === 'accordion' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">
+              Mục thu gọn
+            </button>
+            <button onclick="setTheoryMode('flashcard')" class="py-2 rounded-lg text-sm font-semibold transition-all ${state.theoryMode === 'flashcard' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">
+              Thẻ lật (Flashcard)
+            </button>
+          </div>
+
+          ${contentHtml}
+        </div>
+      `;
+    }
+
+    // --- MÀN HÌNH 4A: CHỌN CHẾ ĐỘ LÀM BÀI ---
+    function openQuizSetup(topicId) {
+      state.topicId = topicId;
+      state.isWrongReview = false;
+      navigate('quiz-setup');
+    }
+
+    function toggleShuffleOption() {
+      state.shuffleEnabled = !state.shuffleEnabled;
+      render();
+    }
+
+    function startWrongReview() {
+      const sub = getCurrentSubject();
+      const wrongIds = getWrongMap()[sub.id] || [];
+      const allQs = sub.topics.flatMap(t => t.questions);
+      const filtered = allQs.filter(q => wrongIds.includes(q.id));
+      if (filtered.length === 0) {
+        showToast('Bạn không còn câu sai nào ở môn này!');
+        return;
+      }
+      state.isWrongReview = true;
+      state.topicId = null;
+      startQuiz('practice', filtered);
+    }
+
+    function renderQuizSetup() {
+      const topic = getCurrentTopic();
+      if (!topic) return navigate('subject');
+
+      return `
+        <div class="animate-fade-in space-y-6">
+          <button onclick="navigate('subject')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            Quay lại chủ đề
+          </button>
+
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Chọn chế độ làm bài</span>
+            <h1 class="text-2xl font-extrabold mt-1">${topic.title}</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Gồm ${topic.questions.length} câu hỏi trắc nghiệm.</p>
+          </div>
+
+          <!-- Tùy chọn trộn câu hỏi & đáp án -->
+          <div onclick="toggleShuffleOption()" class="cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <i data-lucide="shuffle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="font-bold text-sm">Trộn câu hỏi & đáp án</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Tránh học vẹt theo vị trí A, B, C, D</div>
+              </div>
+            </div>
+            <div class="w-11 h-6 rounded-full transition-colors p-0.5 ${state.shuffleEnabled ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'}">
+              <div class="w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${state.shuffleEnabled ? 'translate-x-5' : 'translate-x-0'}"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Chế độ Ôn luyện -->
+            <button onclick="startQuiz('practice')" class="text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm transition-all active:scale-[0.98] space-y-2.5">
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-bold text-lg">Chế độ Ôn luyện</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Chọn đáp án xong hiện ngay đúng/sai kèm giải thích chi tiết. Không giới hạn thời gian.</p>
+            </button>
+
+            <!-- Chế độ Thi thử -->
+            <button onclick="startQuiz('exam')" class="text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm transition-all active:scale-[0.98] space-y-2.5">
+              <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <i data-lucide="timer" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-bold text-lg">Chế độ Thi thử</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Có đồng hồ đếm ngược (${topic.questions.length} phút). Nộp bài mới chấm điểm và lưu kết quả.</p>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MÀN HÌNH 4B: LÀM TRẮC NGHIỆM ---
+    function startQuiz(mode, customQuestions = null) {
+      const sourceQuestions = customQuestions || getCurrentTopic().questions;
+      state.quizMode = mode;
+      state.currentQIndex = 0;
+      state.userAnswers = {};
+      state.showReviewDetail = false;
+
+      const ordered = state.shuffleEnabled ? shuffleArray(sourceQuestions) : [...sourceQuestions];
+      state.quizQuestions = ordered.map(q => {
+        const correctText = q.options[q.correctIndex];
+        return {
+          ...q,
+          shuffledOptions: state.shuffleEnabled ? shuffleArray(q.options) : [...q.options],
+          correctText
+        };
+      });
+
+      state.view = 'quiz';
+      render();
+
+      if (mode === 'exam') {
+        state.timerSeconds = state.quizQuestions.length * 60;
+        updateTimerUI();
+        state.timerInterval = setInterval(() => {
+          state.timerSeconds--;
+          updateTimerUI();
+          if (state.timerSeconds <= 0) {
+            stopTimer();
+            showToast('Hết giờ làm bài! Hệ thống tự động nộp bài.');
+            finishQuiz();
+          }
+        }, 1000);
+      }
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById('quizTimer');
+      if (el) el.textContent = formatTime(state.timerSeconds);
+    }
+
+    function selectAnswer(optionText) {
+      const q = state.quizQuestions[state.currentQIndex];
+      if (state.quizMode === 'practice' && state.userAnswers[q.id] !== undefined) return;
+      state.userAnswers[q.id] = optionText;
+      render();
+    }
+
+    function nextQuestion() {
+      if (state.currentQIndex < state.quizQuestions.length - 1) {
+        state.currentQIndex++;
+        render();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function prevQuestion() {
+      if (state.currentQIndex > 0) {
+        state.currentQIndex--;
+        render();
+      }
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      const sub = getCurrentSubject();
+      const topic = getCurrentTopic();
+      let score = 0;
+      const wrongIds = [];
+      const correctIds = [];
+
+      state.quizQuestions.forEach(q => {
+        if (state.userAnswers[q.id] === q.correctText) {
+          score++;
+          correctIds.push(q.id);
+        } else {
+          wrongIds.push(q.id);
+        }
+      });
+
+      updateWrongQuestions(sub.id, wrongIds, correctIds);
+      saveHistory({
+        subjectId: sub.id,
+        subjectName: sub.name,
+        topicTitle: state.isWrongReview ? 'Ôn lại các câu hay sai' : topic.title,
+        mode: state.quizMode === 'exam' ? 'Thi thử' : 'Ôn luyện',
+        score,
+        total: state.quizQuestions.length,
+        timestamp: new Date().toISOString()
+      });
+
+      state.lastResult = {
+        score,
+        total: state.quizQuestions.length,
+        wrongCount: wrongIds.length,
+        questions: [...state.quizQuestions],
+        answers: { ...state.userAnswers }
+      };
+      state.view = 'result';
+      render();
+    }
+
+    function renderQuiz() {
+      const q = state.quizQuestions[state.currentQIndex];
+      const total = state.quizQuestions.length;
+      const progress = Math.round(((state.currentQIndex + 1) / total) * 100);
+      const selected = state.userAnswers[q.id];
+      const isPracticeAnswered = state.quizMode === 'practice' && selected !== undefined;
+      const labels = ['A', 'B', 'C', 'D'];
+
+      const optionsHtml = q.shuffledOptions.map((opt, idx) => {
+        let btnClass = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 text-slate-800 dark:text-slate-100';
+        let badgeClass = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+
+        if (isPracticeAnswered) {
+          if (opt === q.correctText) {
+            btnClass = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200';
+            badgeClass = 'bg-emerald-500 text-white';
+          } else if (opt === selected) {
+            btnClass = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-200';
+            badgeClass = 'bg-rose-500 text-white';
+          } else {
+            btnClass = 'bg-white/60 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 opacity-60';
+          }
+        } else if (selected === opt) {
+          btnClass = 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-600 text-indigo-900 dark:text-indigo-200';
+          badgeClass = 'bg-indigo-600 text-white';
+        }
+
+        const safeOpt = opt.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+        return `
+          <button onclick="selectAnswer('${safeOpt}')"
+                  class="w-full text-left p-4 rounded-2xl border-2 font-medium text-sm sm:text-base flex items-center gap-3.5 transition-all active:scale-[0.99] ${btnClass}">
+            <span class="w-8 h-8 rounded-xl font-bold text-sm flex items-center justify-center shrink-0 transition-colors ${badgeClass}">
+              ${labels[idx] || idx + 1}
+            </span>
+            <span class="leading-snug">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const explanationHtml = isPracticeAnswered ? `
+        <div class="p-4 rounded-2xl border ${selected === q.correctText ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900' : 'bg-amber-50/80 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900'} animate-fade-in">
+          <div class="font-bold text-sm mb-1 ${selected === q.correctText ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}">
+            ${selected === q.correctText ? 'Chính xác!' : 'Chưa đúng rồi!'}
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${q.explanation}</p>
+        </div>
+      ` : '';
+
+      const isLast = state.currentQIndex === total - 1;
+
+      return `
+        <div class="animate-fade-in space-y-5">
+          <div class="flex items-center justify-between text-sm">
+            <button onclick="navigate('subject')" class="font-semibold text-slate-500 hover:text-rose-600 transition-colors">Thoát</button>
+            <span class="font-bold text-slate-700 dark:text-slate-200">Câu ${state.currentQIndex + 1} / ${total}</span>
+            ${state.quizMode === 'exam' ? `
+              <span id="quizTimer" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 font-bold tabular-nums">
+                ${formatTime(state.timerSeconds)}
+              </span>
+            ` : `
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400">Ôn luyện</span>
+            `}
+          </div>
+
+          <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-300" style="width: ${progress}%"></div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+            <h2 class="text-base sm:text-lg font-bold leading-relaxed text-slate-900 dark:text-white">${q.question}</h2>
+          </div>
+
+          <div class="space-y-3">
+            ${optionsHtml}
+          </div>
+
+          ${explanationHtml}
+
+          <div class="flex items-center justify-between gap-3 pt-2">
+            <button onclick="prevQuestion()" ${state.currentQIndex === 0 ? 'disabled' : ''}
+                    class="px-4 py-3.5 rounded-xl font-semibold text-sm border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+              ← Trước
+            </button>
+            <button onclick="nextQuestion()"
+                    class="flex-1 py-3.5 px-5 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm active:scale-[0.98] transition-all">
+              ${isLast ? 'Hoàn thành & Xem điểm' : 'Câu tiếp theo →'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- MÀN HÌNH 5: KẾT QUẢ & XEM LẠI CHI TIẾT ---
+    function toggleReviewDetail() {
+      state.showReviewDetail = !state.showReviewDetail;
+      render();
+    }
+
+    function renderResult() {
+      const { score, total, wrongCount, questions, answers } = state.lastResult;
+      const percent = Math.round((score / total) * 100);
+      let message = 'Cố gắng ôn lại thêm chút nữa nhé!';
+      let colorClass = 'text-amber-500';
+      if (percent >= 80) { message = 'Xuất sắc! Sẵn sàng đi thi rồi đấy!'; colorClass = 'text-emerald-500'; }
+      else if (percent >= 50) { message = 'Khá ổn! Ôn kỹ các câu sai là qua môn ngon ơ.'; colorClass = 'text-indigo-500'; }
+
+      const detailHtml = state.showReviewDetail ? `
+        <div class="space-y-3 text-left animate-fade-in">
+          <h3 class="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400">Chi tiết từng câu (${questions.length} câu)</h3>
+          ${questions.map((q, idx) => {
+            const chosen = answers[q.id];
+            const isRight = chosen === q.correctText;
+            return `
+              <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border ${isRight ? 'border-emerald-200 dark:border-emerald-900/60' : 'border-rose-200 dark:border-rose-900/60'} shadow-sm space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                    <span class="text-indigo-600 dark:text-indigo-400 mr-1">Câu ${idx + 1}:</span>${q.question}
+                  </div>
+                  <span class="shrink-0 px-2 py-0.5 rounded-lg text-xs font-bold ${isRight ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400' : 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400'}">
+                    ${isRight ? 'Đúng' : 'Sai'}
+                  </span>
+                </div>
+                <div class="text-sm space-y-1">
+                  <div>
+                    <span class="text-slate-500 dark:text-slate-400">Bạn chọn: </span>
+                    <span class="font-semibold ${isRight ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${chosen || 'Chưa trả lời'}</span>
+                  </div>
+                  ${!isRight ? `
+                    <div>
+                      <span class="text-slate-500 dark:text-slate-400">Đáp án đúng: </span>
+                      <span class="font-semibold text-emerald-600 dark:text-emerald-400">${q.correctText}</span>
+                    </div>
+                  ` : ''}
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl mt-2">
+                    ${q.explanation}
+                  </p>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+
+      return `
+        <div class="animate-fade-in space-y-6 text-center pt-2">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400">
+              Kết quả bài làm
+            </span>
+            <div class="text-5xl sm:text-6xl font-extrabold ${colorClass}">
+              ${score}<span class="text-2xl text-slate-400 font-semibold">/${total}</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Tỷ lệ chính xác: ${percent}%</p>
+            <p class="text-base font-medium text-slate-800 dark:text-slate-200">${message}</p>
+
+            ${wrongCount > 0 ? `
+              <div class="text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 py-2.5 px-4 rounded-xl inline-block">
+                Đã tự động lưu <b>${wrongCount} câu làm sai</b> vào mục "Ôn lại các câu hay sai".
+              </div>
+            ` : `
+              <div class="text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 py-2.5 px-4 rounded-xl inline-block">
+                Tuyệt vời! Bạn không sai câu nào trong lượt này.
+              </div>
+            `}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button onclick="${state.isWrongReview ? 'startWrongReview()' : `startQuiz('${state.quizMode}')`}"
+                    class="py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm active:scale-[0.98] transition-all">
+              Làm lại bài này
+            </button>
+            <button onclick="toggleReviewDetail()"
+                    class="py-3.5 px-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold text-sm hover:bg-indigo-100 dark:hover:bg-indigo-900/60 active:scale-[0.98] transition-all">
+              ${state.showReviewDetail ? 'Ẩn chi tiết' : 'Xem lại từng câu'}
+            </button>
+            <button onclick="navigate('subject')"
+                    class="py-3.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-[0.98] transition-all">
+              Về chủ đề
+            </button>
+          </div>
+
+          ${detailHtml}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. MODAL LỊCH SỬ ĐIỂM
+    // =========================================================================
+    function openHistoryModal() {
+      const modal = document.getElementById('historyModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      resetClearHistoryControls();
+      renderHistoryList();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeHistoryModal() {
+      const modal = document.getElementById('historyModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderHistoryList() {
+      const list = document.getElementById('historyList');
+      const history = getHistory();
+      if (history.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-10 text-slate-400 dark:text-slate-500 text-sm">
+            Chưa có lịch sử làm bài nào.<br/>Hãy thử hoàn thành một bài trắc nghiệm nhé!
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = history.map(item => {
+        const pct = Math.round((item.score / item.total) * 100);
+        const badgeColor = pct >= 80
+          ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400'
+          : pct >= 50
+            ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-400'
+            : 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400';
+
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-slate-900 dark:text-white truncate">${item.subjectName}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${item.topicTitle} • ${item.mode}</div>
+              <div class="text-[11px] text-slate-400 dark:text-slate-500 mt-1">${formatDate(item.timestamp)}</div>
+            </div>
+            <div class="px-3 py-1.5 rounded-lg font-bold text-sm shrink-0 ${badgeColor}">
+              ${item.score}/${item.total}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetClearHistoryControls() {
+      const el = document.getElementById('clearHistoryControls');
+      el.innerHTML = `<button onclick="askClearHistory()" class="text-sm font-medium text-rose-600 dark:text-rose-400 hover:underline">Xóa lịch sử</button>`;
+    }
+
+    function askClearHistory() {
+      if (getHistory().length === 0) {
+        showToast('Lịch sử đang trống.');
+        return;
+      }
+      const el = document.getElementById('clearHistoryControls');
+      el.innerHTML = `
+        <span class="text-xs text-slate-500">Chắc chắn xóa?</span>
+        <button onclick="confirmClearHistory()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-semibold">Xóa luôn</button>
+        <button onclick="resetClearHistoryControls()" class="text-xs text-slate-500 hover:underline">Hủy</button>
+      `;
+    }
+
+    function confirmClearHistory() {
+      localStorage.removeItem(STORAGE_KEYS.HISTORY);
+      resetClearHistoryControls();
+      renderHistoryList();
+      if (state.view === 'home') render();
+      showToast('Đã xóa toàn bộ lịch sử điểm.');
+    }
+
+    window.onload = function() {
+      initTheme();
+      render();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,1140 @@
+{
+  "subject": {
+    "id": "python",
+    "name": "Python"
+  },
+  "topics": {
+    "cb": "Cơ bản",
+    "dk": "Điều kiện",
+    "lp": "Vòng lặp",
+    "ds": "List/Tuple/Set/Dict",
+    "str": "Chuỗi",
+    "fn": "Hàm",
+    "cls": "Class",
+    "mod": "Module",
+    "exc": "Lỗi & ngoại lệ"
+  },
+  "difficulties": {
+    "1": "Dễ",
+    "2": "Trung bình",
+    "3": "Khó"
+  },
+  "theory": [
+    {
+      "id": "python-th-cb-01",
+      "topicId": "cb",
+      "difficulty": 1,
+      "heading": "Hệ đếm & tiền tố (0b, 0o, 0x)",
+      "summary": "Python dùng tiền tố 0b (nhị phân), 0o (bát phân), 0x (thập lục phân) và các hàm bin(), oct(), hex() để đổi số nguyên sang chuỗi.",
+      "content": "Khi viết số nguyên theo hệ cơ số khác hệ thập phân, Python dùng 2 ký tự đầu để phân biệt. Chiều ngược lại, ba hàm bin(), oct(), hex() nhận số nguyên và trả về chuỗi có sẵn tiền tố tương ứng; còn int() chuyển chuỗi/số về số nguyên.",
+      "keyPoints": [
+        "0b → hệ nhị phân (cơ số 2, binary): 0b101 = 5",
+        "0o → hệ bát phân (cơ số 8, octal): 0o10 = 8",
+        "0x → hệ thập lục phân (cơ số 16, hex): 0x1F = 31",
+        "bin(n), oct(n), hex(n) đều trả về kiểu str (chuỗi)"
+      ],
+      "code": "print(0b101, 0o10, 0x1F)\nprint(bin(5), oct(8), hex(255))",
+      "output": "5 8 31\n0b101 0o10 0xff",
+      "commonMistakes": [
+        "Nhầm tiền tố 0o (chữ o thường) là thập lục phân — đúng ra 0o là bát phân, 0x mới là thập lục phân.",
+        "Nhầm int() dùng để đổi sang nhị phân (thực tế phải dùng bin())."
+      ],
+      "flashcard": {
+        "front": "Phân biệt tiền tố 0b, 0o, 0x và các hàm đổi hệ đếm tương ứng?",
+        "back": "0b / bin() = nhị phân (cơ số 2)\n0o / oct() = bát phân (cơ số 8)\n0x / hex() = thập lục phân (cơ số 16)"
+      },
+      "relatedQuestionIds": [
+        "python-001",
+        "python-015"
+      ]
+    },
+    {
+      "id": "python-th-cb-02",
+      "topicId": "cb",
+      "difficulty": 1,
+      "heading": "Kiểu dữ liệu, type() và nâng kiểu số",
+      "summary": "Dùng type(x) để xem kiểu dữ liệu; khi tính toán trộn nhiều kiểu số, Python tự nâng kiểu theo thứ tự int → float → complex.",
+      "content": "Trong Python không cần khai báo kiểu biến trước khi dùng. Khi thực hiện phép toán giữa các kiểu số khác nhau, kết quả sẽ mang kiểu rộng hơn để không mất thông tin (ví dụ int + complex → complex).",
+      "keyPoints": [
+        "Kiểm tra kiểu: type(x) → trả về dạng <class 'int'>, <class 'str'>, ...",
+        "Thứ tự nâng kiểu số: int → float → complex",
+        "Số phức viết với chữ j: ví dụ 2 + 3j"
+      ],
+      "code": "print(type(5), type(\"a\"))\nprint(type(7 // 2 + (2 + 3j) * 1.5))",
+      "output": "<class 'int'> <class 'str'>\n<class 'complex'>",
+      "commonMistakes": [
+        "Viết typeof(x) (của JavaScript) hoặc data_type(x) thay vì type(x).",
+        "Thấy 7 // 2 ra int rồi kết luận cả biểu thức có complex vẫn là int hoặc float."
+      ],
+      "flashcard": {
+        "front": "Hàm kiểm tra kiểu dữ liệu và thứ tự nâng kiểu số trong Python?",
+        "back": "Dùng type(x). Khi trộn kiểu số: int → float → complex."
+      },
+      "relatedQuestionIds": [
+        "python-017",
+        "python-040"
+      ]
+    },
+    {
+      "id": "python-th-cb-03",
+      "topicId": "cb",
+      "difficulty": 1,
+      "heading": "Toán tử số học: //, %, /, **",
+      "summary": "Toán tử // chia lấy phần nguyên (làm tròn xuống), % chia lấy dư, / luôn trả về float và ** là lũy thừa.",
+      "content": "Điểm hay ra thi nhất là toán tử //: nó thực hiện phép chia rồi làm tròn xuống (floor division). Nó dùng được cho cả int và float; nếu có số thực tham gia thì kết quả mang kiểu float.",
+      "keyPoints": [
+        "7 // 2 = 3, nhưng 7.5 // 2 = 3.0 (có float → trả float)",
+        "-7 // 2 = -4 (làm tròn xuống về phía âm vô cực, không phải -3)",
+        "% lấy phần dư: 25 % 5 = 0, 24 % 10 = 4",
+        "/ luôn trả về float; ** là phép mũ"
+      ],
+      "code": "print(7 // 2, 7.5 // 2, -7 // 2)\nprint(25 % 5, 24 % 10, 25 / 5)",
+      "output": "3 3.0 -4\n0 4 5.0",
+      "commonMistakes": [
+        "Nghĩ // luôn trả về float hoặc tương đương hàm round().",
+        "Quên rằng -7 // 2 bằng -4 chứ không phải -3."
+      ],
+      "flashcard": {
+        "front": "Phép chia lấy phần nguyên // khác gì với / và round()?",
+        "back": "// chia rồi làm tròn xuống (vd: 7 // 2 = 3, -7 // 2 = -4, 7.5 // 2 = 3.0). / luôn trả về float."
+      },
+      "relatedQuestionIds": [
+        "python-007",
+        "python-048"
+      ]
+    },
+    {
+      "id": "python-th-cb-04",
+      "topicId": "cb",
+      "difficulty": 2,
+      "heading": "Kiểu bool khi tính toán số học",
+      "summary": "Trong biểu thức số học, Python coi False = 0 và True = 1; còn hàm bool(x) luôn trả về True hoặc False.",
+      "content": "Thực chất bool là lớp con của int. Khi cộng trừ với số nguyên, False đóng vai trò là 0 và True là 1. Khi bọc bằng bool(), mọi số khác 0 (kể cả số âm) đều thành True, chỉ số 0 thành False.",
+      "keyPoints": [
+        "False + 1 = 0 + 1 = 1 (kiểu int)",
+        "bool(0) là False; bool(1), bool(-5) đều là True",
+        "bool(x) luôn trả về True hoặc False, không bao giờ trả số 1 hay 0"
+      ],
+      "code": "print(False + 1, type(False + 1))\nprint(bool(False + 1), bool(0), bool(-2))",
+      "output": "1 <class 'int'>\nTrue False True",
+      "commonMistakes": [
+        "Tưởng False + 1 gây TypeError.",
+        "Tưởng bool(False + 1) trả về số 1 thay vì True."
+      ],
+      "flashcard": {
+        "front": "bool(False + 1) trả về gì và vì sao?",
+        "back": "True. Vì False = 0 nên False + 1 = 1, và bool(1) = True (mọi số khác 0 đều là True)."
+      },
+      "relatedQuestionIds": [
+        "python-002"
+      ]
+    },
+    {
+      "id": "python-th-dk-01",
+      "topicId": "dk",
+      "difficulty": 1,
+      "heading": "Cú pháp if / elif / else & dấu hai chấm",
+      "summary": "Mọi dòng mở đầu khối lệnh (if, elif, else, for, while, def, class, try...) bắt buộc phải kết thúc bằng dấu ':' và thân lệnh thụt lề.",
+      "content": "Python kiểm tra cú pháp toàn bộ file trước khi chạy bất kỳ dòng nào. Trong chuỗi if / elif / else, chỉ nhánh ĐẦU TIÊN có điều kiện đúng được thực thi; các nhánh còn lại bị bỏ qua dù điều kiện của chúng cũng đúng.",
+      "keyPoints": [
+        "Thiếu dấu ':' sau if/elif/else → SyntaxError ngay trước khi chạy",
+        "Giá trị falsy phổ biến: 0, False, None, \"\", [], {}, set()",
+        "Chỉ chạy 1 nhánh duy nhất trong một khối if / elif / else"
+      ],
+      "code": "x = 0\nif x:\n    print(\"A\")\nelif not x:\n    print(\"B\")\nelif x == 0:\n    print(\"C\")",
+      "output": "B",
+      "commonMistakes": [
+        "Quên dấu ':' ở dòng elif hoặc else (đề thi hay gài lỗi ở nhánh không được chạy tới, nhưng vẫn bị SyntaxError).",
+        "Nghĩ cả 2 nhánh elif đều đúng thì in cả 'B' và 'C'."
+      ],
+      "flashcard": {
+        "front": "Nếu điều kiện if sai và cả 2 elif phía sau đều đúng thì Python chạy nhánh nào?",
+        "back": "Chỉ chạy nhánh elif ĐẦU TIÊN đúng, rồi bỏ qua các nhánh còn lại."
+      },
+      "relatedQuestionIds": [
+        "python-030",
+        "python-037",
+        "python-043"
+      ]
+    },
+    {
+      "id": "python-th-dk-02",
+      "topicId": "dk",
+      "difficulty": 1,
+      "heading": "Biểu thức điều kiện 1 dòng (ternary)",
+      "summary": "Cú pháp: giá_trị_khi_đúng if điều_kiện else giá_trị_khi_sai.",
+      "content": "Python không dùng toán tử ? : như C/Java mà viết như câu tiếng Anh tự nhiên. Bắt buộc phải có đủ cả từ khóa if lẫn else.",
+      "keyPoints": [
+        "Đúng: \"Chan\" if n % 2 == 0 else \"Le\"",
+        "Python không có từ khóa then hay when",
+        "Dùng gọn cho phép gán hoặc return đơn giản"
+      ],
+      "code": "n = 6\nlabel = \"Chan\" if n % 2 == 0 else \"Le\"\nprint(label)",
+      "output": "Chan",
+      "commonMistakes": [
+        "Đảo ngược vị trí thành điều_kiện if ... else ...",
+        "Dùng từ khóa then hoặc bỏ quên chữ if."
+      ],
+      "flashcard": {
+        "front": "Viết cú pháp if-else một dòng (ternary) trong Python?",
+        "back": "gia_tri_dung if dieu_kien else gia_tri_sai"
+      },
+      "relatedQuestionIds": [
+        "python-020"
+      ]
+    },
+    {
+      "id": "python-th-dk-03",
+      "topicId": "dk",
+      "difficulty": 2,
+      "heading": "So sánh nối tiếp & phủ định khoảng",
+      "summary": "Python cho phép viết a < b < c; biểu thức này chỉ tính b đúng 1 lần và dừng sớm (short-circuit) nếu vế đầu sai.",
+      "content": "Để kiểm tra x nằm trong đoạn [10, 20], viết gọn 10 <= x <= 20; nằm ngoài đoạn thì thêm not phía trước: not 10 <= x <= 20. So sánh nối tiếp ưu việt hơn (a < b) and (b < c) khi biểu thức ở giữa tốn chi phí hoặc có tác dụng phụ.",
+      "keyPoints": [
+        "Trong khoảng [10, 20]: 10 <= x <= 20",
+        "Ngoài khoảng [10, 20]: not 10 <= x <= 20",
+        "a < b < c chỉ đánh giá b MỘT lần và dừng sớm khi a < b sai",
+        "Dùng được cho mọi kiểu có thể so sánh (int, float, str...), không riêng int"
+      ],
+      "code": "x = 25\nprint(not 10 <= x <= 20)\nprint(1 < 5 < 3)",
+      "output": "True\nFalse",
+      "commonMistakes": [
+        "Nhầm (a < b) and (b < c) với a < b < c đều tính b giống nhau — cách nối tiếp chỉ tính b 1 lần.",
+        "Nghĩ not 10 <= x <= 20 sai ưu tiên toán tử (thực tế so sánh chạy trước not)."
+      ],
+      "flashcard": {
+        "front": "So với (a < b) and (b < c), biểu thức a < b < c có lợi thế gì?",
+        "back": "Biểu thức b chỉ được đánh giá MỘT lần và dừng sớm ngay khi a < b là False."
+      },
+      "relatedQuestionIds": [
+        "python-028",
+        "python-046"
+      ]
+    },
+    {
+      "id": "python-th-lp-01",
+      "topicId": "lp",
+      "difficulty": 1,
+      "heading": "Hàm range(start, stop, step)",
+      "summary": "range sinh dãy số từ start, mỗi lần nhảy step và LUÔN dừng TRƯỚC stop (không bao gồm stop).",
+      "content": "Mặc định start = 0 và step = 1. Khi step < 0 (đếm lùi), cần start > stop thì dãy mới có phần tử; nếu start < stop mà step âm thì range trả về dãy rỗng.",
+      "keyPoints": [
+        "range(5) → 0, 1, 2, 3, 4",
+        "range(1, n + 1) → 1, 2, ..., n (dùng khi tính giai thừa gt *= i hoặc tổng đến n)",
+        "range(1, 8, 2) → 1, 3, 5, 7",
+        "range(5, 1, -1) → 5, 4, 3, 2 (không lấy 1)"
+      ],
+      "code": "print(list(range(5)))\nprint(list(range(1, 8, 2)))\nprint(list(range(5, 1, -1)))\nprint(list(range(1, 5, -1)))",
+      "output": "[0, 1, 2, 3, 4]\n[1, 3, 5, 7]\n[5, 4, 3, 2]\n[]",
+      "commonMistakes": [
+        "Lấy nhầm cả giá trị stop (ví dụ nghĩ range(5, 1, -1) có số 1).",
+        "Quên dùng range(1, n + 1) dẫn đến thiếu nhân tử n khi tính giai thừa."
+      ],
+      "flashcard": {
+        "front": "Khi nào range(start, stop, step) với step < 0 sinh ra được phần tử?",
+        "back": "Khi start > stop. Dãy giảm dần và dừng TRƯỚC khi chạm hoặc vượt qua stop."
+      },
+      "relatedQuestionIds": [
+        "python-003",
+        "python-006",
+        "python-027",
+        "python-032"
+      ]
+    },
+    {
+      "id": "python-th-lp-02",
+      "topicId": "lp",
+      "difficulty": 1,
+      "heading": "Vòng lặp for vs while & cơ chế iterator",
+      "summary": "Dùng for khi biết trước số lần/duyệt dãy (qua iterator); dùng while khi chưa biết trước số lần lặp (nhập liệu, cờ hiệu).",
+      "content": "Trong Python, vòng lặp for ch in s không dựa vào chỉ số hay ký tự kết thúc '\\0' như ngôn ngữ C. Mỗi vòng, nó hỏi iterator của đối tượng s còn phần tử tiếp theo không; hết thì tự dừng.",
+      "keyPoints": [
+        "for: biết trước số lần lặp hoặc duyệt list/str/range/dict",
+        "while: chưa biết trước số lần lặp (dựa vào điều kiện hoặc biến cờ flag)",
+        "Cộng từ 1 đến n bằng while: dùng điều kiện i <= n (nếu i < n sẽ thiếu n)"
+      ],
+      "code": "tong, i, n = 0, 1, 5\nwhile i <= n:\n    tong += i\n    i += 1\nprint(tong)",
+      "output": "15",
+      "commonMistakes": [
+        "Nghĩ chuỗi Python có ký tự kết thúc '\\0' để vòng for dừng.",
+        "Dùng điều kiện i < n thay vì i <= n khiến tổng/dãy bị thiếu phần tử cuối."
+      ],
+      "flashcard": {
+        "front": "Vòng lặp for ch in \"abc\" dừng lại dựa trên điều kiện gì?",
+        "back": "Khi bộ lặp (iterator) của chuỗi đã trả về hết các ký tự (không có ký tự '\\0')."
+      },
+      "relatedQuestionIds": [
+        "python-019",
+        "python-024",
+        "python-049"
+      ]
+    },
+    {
+      "id": "python-th-lp-03",
+      "topicId": "lp",
+      "difficulty": 2,
+      "heading": "Lệnh break và continue trong vòng lặp",
+      "summary": "continue bỏ qua phần còn lại của lượt hiện tại; break thoát hẳn vòng lặp GẦN NHẤT chứa nó.",
+      "content": "Khi hai vòng lặp for i / for j lồng nhau, lệnh break nằm bên trong vòng j chỉ kết thúc vòng j rồi vòng i vẫn tiếp tục lượt tiếp theo bình thường.",
+      "keyPoints": [
+        "continue: nhảy sang lần lặp kế tiếp (không thực thi các dòng sau nó trong lượt đó)",
+        "break: thoát ngay khỏi vòng lặp gần nhất bao quanh nó",
+        "break không thoát đồng thời cả vòng lặp ngoài và không dừng toàn chương trình"
+      ],
+      "code": "total = 0\nfor i in range(1, 8, 2):\n    if i == 5:\n        continue\n    total += i\nprint(total)",
+      "output": "11",
+      "commonMistakes": [
+        "Nhầm tác dụng của break (thoát vòng) và continue (bỏ qua 1 lượt).",
+        "Nghĩ break trong vòng j lồng trong vòng i sẽ thoát cả hai vòng."
+      ],
+      "flashcard": {
+        "front": "Trong 2 vòng for i (ngoài) và for j (trong), lệnh break trong j ảnh hưởng thế nào?",
+        "back": "Chỉ thoát vòng j gần nhất; vòng i vẫn tiếp tục chạy lượt kế tiếp."
+      },
+      "relatedQuestionIds": [
+        "python-009",
+        "python-035"
+      ]
+    },
+    {
+      "id": "python-th-lp-04",
+      "topicId": "lp",
+      "difficulty": 2,
+      "heading": "Nhánh else gắn với for / while",
+      "summary": "Khối else của vòng lặp CHỈ chạy khi vòng lặp kết thúc tự nhiên mà KHÔNG gặp lệnh break.",
+      "content": "Hãy đọc nhánh else của vòng lặp như câu \"nếu chạy hết mà không bị break\". Mẫu này rất hay dùng khi tìm kiếm một phần tử: thấy thì break, chạy hết không thấy thì else xử lý.",
+      "keyPoints": [
+        "Vòng lặp chạy hết bình thường → chạy else",
+        "Vòng lặp bị break ngắt giữa chừng → BỎ QUA else",
+        "Vòng lặp có continue vẫn chạy else nếu kết thúc tự nhiên"
+      ],
+      "code": "for x in [1, 3, 5]:\n    if x == 2:\n        print(\"Thay\")\n        break\nelse:\n    print(\"Khong thay\")",
+      "output": "Khong thay",
+      "commonMistakes": [
+        "Nghĩ else luôn chạy sau vòng lặp hoặc chỉ chạy khi gặp break.",
+        "Nghĩ else chỉ chạy khi điều kiện while sai ngay từ lần đầu."
+      ],
+      "flashcard": {
+        "front": "Khối else của vòng lặp for/while được thực thi khi nào?",
+        "back": "Chỉ khi vòng lặp kết thúc tự nhiên mà KHÔNG gặp lệnh break."
+      },
+      "relatedQuestionIds": [
+        "python-012"
+      ]
+    },
+    {
+      "id": "python-th-ds-01",
+      "topicId": "ds",
+      "difficulty": 2,
+      "heading": "Slicing (lát cắt) & gán/xóa lát cắt trên list",
+      "summary": "Cú pháp lst[start:stop:step] không lấy stop; step âm đi lùi; có thể gán thay thế lát cắt khác độ dài hoặc xóa bằng del.",
+      "content": "Khi ghép nhiều lát cắt như frames[::-1][1::2], hãy thực hiện lần lượt từ trái sang phải. Với list (kiểu mutable), gán lst[1:3] = [x] sẽ thay cả đoạn 2 phần tử bằng 1 phần tử mà không gây ValueError.",
+      "keyPoints": [
+        "nums[4:1:-1]: bắt đầu chỉ số 4, lùi từng bước, dừng TRƯỚC 1 → chỉ số 4, 3, 2",
+        "frames[::-1][1::2]: đảo ngược trước, rồi lấy các chỉ số lẻ 1, 3, 5...",
+        "Gán lát cắt items[1:3] = [\"notebook\"]: hai bên không cần bằng số phần tử",
+        "Xóa đoạn phần tử: del lst[1:3] (remove/pop không nhận slicing)"
+      ],
+      "code": "nums = [10, 20, 30, 40, 50, 60]\nprint(nums[4:1:-1])\nitems = [\"pen\", \"book\", \"ruler\", \"eraser\"]\nitems[1:3] = [\"notebook\"]\nprint(items)",
+      "output": "[50, 40, 30]\n['pen', 'notebook', 'eraser']",
+      "commonMistakes": [
+        "Tưởng gán lát cắt khác độ dài gây ValueError.",
+        "Dùng lst.remove(1:3) hoặc lst.pop(1:3) (sai cú pháp — phải dùng del lst[1:3])."
+      ],
+      "flashcard": {
+        "front": "items = ['a', 'b', 'c', 'd']; items[1:3] = ['X'] cho kết quả gì?",
+        "back": "['a', 'X', 'd']. Gán lát cắt trên list không yêu cầu hai bên bằng độ dài."
+      },
+      "relatedQuestionIds": [
+        "python-004",
+        "python-011",
+        "python-014",
+        "python-042"
+      ]
+    },
+    {
+      "id": "python-th-ds-02",
+      "topicId": "ds",
+      "difficulty": 2,
+      "heading": "Phương thức list: extend(), sort() vs sorted()",
+      "summary": "Các phương thức sửa list tại chỗ như extend(), sort(), reverse() đều trả về None; muốn có list mới hãy dùng + hoặc sorted().",
+      "content": "Đây là một trong những bẫy kinh điển nhất trong đề thi Python. Gán valid = class_a.extend(class_b) khiến valid mang giá trị None, rồi lặp qua None sẽ văng TypeError.",
+      "keyPoints": [
+        "a.extend(b) sửa a tại chỗ và trả về None (nên viết valid = a + b nếu muốn tạo list mới)",
+        "nums.sort(reverse=True) sắp xếp giảm dần ngay trên nums",
+        "sorted(nums, reverse=True) trả về list MỚI, không làm đổi nums gốc nếu không gán lại",
+        "nums.reverse() chỉ đảo ngược thứ tự, KHÔNG nhận tham số reverse/True"
+      ],
+      "code": "a = [1, 2]\nres = a.extend([3])\nprint(a, res)\nnums = [4, 1, 9, 2]\nnums.sort(reverse=True)\nprint(nums)",
+      "output": "[1, 2, 3] None\n[9, 4, 2, 1]",
+      "commonMistakes": [
+        "Viết valid = a.extend(b) rồi duyệt for x in valid → TypeError: 'NoneType' object is not iterable.",
+        "Gọi nums.sort(descending=True) hoặc nums.reverse(True) (sai tên/thừa tham số)."
+      ],
+      "flashcard": {
+        "front": "Giá trị trả về của list.extend(), list.sort() và list.reverse() là gì?",
+        "back": "Tất cả đều sửa list tại chỗ và trả về None."
+      },
+      "relatedQuestionIds": [
+        "python-008",
+        "python-034"
+      ]
+    },
+    {
+      "id": "python-th-ds-03",
+      "topicId": "ds",
+      "difficulty": 3,
+      "heading": "Tham chiếu (aliasing), copy và bẫy [[0]*3]*2",
+      "summary": "b = a chỉ tạo thêm tên trỏ cùng 1 list; dùng a.copy() hoặc a[:] để tạo bản sao độc lập; b = b + [x] tạo list mới tách khỏi a.",
+      "content": "Phép nhân list lồng nhau [[0] * 3] * 2 chỉ nhân bản tham chiếu đến CÙNG một list con. Sửa grid[0][0] = 1 sẽ kéo theo grid[1][0] cũng đổi thành 1. Muốn độc lập phải dùng list comprehension.",
+      "keyPoints": [
+        "b = a → cùng list (a.clear() làm b rỗng; b.append() làm a đổi theo)",
+        "c = a.copy() hoặc c = a[:] → bản sao nông (shallow copy) độc lập với phần tử bất biến (int, str)",
+        "b = b + [12] → tạo list MỚI và gán cho b (tách khỏi a), khác b.append(12) / b += [12]",
+        "Mảng 2D đúng cách: grid = [[0] * 3 for _ in range(2)]"
+      ],
+      "code": "a = [1, 4, 9, 8]\nb = a\na.append(10)\nb = b + [12]\nprint(len(a), len(b))\ngrid = [[0] * 3] * 2\ngrid[0][0] = 1\nprint(grid)",
+      "output": "5 6\n[[1, 0, 0], [1, 0, 0]]",
+      "commonMistakes": [
+        "Nhầm b = a là sao chép list.",
+        "Nghĩ b = b + [12] cũng làm thay đổi a giống b += [12].",
+        "Khởi tạo mảng 2D bằng [[0] * m] * n rồi sửa 1 ô làm đổi cả cột."
+      ],
+      "flashcard": {
+        "front": "Sự khác nhau giữa grid = [[0]*3]*2 và grid = [[0]*3 for _ in range(2)]?",
+        "back": "Cách * 2 lặp lại CÙNG một list con (sửa hàng 0 kéo theo hàng 1 đổi). List comprehension tạo mỗi hàng một list riêng."
+      },
+      "relatedQuestionIds": [
+        "python-013",
+        "python-016",
+        "python-022",
+        "python-025",
+        "python-036"
+      ]
+    },
+    {
+      "id": "python-th-ds-04",
+      "topicId": "ds",
+      "difficulty": 2,
+      "heading": "Tuple 1 phần tử & giải nén (unpacking)",
+      "summary": "Tuple có đúng 1 phần tử bắt buộc phải có dấu phẩy (10,); giải nén a, b = tup yêu cầu số biến đúng bằng số phần tử.",
+      "content": "Viết d = (10) trong Python chỉ đơn giản là số nguyên 10 đặt trong ngoặc tròn ưu tiên phép toán, không phải tuple. Khi giải nén, nếu số lượng biến không khớp số giá trị thì văng ValueError.",
+      "keyPoints": [
+        "(10) có kiểu int; (10,) mới có kiểu tuple",
+        "a, b = (10, 20, 30) → lỗi ValueError (quá nhiều giá trị để giải nén)"
+      ],
+      "code": "d1 = (10)\nd2 = (10,)\nprint(type(d1), type(d2), d1 * 2 + 1)",
+      "output": "<class 'int'> <class 'tuple'> 21",
+      "commonMistakes": [
+        "Tưởng d = (10) là tuple 1 phần tử.",
+        "Tưởng unpacking tự động bỏ qua phần tử thừa."
+      ],
+      "flashcard": {
+        "front": "Kiểu dữ liệu của (10) khác gì (10,) trong Python?",
+        "back": "(10) là int; phải có dấu phẩy (10,) mới là tuple 1 phần tử."
+      },
+      "relatedQuestionIds": [
+        "python-005",
+        "python-016"
+      ]
+    },
+    {
+      "id": "python-th-ds-05",
+      "topicId": "ds",
+      "difficulty": 2,
+      "heading": "Set: không thứ tự, remove/discard & toán tử ^",
+      "summary": "Set không quan tâm thứ tự và tự loại trùng; remove() báo KeyError nếu thiếu, discard() lặng lẽ bỏ qua; ^ lấy hiệu đối xứng.",
+      "content": "Hai set {1, 2, 3} và {3, 2, 1} bằng nhau (==). Khi xóa phần tử chưa chắc tồn tại, nên ưu tiên discard(). Phép toán s1 ^ s2 giữ các phần tử chỉ xuất hiện ở ĐÚNG MỘT trong hai set.",
+      "keyPoints": [
+        "{1, 2, 3} == {3, 2, 1} là True",
+        "s.remove(x) ném KeyError nếu không có x; s.discard(x) không báo lỗi",
+        "s1 ^ s2 (symmetric difference): bỏ phần chung của 2 set"
+      ],
+      "code": "s1 = {10, 20, 30, 40}\ns2 = {30, 40, 50, 60}\ns3 = s1 ^ s2\ns3.discard(20)\ns3.discard(99)\nprint(sorted(s3))",
+      "output": "[10, 50, 60]",
+      "commonMistakes": [
+        "Nhầm lẫn hành vi khi không tìm thấy giữa remove() và discard().",
+        "Nghĩ set phân biệt thứ tự khi so sánh bằng (==)."
+      ],
+      "flashcard": {
+        "front": "Khác biệt chính giữa set.remove(x) và set.discard(x)?",
+        "back": "Khi x không có trong set: remove(x) báo KeyError, còn discard(x) không báo lỗi."
+      },
+      "relatedQuestionIds": [
+        "python-005",
+        "python-021",
+        "python-041"
+      ]
+    },
+    {
+      "id": "python-th-ds-06",
+      "topicId": "ds",
+      "difficulty": 3,
+      "heading": "Dictionary: duyệt, get(), pop() & trùng khóa 1 == True",
+      "summary": "Mặc định for k in d duyệt key; dùng d.get(k, default) tránh KeyError; d.pop(k) xóa & trả value; Python coi True == 1 và False == 0.",
+      "content": "Khi truy cập khóa chưa tồn tại bằng d[k], Python ném KeyError — rất hay gặp lúc cộng dồn tần suất. Ngoài ra, vì True == 1, hash(True) == hash(1) và False == 0 nên cả dict lẫn set xem chúng là trùng khóa/phần tử (dict giữ tên khóa đầu tiên nhưng ghi đè value mới).",
+      "keyPoints": [
+        "for k in d → lấy key; list(d.items()) → list các tuple (key, value); d.values() → lấy value",
+        "d.get(k, 0) / d.get(k, 1): trả giá trị mặc định nếu k chưa tồn tại",
+        "d.pop(k): xóa k và trả về value; d.popitem() không nhận tham số và báo KeyError trên dict rỗng",
+        "d = {1: \"a\", True: \"b\"} → {1: 'b'}; {True, 1, 1.0, False, 0, 2} có len = 3"
+      ],
+      "code": "d = {1: \"a\", True: \"b\"}\nprint(d)\ns = {True, 1, 1.0, False, 0, 2}\nprint(len(s), sorted(s))\nsession = {\"user\": \"admin\", \"token\": \"xyz\"}\ntok = session.pop(\"token\")\nprint(tok, \"token\" in session)",
+      "output": "{1: 'b'}\n3 [False, True, 2]\nxyz False",
+      "commonMistakes": [
+        "Viết summary[k] = summary[k] + cnt khi k chưa có → KeyError.",
+        "Viết tok = del session[\"token\"] (del là câu lệnh, không trả giá trị) hoặc d.popitem(\"token\").",
+        "Nghĩ 1 và True là 2 khóa khác nhau trong dict/set."
+      ],
+      "flashcard": {
+        "front": "Kết quả của d = {1: 'a', True: 'b'} và len({True, 1, 1.0, False, 0, 2})?",
+        "back": "d = {1: 'b'} (giữ key đầu, ghi đè value); len = 3 ({True, False, 2}) vì True == 1 == 1.0 và False == 0."
+      },
+      "relatedQuestionIds": [
+        "python-005",
+        "python-018",
+        "python-023",
+        "python-026",
+        "python-029",
+        "python-033",
+        "python-039"
+      ]
+    },
+    {
+      "id": "python-th-str-01",
+      "topicId": "str",
+      "difficulty": 1,
+      "heading": "Chuỗi bất biến (immutable) & slicing chuỗi",
+      "summary": "Chuỗi không thể sửa từng ký tự (s[0] = 'H' gây TypeError); slicing hỗ trợ chỉ số âm và bước nhảy âm như list.",
+      "content": "Mọi phương thức xử lý chuỗi (upper, replace, strip...) đều KHÔNG sửa chuỗi gốc mà trả về một chuỗi mới. Slicing từ trái qua phải dừng trước stop; chỉ số âm đếm từ cuối (-1 là ký tự cuối).",
+      "keyPoints": [
+        "s[0] = \"H\" → TypeError (muốn đổi phải tạo chuỗi mới: \"H\" + s[1:])",
+        "\"Python\"[1:4] → \"yth\"; \"Python\"[-3:] → \"hon\"",
+        "\"Hello\"[::-2] → \"olH\" (đi lùi từ cuối, mỗi lần nhảy 2)",
+        "Đảo chuỗi bằng vòng lặp: result = ch + result"
+      ],
+      "code": "s = \"Python\"\nprint(s[1:4], s[-3:], \"Hello\"[::-2])\nrev = \"\"\nfor ch in \"abc\":\n    rev = ch + rev\nprint(rev)",
+      "output": "yth hon olH\ncba",
+      "commonMistakes": [
+        "Nghĩ s.upper() làm thay đổi chính biến s.",
+        "Đọc sai chiều chỉ số khi step < 0."
+      ],
+      "flashcard": {
+        "front": "Vì sao lệnh s = 'hello'; s[0] = 'H' bị lỗi?",
+        "back": "Vì chuỗi trong Python là bất biến (immutable) → TypeError. Phải tạo chuỗi mới như 'H' + s[1:]."
+      },
+      "relatedQuestionIds": [
+        "python-051",
+        "python-052",
+        "python-054",
+        "python-059",
+        "python-067"
+      ]
+    },
+    {
+      "id": "python-th-str-02",
+      "topicId": "str",
+      "difficulty": 1,
+      "heading": "Tách, nối, dọn khoảng trắng & replace()",
+      "summary": "split(',') giữ chuỗi rỗng giữa ',,'; join() chỉ chèn dấu phân cách ở GIỮA các phần tử; strip() chỉ cắt 2 đầu; replace() có tham số đếm.",
+      "content": "Cần phân biệt rõ strip() chỉ xóa khoảng trắng ở đầu và cuối (giữ nguyên dấu cách giữa các từ). Với replace(old, new, count), tham số thứ 3 giới hạn số lần thay tính từ trái sang.",
+      "keyPoints": [
+        "\"a,b,,c\".split(\",\") → ['a', 'b', '', 'c']",
+        "\"-\".join([\"2024\", \"05\", \"01\"]) → \"2024-05-01\"",
+        "\"  Py thon  \".strip() → \"Py thon\" (dài 7); thêm .replace(\" \", \"\") → \"Python\"",
+        "\"Mississippi\".replace(\"ss\", \"S\", 1) → \"MiSissippi\""
+      ],
+      "code": "print(\"a,b,,c\".split(\",\"))\nprint(\"-\".join([\"2024\", \"05\", \"01\"]))\ns = \"  Py thon  \"\nprint(len(s.strip()), s.strip().replace(\" \", \"\"))\nprint(\"Mississippi\".replace(\"ss\", \"S\", 1))",
+      "output": "['a', 'b', '', 'c']\n2024-05-01\n7 Python\nMiSissippi",
+      "commonMistakes": [
+        "Bỏ mất chuỗi rỗng '' khi cắt 'a,b,,c'.split(',').",
+        "Thêm dấu '-' ở đầu/cuối khi dùng join().",
+        "Nghĩ strip() xóa luôn khoảng trắng ở giữa chuỗi."
+      ],
+      "flashcard": {
+        "front": "Kết quả của \"a,b,,c\".split(\",\") và \"-\".join([\"2024\", \"05\", \"01\"])?",
+        "back": "['a', 'b', '', 'c'] và \"2024-05-01\"."
+      },
+      "relatedQuestionIds": [
+        "python-053",
+        "python-055",
+        "python-056",
+        "python-065"
+      ]
+    },
+    {
+      "id": "python-th-str-03",
+      "topicId": "str",
+      "difficulty": 2,
+      "heading": "Tìm kiếm, đếm, kiểm tra chuỗi & hoa/thường",
+      "summary": "find() trả -1 khi không thấy, index() ném ValueError; toán tử in phân biệt hoa/thường; title() viết hoa đầu từng từ, capitalize() chỉ ký tự đầu chuỗi.",
+      "content": "Đề thi rất hay đối chiếu các cặp dễ nhầm như find() vs index(), title() vs capitalize(), hay tên hàm isdigit(). Lưu ý count() đếm các lần xuất hiện không chồng lấp.",
+      "keyPoints": [
+        "find(x): trả chỉ số đầu tiên hoặc -1 nếu không có; index(x): ném ValueError nếu không có",
+        "count(x): đếm số lần xuất hiện (\"banana\".count(\"an\") → 2)",
+        "\"Py\" in \"Python\" → True; \"py\" in \"Python\" → False",
+        "title() → \"Hello World\"; capitalize() → \"Hello world\"",
+        "Kiểm tra toàn chữ số: s.isdigit() (không có isnumber/isint/isdigits)"
+      ],
+      "code": "w = \"banana\"\nprint(w.count(\"an\"), w.find(\"na\"), w.find(\"x\"))\ns = \"hello world\"\nprint(s.title(), \"|\", s.capitalize())\nprint(\"2024\".isdigit(), \"Py\" in \"Python\", \"py\" in \"Python\")",
+      "output": "2 2 -1\nHello World | Hello world\nTrue True False",
+      "commonMistakes": [
+        "Nghĩ find() báo lỗi hoặc index() trả -1 khi không tìm thấy.",
+        "Gõ nhầm isnumber() / isdigits() thay vì isdigit()."
+      ],
+      "flashcard": {
+        "front": "Phân biệt find() vs index() và title() vs capitalize()?",
+        "back": "Không tìm thấy: find() → -1, index() → ValueError.\ntitle(): hoa đầu MỖI từ; capitalize(): chỉ hoa ký tự đầu CẢ chuỗi."
+      },
+      "relatedQuestionIds": [
+        "python-057",
+        "python-058",
+        "python-060",
+        "python-061",
+        "python-068"
+      ]
+    },
+    {
+      "id": "python-th-str-04",
+      "topicId": "str",
+      "difficulty": 2,
+      "heading": "Mã ký tự ord()/chr(), so sánh & max(key=len)",
+      "summary": "Chuỗi so sánh theo từng ký tự dựa trên mã số Unicode ('A'=65 < 'a'=97); max() gặp nhiều phần tử bằng khóa sẽ chọn phần tử đứng trước.",
+      "content": "So sánh \"10\" < \"9\" ra True vì Python so ký tự đầu '1' (49) với '9' (57) chứ không đổi sang số. Hàm ord() lấy mã số của 1 ký tự, chr() đổi mã số ngược lại thành ký tự.",
+      "keyPoints": [
+        "Nên thuộc: '0' = 48, 'A' = 65, 'a' = 97 (chữ HOA nhỏ hơn chữ thường)",
+        "\"a\" < \"B\" → False (97 < 66 sai); \"10\" < \"9\" → True ('1' < '9')",
+        "max(words, key=len): nếu bằng độ dài, trả về từ gặp TRƯỚC"
+      ],
+      "code": "print(ord(\"A\") + 1, chr(98))\nprint(\"a\" < \"B\", \"apple\" < \"banana\", \"10\" < \"9\")\nwords = \"the quick brown fox\".split()\nprint(max(words, key=len), sorted(words)[0])",
+      "output": "66 b\nFalse True True\nquick brown",
+      "commonMistakes": [
+        "So sánh \"10\" < \"9\" như số nguyên.",
+        "Nghĩ chữ thường nhỏ hơn chữ hoa ('a' < 'B')."
+      ],
+      "flashcard": {
+        "front": "Kết quả của \"a\" < \"B\" và \"10\" < \"9\"?",
+        "back": "False (ord('a')=97 > ord('B')=66) và True (so ký tự đầu '1' < '9')."
+      },
+      "relatedQuestionIds": [
+        "python-062",
+        "python-064",
+        "python-066"
+      ]
+    },
+    {
+      "id": "python-th-str-05",
+      "topicId": "str",
+      "difficulty": 3,
+      "heading": "Định dạng chuỗi bằng f-string",
+      "summary": "Cú pháp {giá_trị:[fill][align][width][.precision][type]} — ví dụ 06.2f là độ dài 6, 2 số lẻ, điền 0 bên trái; *>5 căn phải độ rộng 5 bằng '*'.",
+      "content": "Trong f-string, ký tự '<' căn trái, '>' căn phải. Tổng độ rộng width tính cả dấu chấm thập phân đối với số thực.",
+      "keyPoints": [
+        "{7.5:06.2f} → '007.50' (f: số thực, .2: 2 số lẻ, 6: tổng 6 ký tự, 0: điền số 0 trái)",
+        "{42:*>5d} → '***42' (căn phải); {42:*<5d} → '42***' (căn trái)",
+        "{7:03d} → '007' (d: số nguyên, điền 0 cho đủ 3 chữ số)"
+      ],
+      "code": "a, n = 7.5, 42\nprint(f\"{a:06.2f}|{n:*>5d}|{n:*<5d}|\")\nprint(f\"{'An':*>5}|{7:03d}\")",
+      "output": "007.50|***42|42***|\n***An|007",
+      "commonMistakes": [
+        "Quên tính dấu chấm '.' vào tổng độ rộng 6 của 06.2f.",
+        "Nhầm chiều mũi tên '>' (căn phải) và '<' (căn trái)."
+      ],
+      "flashcard": {
+        "front": "Giải thích đặc tả f\"{7.5:06.2f}\" và f\"{42:*>5d}\"?",
+        "back": "'007.50' (6 ký tự kể cả dấu chấm, 2 lẻ, điền 0) và '***42' (căn phải, rộng 5, điền *)."
+      },
+      "relatedQuestionIds": [
+        "python-047",
+        "python-063"
+      ]
+    },
+    {
+      "id": "python-th-fn-01",
+      "topicId": "fn",
+      "difficulty": 1,
+      "heading": "Định nghĩa hàm, return & giá trị mặc định",
+      "summary": "Dùng def để tạo hàm; hàm không có return mặc định trả None; return a, b trả về tuple; print() không phải return.",
+      "content": "Nếu tham số có giá trị mặc định (b=2), khi gọi không truyền sẽ tự dùng giá trị mặc định. Lưu ý: đối số theo vị trí (không có tên) luôn phải đứng TRƯỚC đối số theo từ khóa (có tên).",
+      "keyPoints": [
+        "Từ khóa định nghĩa hàm: def (không phải function/func/define)",
+        "return a, b thực chất trả về tuple (a, b) nên có thể unpack x, y = f()",
+        "Hàm không có return trả về None",
+        "f(1, c=3, b=2) hợp lệ; f(1, c=3, 2) gây SyntaxError"
+      ],
+      "code": "def f(a, b=2):\n    return b, a\nx, y = f(3)\nprint(x, y, type(f(3)))",
+      "output": "2 3 <class 'tuple'>",
+      "commonMistakes": [
+        "Nghĩ hàm chỉ có print(\"Hi\") sẽ trả về \"Hi\" thay vì None.",
+        "Truyền đối số không tên sau đối số có tên khi gọi hàm."
+      ],
+      "flashcard": {
+        "front": "Hàm không có return trả về gì? return a, b trả về kiểu dữ liệu nào?",
+        "back": "Trả về None. return a, b tự gói thành tuple (a, b)."
+      },
+      "relatedQuestionIds": [
+        "python-069",
+        "python-070",
+        "python-077",
+        "python-078",
+        "python-079",
+        "python-084"
+      ]
+    },
+    {
+      "id": "python-th-fn-02",
+      "topicId": "fn",
+      "difficulty": 3,
+      "heading": "Bẫy mutable default argument (lst=[])",
+      "summary": "Giá trị mặc định kiểu mutable như lst=[] chỉ được tạo MỘT LẦN lúc định nghĩa hàm, dùng chung cho mọi lần gọi.",
+      "content": "Nếu gọi add(1) rồi add(2) trên def add(x, lst=[]), cả hai lần đều sửa chung một list nên sau 2 lần list thành [1, 2]. Cách sửa chuẩn là đặt mặc định lst=None rồi khởi tạo bên trong hàm.",
+      "keyPoints": [
+        "def add(x, lst=[]): → lst được tái sử dụng giữa các lần gọi!",
+        "Trong print(add(1), add(2)), Python tính cả 2 đối số xong mới in → cùng thấy [1, 2] [1, 2]",
+        "Cách viết an toàn: def add(x, lst=None): if lst is None: lst = []"
+      ],
+      "code": "def add(x, lst=[]):\n    lst.append(x)\n    return lst\nprint(add(1), add(2))",
+      "output": "[1, 2] [1, 2]",
+      "commonMistakes": [
+        "Nghĩ print(add(1), add(2)) in ra [1] [2] hoặc [1] [1, 2]."
+      ],
+      "flashcard": {
+        "front": "def add(x, lst=[]): lst.append(x); return lst → print(add(1), add(2)) in gì?",
+        "back": "[1, 2] [1, 2], vì list mặc định chỉ tạo 1 lần duy nhất và cả 2 lời gọi trả về cùng đối tượng list đó."
+      },
+      "relatedQuestionIds": [
+        "python-071"
+      ]
+    },
+    {
+      "id": "python-th-fn-03",
+      "topicId": "fn",
+      "difficulty": 3,
+      "heading": "Phạm vi biến: local, global, nonlocal & truyền tham chiếu",
+      "summary": "Gán trong hàm mặc định tạo biến cục bộ; x += 1 không có global gây UnboundLocalError; closure dùng nonlocal để sửa biến hàm bao ngoài.",
+      "content": "Python quyết định phạm vi biến TRƯỚC khi chạy thân hàm: nếu có phép gán cho x (kể cả x += 1) mà không khai báo global/nonlocal thì x được coi là local. Khi truyền list a vào hàm: x.append() sửa trực tiếp list gốc, nhưng x = [9] chỉ chuyển nhãn x sang list mới.",
+      "keyPoints": [
+        "x = 5 trong hàm không làm đổi biến x = 10 toàn cục",
+        "x += 1 trong hàm mà thiếu global x → UnboundLocalError",
+        "Closure (hàm lồng hàm) nhớ biến outer; dùng nonlocal để thay đổi biến đó",
+        "x.append(1) ảnh hưởng list ngoài; gán x = [9] cắt đứt liên kết với biến ngoài"
+      ],
+      "code": "def outer():\n    count = 0\n    def inner():\n        nonlocal count\n        count += 1\n        return count\n    return inner\nc = outer()\nc()\nprint(c())",
+      "output": "2",
+      "commonMistakes": [
+        "Nhầm UnboundLocalError với NameError khi có x += 1 trong hàm.",
+        "Tưởng x = [9] bên trong hàm sẽ ghi đè luôn list a ở ngoài."
+      ],
+      "flashcard": {
+        "front": "Tại sao def f(): x += 1 (với x = 10 ở ngoài) gây UnboundLocalError?",
+        "back": "Vì x += 1 là phép gán nên Python coi x là biến cục bộ, nhưng lúc đọc vế phải x cục bộ chưa có giá trị. Cần thêm global x."
+      },
+      "relatedQuestionIds": [
+        "python-072",
+        "python-073",
+        "python-082",
+        "python-085"
+      ]
+    },
+    {
+      "id": "python-th-fn-04",
+      "topicId": "fn",
+      "difficulty": 2,
+      "heading": "*args và **kwargs",
+      "summary": "*args gom các đối số theo vị trí thành tuple; **kwargs gom các đối số theo tên (key=val) thành dict.",
+      "content": "Khi muốn tính tổng trong def tong(*so), truyền trực tiếp sum(so) chứ KHÔNG viết sum(*so), vì so đã là tuple (1, 2, 3) sẵn rồi. Với dict **kw, sorted(kw) chỉ sắp xếp các khóa (keys).",
+      "keyPoints": [
+        "*args → tuple: f(1, 2, 3) cho args = (1, 2, 3)",
+        "**kw → dict: f(b=1, a=2) cho kw = {'b': 1, 'a': 2}",
+        "sorted(kw) → ['a', 'b'] (danh sách keys đã sắp xếp)",
+        "sum(so) đúng; sum(*so) bị hiểu thành sum(1, 2, 3) → lỗi"
+      ],
+      "code": "def f(*args):\n    return len(args), sum(args)\ndef g(**kw):\n    return sorted(kw)\nprint(f(1, 2, 3), g(b=1, a=2))",
+      "output": "(3, 6) ['a', 'b']",
+      "commonMistakes": [
+        "Tưởng *args gom thành list thay vì tuple.",
+        "Dùng sum(*so) thay vì sum(so)."
+      ],
+      "flashcard": {
+        "front": "*args và **kwargs nhận kiểu dữ liệu nào bên trong hàm?",
+        "back": "*args là tuple (gom đối số vị trí); **kwargs là dict (gom đối số tên=giá_trị)."
+      },
+      "relatedQuestionIds": [
+        "python-074",
+        "python-075",
+        "python-086"
+      ]
+    },
+    {
+      "id": "python-th-fn-05",
+      "topicId": "fn",
+      "difficulty": 2,
+      "heading": "lambda, sorted(key=...), map, filter & đệ quy",
+      "summary": "lambda là hàm ẩn danh 1 dòng; map/filter trả về iterator (cần bọc list() để xem); đệ quy luôn cần điều kiện dừng (base case).",
+      "content": "Trong sorted(nums, key=lambda x: abs(x)), hàm key chỉ dùng để so sánh xếp thứ tự, kết quả vẫn giữ nguyên các phần tử gốc. Trong filter(), các giá trị khác 0 (truthy) được giữ lại, giá trị 0 (falsy) bị loại.",
+      "keyPoints": [
+        "sorted([3, -1, 2], key=lambda x: abs(x)) → [-1, 2, 3]",
+        "list(map(lambda x: x * 2, [1, 2, 3])) → [2, 4, 6]",
+        "list(filter(lambda x: x % 2, range(6))) → [1, 3, 5] (giữ số lẻ vì dư 1 là truthy)",
+        "Đệ quy: f(n) = n + f(n - 1), dừng khi n == 0 → f(4) = 10"
+      ],
+      "code": "print(sorted([3, -1, 2], key=lambda x: abs(x)))\nprint(list(map(lambda x: x * 2, [1, 2, 3])))\nprint(list(filter(lambda x: x % 2, range(6))))",
+      "output": "[-1, 2, 3]\n[2, 4, 6]\n[1, 3, 5]",
+      "commonMistakes": [
+        "Tưởng sorted(..., key=abs) làm thay đổi phần tử -1 thành 1.",
+        "Quên bọc list() khi in kết quả của map()/filter()."
+      ],
+      "flashcard": {
+        "front": "list(filter(lambda x: x % 2, range(6))) trả về gì?",
+        "back": "[1, 3, 5] (số lẻ chia 2 dư 1 → truthy nên giữ; số chẵn dư 0 → falsy nên bỏ)."
+      },
+      "relatedQuestionIds": [
+        "python-076",
+        "python-080",
+        "python-081",
+        "python-083"
+      ]
+    },
+    {
+      "id": "python-th-cls-01",
+      "topicId": "cls",
+      "difficulty": 1,
+      "heading": "Class, __init__ và tham số self",
+      "summary": "Tạo lớp bằng class; __init__ tự chạy khi khởi tạo đối tượng; self đại diện cho chính đối tượng đang gọi phương thức.",
+      "content": "Khi gọi a.hi(), Python ngầm chuyển thành A.hi(a) — truyền chính đối tượng a làm đối số đầu tiên. Do đó nếu phương thức thường thiếu tham số self thì lúc gọi sẽ văng TypeError.",
+      "keyPoints": [
+        "Định nghĩa lớp: class TenLop: (không dùng struct)",
+        "__init__(self, ...): tự động gọi ngay khi tạo đối tượng",
+        "self là quy ước đặt tên cho đối tượng hiện tại (không truyền tay khi gọi d.speak())",
+        "Thiếu self trong phương thức thường → chỉ báo TypeError tại dòng gọi a.hi()"
+      ],
+      "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return self.name + \" gâu\"\nprint(Dog(\"Lu\").speak())",
+      "output": "Lu gâu",
+      "commonMistakes": [
+        "Cho rằng thiếu self gây SyntaxError ở dòng định nghĩa def hi(): (thực tế lỗi ở dòng gọi a.hi()).",
+        "Tưởng self là từ khóa bắt buộc phải đúng chính tả 'self'."
+      ],
+      "flashcard": {
+        "front": "Nếu def hi(): return 'hi' trong class A rồi gọi A().hi() thì lỗi gì và ở dòng nào?",
+        "back": "TypeError tại dòng gọi A().hi() (hàm không nhận đối số nào nhưng Python tự truyền self vào)."
+      },
+      "relatedQuestionIds": [
+        "python-087",
+        "python-088",
+        "python-089",
+        "python-090",
+        "python-097"
+      ]
+    },
+    {
+      "id": "python-th-cls-02",
+      "topicId": "cls",
+      "difficulty": 3,
+      "heading": "Thuộc tính lớp (class) vs thuộc tính đối tượng (instance)",
+      "summary": "Thuộc tính khai báo thẳng trong thân class được DÙNG CHUNG; gán a.x = 5 tạo thuộc tính riêng cho a, không sửa A.x.",
+      "content": "Nếu khai báo items = [] ở cấp lớp, mọi đối tượng đều thao tác chung lên 1 list duy nhất! Để mỗi đối tượng có list riêng, phải viết self.items = [] bên trong __init__. Với biến đếm số đối tượng, dùng C.n += 1.",
+      "keyPoints": [
+        "class A: items = [] → a.items.append(1) làm b.items cũng thành [1]",
+        "class C: n = 0; C.n += 1 trong __init__ → cả C.n và x.n đều đọc thấy tổng số lần tạo",
+        "a.x = 5 che khuất (shadow) A.x trên riêng a: A.x vẫn giữ nguyên giá trị cũ"
+      ],
+      "code": "class A:\n    x = 1\n    items = []\na, b = A(), A()\na.items.append(1)\na.x = 5\nprint(b.items, A.x, a.x)",
+      "output": "[1] 1 5",
+      "commonMistakes": [
+        "Tưởng a.x = 5 sẽ sửa luôn thuộc tính lớp A.x.",
+        "Quên đưa list/dict vào __init__ khiến các instance dùng chung dữ liệu."
+      ],
+      "flashcard": {
+        "front": "class A: x = 1; a = A(); a.x = 5 → print(A.x, a.x) in ra gì?",
+        "back": "1 5 (gán a.x tạo thuộc tính riêng cho instance a, không thay đổi A.x)."
+      },
+      "relatedQuestionIds": [
+        "python-091",
+        "python-092",
+        "python-104"
+      ]
+    },
+    {
+      "id": "python-th-cls-03",
+      "topicId": "cls",
+      "difficulty": 2,
+      "heading": "Kế thừa, super(), MRO & isinstance/type",
+      "summary": "Cú pháp kế thừa: class B(A):; nếu B tự viết __init__ thì phải gọi super().__init__(); đa kế thừa D(B, C) tìm theo thứ tự MRO D → B → C → A.",
+      "content": "Lớp con có thể ghi đè (override) phương thức của lớp cha. Khi kiểm tra kiểu: isinstance(b, A) tính cả kế thừa nên ra True, còn type(b) == A đòi đúng lớp chính xác nên ra False.",
+      "keyPoints": [
+        "Kế thừa: class Student(Person): (không dùng từ khóa extends)",
+        "B tự viết __init__ mà không gọi super().__init__() → thiếu thuộc tính của A (AttributeError)",
+        "Đa kế thừa hình thoi class D(B, C) với B(A), C(A): thứ tự tìm là D → B → C → A",
+        "isinstance(b, A) là True; type(b) == A là False"
+      ],
+      "code": "class A:\n    def f(self): return \"A\"\nclass B(A): pass\nclass C(A):\n    def f(self): return \"C\"\nclass D(B, C): pass\nprint(D().f(), isinstance(B(), A), type(B()) == A)",
+      "output": "C True False",
+      "commonMistakes": [
+        "Nghĩ Python tự động gọi __init__ của lớp cha khi lớp con có __init__ riêng.",
+        "Tưởng D(B, C) tìm B → A → C (thực tế C3 MRO đưa lớp gốc chung A xuống cuối: D → B → C → A)."
+      ],
+      "flashcard": {
+        "front": "Trong hình thoi B(A), C(A), D(B, C) — thứ tự tìm phương thức (MRO) của D là gì?",
+        "back": "D → B → C → A (lớp cha bên trái tìm trước, lớp gốc chung A tìm cuối cùng)."
+      },
+      "relatedQuestionIds": [
+        "python-093",
+        "python-094",
+        "python-095",
+        "python-098",
+        "python-101",
+        "python-106"
+      ]
+    },
+    {
+      "id": "python-th-cls-04",
+      "topicId": "cls",
+      "difficulty": 2,
+      "heading": "Magic methods: __str__, __len__, __eq__",
+      "summary": "print() gọi __str__, len() gọi __len__, và == mặc định so sánh danh tính đối tượng nếu lớp chưa định nghĩa __eq__.",
+      "content": "Các phương thức có 2 dấu gạch dưới ở đầu và cuối (dunder/magic methods) giúp đối tượng tự tích hợp với hàm và toán tử sẵn có của Python.",
+      "keyPoints": [
+        "__str__: quyết định chuỗi in ra khi gọi print(obj) (không có sẽ in <__main__.P object at 0x...>)",
+        "__len__: cho phép gọi len(obj)",
+        "Không có __eq__: P(1) == P(1) trả về False vì là 2 đối tượng riêng trong bộ nhớ"
+      ],
+      "code": "class P:\n    def __init__(self, n): self.n = n\n    def __str__(self): return f\"P({self.n})\"\nprint(P(5), P(5) == P(5))",
+      "output": "P(5) False",
+      "commonMistakes": [
+        "Tưởng hai đối tượng P(1) == P(1) tự động so sánh thuộc tính bên trong thành True."
+      ],
+      "flashcard": {
+        "front": "Nếu class P chỉ có __init__ (không có __eq__), P(1) == P(1) trả về gì?",
+        "back": "False, vì mặc định == so sánh xem hai bên có phải cùng một đối tượng không."
+      },
+      "relatedQuestionIds": [
+        "python-096",
+        "python-102",
+        "python-105"
+      ]
+    },
+    {
+      "id": "python-th-cls-05",
+      "topicId": "cls",
+      "difficulty": 3,
+      "heading": "@classmethod, @property & name mangling (__x)",
+      "summary": "@classmethod nhận cls; @property biến phương thức thành thuộc tính (không ngoặc); thuộc tính __x bị đổi tên thành _TenLop__x.",
+      "content": "Python không khóa kín hoàn toàn thuộc tính private. Khi đặt tên bắt đầu bằng 2 gạch dưới (như self.__x trong lớp A), trình thông dịch ngầm đổi tên thành _A__x để tránh vô tình ghi đè ở lớp con.",
+      "keyPoints": [
+        "Phương thức thường nhận self; @classmethod nhận cls; @staticmethod không tự nhận gì",
+        "@property: gọi r.area KHÔNG có ngoặc () (viết r.area() sẽ lỗi)",
+        "a.__x báo AttributeError, nhưng a._A__x vẫn truy cập được giá trị"
+      ],
+      "code": "class R:\n    def __init__(self, w, h):\n        self.w, self.h = w, h\n        self.__secret = 99\n    @property\n    def area(self): return self.w * self.h\nr = R(2, 3)\nprint(r.area, r._R__secret)",
+      "output": "6 99",
+      "commonMistakes": [
+        "Gọi r.area() kèm dấu ngoặc khi đã dùng @property.",
+        "Nghĩ __x hoàn toàn không thể truy cập được từ bên ngoài."
+      ],
+      "flashcard": {
+        "front": "Với class A có self.__x = 1, cách truy cập nào hợp lệ từ đối tượng a = A()?",
+        "back": "a._A__x (a.__x báo AttributeError vì cơ chế name mangling)."
+      },
+      "relatedQuestionIds": [
+        "python-099",
+        "python-100",
+        "python-103"
+      ]
+    },
+    {
+      "id": "python-th-mod-01",
+      "topicId": "mod",
+      "difficulty": 1,
+      "heading": "Các kiểu import, bí danh as & rủi ro import *",
+      "summary": "from math import sqrt chỉ tạo tên sqrt (không tạo math); import math as m chỉ tạo m; tránh from mod import * vì dễ đè tên.",
+      "content": "Tên nào được đưa vào namespace phụ thuộc đúng vào cách bạn viết câu lệnh import. Dù dùng import rút gọn hay import riêng lẻ, dùng tên cũ không tồn tại sẽ lập tức gây NameError.",
+      "keyPoints": [
+        "import math as m → dùng m.pi (viết math.pi lỗi NameError)",
+        "from math import sqrt → dùng sqrt(9) (viết math.sqrt(4) lỗi NameError)",
+        "Tránh from math import * vì đưa mọi tên vào file hiện tại, dễ ghi đè hàm/biến trùng tên và khó bảo trì"
+      ],
+      "code": "import math as m\nfrom math import pi\nprint(m.sqrt(25), round(pi, 2))",
+      "output": "5.0 3.14",
+      "commonMistakes": [
+        "Sau khi chạy from math import sqrt hoặc import math as m lại gọi math.sqrt()."
+      ],
+      "flashcard": {
+        "front": "Vì sao không nên dùng from math import * trong chương trình lớn?",
+        "back": "Dễ ghi đè biến/hàm trùng tên trong chương trình và làm khó biết hàm đó đến từ module nào."
+      },
+      "relatedQuestionIds": [
+        "python-108",
+        "python-109",
+        "python-110",
+        "python-117",
+        "python-119"
+      ]
+    },
+    {
+      "id": "python-th-mod-02",
+      "topicId": "mod",
+      "difficulty": 2,
+      "heading": "Thư viện chuẩn hay gặp: math, random, datetime, collections",
+      "summary": "math.sqrt() luôn trả float; random.randint(1, 3) tính cả 3; Counter.most_common(1) trả list tuple; date tự hiểu năm nhuận.",
+      "content": "Bốn module chuẩn này xuất hiện liên tục trong bài kiểm tra cơ bản. Điểm bẫy chính nằm ở kiểu dữ liệu trả về và cận trên của hàm ngẫu nhiên.",
+      "keyPoints": [
+        "math.sqrt(25) → 5.0 (luôn là float)",
+        "random.randint(1, 3) → có thể là 1, 2 hoặc 3 (TÍNH CẢ cận trên); random.choice(lst) chọn 1 phần tử không sửa lst (shuffle mới xáo trộn)",
+        "Counter(\"aabbbc\").most_common(1) → [('b', 3)] (list chứa tuple)",
+        "date(2024, 2, 28) + timedelta(days=2) → 2024-03-01 (2024 nhuận, tháng 2 có 29 ngày)"
+      ],
+      "code": "import math\nfrom collections import Counter\nfrom datetime import date, timedelta\nprint(math.sqrt(25))\nprint(Counter(\"aabbbc\").most_common(1))\nprint(date(2024, 2, 28) + timedelta(days=2))",
+      "output": "5.0\n[('b', 3)]\n2024-03-01",
+      "commonMistakes": [
+        "Nghĩ randint(1, 3) giống range(1, 3) (bỏ số 3).",
+        "Nghĩ Counter.most_common(1) trả tuple ('b', 3) thay vì list [('b', 3)].",
+        "Quên 2024 là năm nhuận khi cộng timedelta."
+      ],
+      "flashcard": {
+        "front": "math.sqrt(25), random.randint(1, 3) và Counter('aabbbc').most_common(1) trả về gì?",
+        "back": "5.0 (float); số nguyên 1, 2 hoặc 3 (lấy cả 3); [('b', 3)] (list chứa tuple)."
+      },
+      "relatedQuestionIds": [
+        "python-107",
+        "python-111",
+        "python-112",
+        "python-115",
+        "python-118"
+      ]
+    },
+    {
+      "id": "python-th-mod-03",
+      "topicId": "mod",
+      "difficulty": 3,
+      "heading": "Biến __name__ & bộ nhớ đệm (cache) khi import",
+      "summary": "File chạy trực tiếp có __name__ == '__main__', file bị import có __name__ là tên file; import trùng nhiều lần chỉ chạy code cấp cao nhất 1 lần.",
+      "content": "Mỗi module được Python lưu vào bộ nhớ đệm (sys.modules) sau lần import đầu tiên. Khi bạn import tien_ich hai lần liên tiếp, code ở ngoài hàm trong tien_ich.py chỉ chạy đúng 1 lần.",
+      "keyPoints": [
+        "python main.py → trong main.py thì __name__ == \"__main__\"",
+        "import tien_ich → trong tien_ich.py thì __name__ == \"tien_ich\"",
+        "Import cùng một module nhiều lần: code cấp cao nhất chỉ chạy 1 lần"
+      ],
+      "code": "print(__name__)",
+      "output": "__main__",
+      "commonMistakes": [
+        "Tưởng print(__name__) trong file tien_ich.py được import bởi main.py sẽ in '__main__' hoặc 'main'.",
+        "Nghĩ import 2 lần sẽ chạy file module 2 lần hoặc báo lỗi."
+      ],
+      "flashcard": {
+        "front": "File tien_ich.py chứa print(__name__). Khi chạy main.py có dòng import tien_ich, màn hình in gì?",
+        "back": "tien_ich (tên module bị import). Chỉ file chạy trực tiếp mới có __name__ == '__main__'."
+      },
+      "relatedQuestionIds": [
+        "python-113",
+        "python-114"
+      ]
+    },
+    {
+      "id": "python-th-mod-04",
+      "topicId": "mod",
+      "difficulty": 2,
+      "heading": "Package & cơ chế tìm module qua sys.path",
+      "summary": "Module là 1 file .py; Package là thư mục chứa nhiều module (thường có __init__.py); Python dò module theo thứ tự trong sys.path.",
+      "content": "Đứng đầu danh sách sys.path luôn là thư mục chứa file đang chạy, rồi mới tới các thư viện cài đặt của Python. Vì thế nếu bạn tự đặt tên file trùng module chuẩn (ví dụ random.py), Python sẽ import nhầm chính file của bạn.",
+      "keyPoints": [
+        "Module = 1 file .py; Package = thư mục chứa nhiều module (thường có __init__.py)",
+        "Thứ tự tìm: sys.path (bắt đầu từ thư mục file đang chạy → thư viện chuẩn)",
+        "Không nên đặt tên file code trùng tên module chuẩn (random.py, math.py...)"
+      ],
+      "code": "import sys\nprint(type(sys.path), len(sys.path) > 0)",
+      "output": "<class 'list'> True",
+      "commonMistakes": [
+        "Nghĩ Python chỉ tìm module trong thư mục cài đặt hoặc trên Internet."
+      ],
+      "flashcard": {
+        "front": "Khi chạy import ten_module, Python tìm file module theo thứ tự nào?",
+        "back": "Lần lượt trong danh sách sys.path (bắt đầu từ thư mục chứa file đang chạy, rồi đến thư mục thư viện)."
+      },
+      "relatedQuestionIds": [
+        "python-116",
+        "python-120"
+      ]
+    },
+    {
+      "id": "python-th-exc-01",
+      "topicId": "exc",
+      "difficulty": 1,
+      "heading": "Phân biệt 3 loại lỗi: Syntax, Runtime, Logic",
+      "summary": "Syntax Error sai ngữ pháp (không chạy được); Runtime Error xảy ra lúc đang chạy; Logic Error chạy xong nhưng sai kết quả.",
+      "content": "Lỗi cú pháp bị Python phát hiện trước khi chạy dòng lệnh đầu tiên (ví dụ thiếu dấu ':', ngoặc). Lỗi thực thi xảy ra giữa chừng khi gặp tình huống không hợp lệ như chia cho 0 hoặc sai kiểu dữ liệu.",
+      "keyPoints": [
+        "Syntax Error: vi phạm quy tắc ngữ pháp → không thể chạy",
+        "Runtime Error: đúng cú pháp nhưng lỗi lúc thực thi (ZeroDivisionError, TypeError, ValueError...)",
+        "Logic Error: không văng lỗi nhưng thuật toán sai → kết quả sai"
+      ],
+      "code": "# SyntaxError: thieu dau ':' -> if x > 3\n# RuntimeError: 10 / 0 -> ZeroDivisionError\n# LogicError: tinh trung binh quen ngoac (a + b / 2)\nprint(\"OK\")",
+      "output": "OK",
+      "commonMistakes": [
+        "Nhầm lỗi vi phạm cú pháp với lỗi thực thi."
+      ],
+      "flashcard": {
+        "front": "Phân biệt nhanh Syntax Error, Runtime Error và Logic Error?",
+        "back": "Syntax: sai ngữ pháp (không chạy được). Runtime: sập lúc đang chạy. Logic: chạy xong nhưng sai kết quả."
+      },
+      "relatedQuestionIds": [
+        "python-010"
+      ]
+    },
+    {
+      "id": "python-th-exc-02",
+      "topicId": "exc",
+      "difficulty": 2,
+      "heading": "try / except, raise & thứ tự bắt lỗi",
+      "summary": "Ngoại lệ cụ thể đặt trên, Exception đặt cuối; lỗi đã được bắt thì chương trình chạy tiếp; lỗi xảy ra trước phép gán làm biến chưa được tạo.",
+      "content": "Python dò các khối except từ trên xuống và chạy khối ĐẦU TIÊN khớp. Nếu đặt except Exception: ở đầu, nó sẽ \"nuốt\" hết mọi lỗi và các nhánh cụ thể phía sau không bao giờ được chạy. Ngoài ra, nếu val = int(\"abc\") lỗi, phép gán không hoàn tất nên gọi print(val) bên ngoài sẽ văng NameError.",
+      "keyPoints": [
+        "Quy tắc đặt except: lỗi cụ thể (ZeroDivisionError, ValueError) đặt trên; Exception đặt cuối",
+        "Dùng raise ValueError(\"...\") để chủ động phát sinh lỗi",
+        "Lỗi đã được bắt bởi except khớp thì chương trình KHÔNG bị dừng",
+        "s = \"abc\"; try: val = int(s) except ValueError: ... → sau đó print(val) báo NameError vì val chưa kịp gán"
+      ],
+      "code": "s = \"abc\"\ntry:\n    val = int(s)\nexcept ValueError:\n    print(\"Bat duoc ValueError\")\n# print(val)  -> se bi NameError!",
+      "output": "Bat duoc ValueError",
+      "commonMistakes": [
+        "Đặt except Exception: trước các except cụ thể.",
+        "Nghĩ phép gán val = int('abc') lỗi rồi vẫn tồn tại biến val."
+      ],
+      "flashcard": {
+        "front": "Vì sao không nên đặt except Exception: ở đầu chuỗi các khối except?",
+        "back": "Vì Exception bắt hầu hết mọi ngoại lệ trước khi các khối except cụ thể phía sau có cơ hội chạy."
+      },
+      "relatedQuestionIds": [
+        "python-031",
+        "python-038",
+        "python-044",
+        "python-045"
+      ]
+    },
+    {
+      "id": "python-th-exc-03",
+      "topicId": "exc",
+      "difficulty": 3,
+      "heading": "Thứ tự chạy try → except / else → finally",
+      "summary": "else chỉ chạy khi KHÔNG có lỗi trong try; finally LUÔN chạy dù có lỗi, không lỗi, hay gặp break/continue/return.",
+      "content": "Đây là câu hỏi kinh điển mức Khó. Ngay cả khi trong khối except có lệnh continue hoặc break để nhảy vòng hoặc thoát vòng lặp, Python vẫn BẮT BUỘC chạy khối finally trước khi chuyển đi.",
+      "keyPoints": [
+        "Không lỗi: try → else → finally",
+        "Có lỗi (và bắt được): try → except → finally",
+        "Kể cả gặp continue hay break trong except, finally VẪN chạy trước!"
+      ],
+      "code": "res = []\nfor i in range(4):\n    try:\n        if i == 1:\n            raise ValueError\n        if i == 3:\n            raise KeyError\n        res.append(i)\n    except ValueError:\n        res.append(-1)\n        continue\n    except KeyError:\n        break\n    else:\n        res.append(10)\n    finally:\n        res.append(99)\nprint(res)",
+      "output": "[0, 10, 99, -1, 99, 2, 10, 99, 99]",
+      "commonMistakes": [
+        "Tưởng continue ở i=1 và break ở i=3 sẽ bỏ qua khối finally (làm thiếu 2 số 99)."
+      ],
+      "flashcard": {
+        "front": "Trong try/except/else/finally, nếu except gặp lệnh break hoặc continue thì finally có chạy không?",
+        "back": "CÓ. Khối finally luôn chạy trước khi break thoát vòng lặp hoặc continue sang lượt mới."
+      },
+      "relatedQuestionIds": [
+        "python-045",
+        "python-050"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1904 @@
+{
+  "subject": {
+    "id": "python",
+    "name": "Python"
+  },
+  "topics": {
+    "cb": "Cơ bản",
+    "dk": "Điều kiện",
+    "lp": "Vòng lặp",
+    "ds": "List/Tuple/Set/Dict",
+    "str": "Chuỗi",
+    "fn": "Hàm",
+    "cls": "Class",
+    "mod": "Module",
+    "exc": "Lỗi & ngoại lệ"
+  },
+  "difficulties": {
+    "1": "Dễ",
+    "2": "Trung bình",
+    "3": "Khó"
+  },
+  "questions": [
+    {
+      "id": "python-001",
+      "topicId": "cb",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "\"0o\" là tiền tố thuộc hệ đếm?",
+      "options": [
+        "Thập lục phân",
+        "Nhị phân",
+        "Thập phân",
+        "Bát phân",
+        "Không phải từ nào nên chỉ"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Mỗi hệ đếm có một tiền tố (chữ đứng đầu) riêng:\n• 0b → nhị phân (b = binary), ví dụ 0b101 = 5\n• 0o → bát phân (o = octal), ví dụ 0o10 = 8\n• 0x → thập lục phân (x = hexa), ví dụ 0x1F = 31\nVậy 0o là hệ bát phân (cơ số 8)."
+    },
+    {
+      "id": "python-002",
+      "topicId": "cb",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Hàm bool(False + 1) trả về giá trị?",
+      "options": [
+        "True",
+        "1",
+        "Gây ra lỗi",
+        "False"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Bước 1: Khi tính toán, Python coi False là 0 và True là 1.\nBước 2: False + 1 = 0 + 1 = 1.\nBước 3: bool(1): mọi số khác 0 khi đổi sang bool đều là True.\nKết quả là True (không phải số 1, vì bool() chỉ trả về True hoặc False)."
+    },
+    {
+      "id": "python-003",
+      "topicId": "lp",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Tìm dòng lệnh gây lỗi khi chạy đoạn chương trình sau:",
+      "code": "Dòng 1: total = 0\nDòng 2: for i in range(5):\nDòng 3:     total += i\nDòng 4: print(total)",
+      "options": [
+        "Dòng 1",
+        "Dòng 2",
+        "Dòng 3",
+        "Không có dòng nào gây lỗi (hoặc Dòng 4 nếu bị thụt lề sai)"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Chạy thử từng bước: total bắt đầu = 0, range(5) cho i = 0, 1, 2, 3, 4.\nCộng dồn: 0 + 0 + 1 + 2 + 3 + 4 = 10 → in ra 10.\nCác dòng đều đúng cú pháp (có dấu : sau for, dòng 3 thụt vào đúng) nên không có dòng nào gây lỗi."
+    },
+    {
+      "id": "python-004",
+      "topicId": "ds",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Điền biểu thức vào chỗ trống để lấy ra các phần tử nằm ở các chỉ mục lẻ của danh sách frames sau khi đã đảo ngược thứ tự toàn bộ danh sách, đồng thời chỉ lấy các phần tử đứng sau phần tử đầu tiên của danh sách đã đảo ngược đó (kết quả mong đợi: [\"F4\", \"F2\", \"F0\"]):",
+      "code": "frames = [f\"F{i}\" for i in range(6)]\nselected = frames[::-1][_____]\nprint(selected)",
+      "options": [
+        "1::2",
+        "::2",
+        "1:5:2",
+        "0::2"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Bước 1: frames = ['F0', 'F1', 'F2', 'F3', 'F4', 'F5'].\nBước 2: frames[::-1] đảo ngược → ['F5', 'F4', 'F3', 'F2', 'F1', 'F0'] (chỉ số 0 → 5).\nBước 3: cần ['F4', 'F2', 'F0'] = các phần tử ở chỉ số 1, 3, 5 → bắt đầu từ 1, mỗi lần nhảy 2: [1::2].\nSo sánh: [::2] lấy chỉ số 0, 2, 4 → F5, F3, F1 (sai); [1:5:2] dừng trước chỉ số 5 → chỉ có F4, F2 (thiếu F0)."
+    },
+    {
+      "id": "python-005",
+      "topicId": "ds",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Phát biểu nào sau đây chính xác khi nói về cơ chế giải nén (unpacking) và làm việc với tuple, set, và dictionary trong Python?",
+      "options": [
+        "Biểu thức a, b = (10, 20, 30) sẽ gán a = 10, b = 20 và bỏ qua phần tử thừa cuối cùng là 30 mà không gây lỗi",
+        "Khi dùng phương thức popitem() trên một dictionary rỗng, Python trả về None thay vì ném ngoại lệ",
+        "Khi lặp qua một dictionary bằng lặp for k in d:, biến k mặc định nhận các key của dictionary, còn muốn lấy cả cặp (key, value) thì cần lặp qua d.items()",
+        "Hai biểu thức s1 = {1, 2, 3} và s2 = {3, 2, 1} được coi là không bằng nhau (s1 != s2) vì khác thứ tự phần tử bên trong"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Xét từng ý:\n• A sai: a, b = (10, 20, 30) báo lỗi ValueError vì có 3 giá trị mà chỉ có 2 biến nhận.\n• B sai: popitem() trên dict rỗng báo lỗi KeyError, không trả về None.\n• C đúng: for k in d chỉ lấy khóa; muốn lấy cả khóa và giá trị thì dùng for k, v in d.items().\n• D sai: set không quan tâm thứ tự, {1, 2, 3} == {3, 2, 1} là True."
+    },
+    {
+      "id": "python-006",
+      "topicId": "lp",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho đoạn chương trình sau. Kết quả khi chạy chương trình là gì?",
+      "code": "a = [1, 2, 3, 4]\nres = 0\nfor i in range(len(a)):\n    if a[i] % 2 == 0:\n        res += a[i] * 10\n    else:\n        res += a[i]\nprint(res)",
+      "options": [
+        "50",
+        "46",
+        "64",
+        "100"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Chạy từng vòng (số chẵn thì cộng a[i] * 10, số lẻ thì cộng a[i]):\n• i = 0: a[0] = 1 lẻ → res = 0 + 1 = 1\n• i = 1: a[1] = 2 chẵn → res = 1 + 20 = 21\n• i = 2: a[2] = 3 lẻ → res = 21 + 3 = 24\n• i = 3: a[3] = 4 chẵn → res = 24 + 40 = 64\nIn ra 64."
+    },
+    {
+      "id": "python-007",
+      "topicId": "cb",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Điền toán tử thích hợp vào chỗ trống để câu lệnh sau in ra True:",
+      "code": "x = 25\ny = 10\nprint(x _____ 5 == 0 and x // y == 2 and (x - 1) % y == 4)",
+      "options": [
+        "%",
+        "//",
+        "/",
+        "**"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Biểu thức nối bằng and nên cả 3 vế phải đúng. Hai vế sau đã đúng sẵn:\n• 25 // 10 = 2 ✓\n• (25 - 1) % 10: 24 chia 10 dư 4 ✓\nThử từng toán tử cho vế đầu 25 ___ 5 == 0:\n• %: 25 chia 5 dư 0 → đúng ✓\n• //: 25 // 5 = 5, khác 0 → sai\n• /: 25 / 5 = 5.0, khác 0 → sai\n• **: 25 mũ 5 rất lớn, khác 0 → sai"
+    },
+    {
+      "id": "python-008",
+      "topicId": "ds",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho đoạn chương trình sau nhằm gộp danh sách điểm thi của hai lớp và lọc ra các điểm số hợp lệ (0 <= x <= 10) để tính trung bình. Dòng lệnh nào gây ra lỗi TypeError: 'NoneType' object is not iterable khi chạy chương trình?",
+      "code": "[1] class_a = [8.5, 9.0, -2.0, 7.5]\n[2] class_b = [6.0, 11.5, 8.0]\n[3] valid = class_a.extend(class_b)\n[4] filtered = [x for x in valid if 0 <= x <= 10]\n[5] print(sum(filtered) / len(filtered))",
+      "options": [
+        "Dòng 1",
+        "Dòng 2",
+        "Dòng 4",
+        "Dòng 5"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Điểm mấu chốt: extend() sửa trực tiếp list class_a và KHÔNG trả về list nào (nó trả về None).\n• Dòng 3: valid = class_a.extend(class_b) → class_a được nối thêm, nhưng valid = None. Dòng này chưa báo lỗi.\n• Dòng 4: for x in valid → duyệt qua None → lỗi TypeError ngay tại đây.\nCách sửa: valid = class_a + class_b."
+    },
+    {
+      "id": "python-009",
+      "topicId": "lp",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho đoạn chương trình sau. Kết quả khi chạy chương trình là gì?",
+      "code": "total = 0\nfor i in range(1, 8, 2):\n    if i == 5:\n        continue\n    total += i\nprint(total)",
+      "options": [
+        "8",
+        "16",
+        "11",
+        "12"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Bước 1: range(1, 8, 2) bắt đầu từ 1, mỗi lần tăng 2, dừng trước 8 → 1, 3, 5, 7.\nBước 2: chạy từng vòng:\n• i = 1 → total = 1\n• i = 3 → total = 4\n• i = 5 → gặp continue: bỏ qua phần còn lại của vòng này, KHÔNG cộng 5\n• i = 7 → total = 11\nIn ra 11."
+    },
+    {
+      "id": "python-010",
+      "topicId": "exc",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Lỗi nào xảy ra khi chương trình vi phạm các quy tắc ngữ pháp của ngôn ngữ lập trình và không thể dịch hoặc chạy được?",
+      "options": [
+        "Lỗi cú pháp (Syntax Error)",
+        "Lỗi tràn bộ nhớ (Overflow Error)",
+        "Lỗi thực thi (Runtime Error)",
+        "Lỗi logic (Logic Error)"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Có 3 loại lỗi hay gặp:\n• Lỗi cú pháp (Syntax Error): viết sai luật của ngôn ngữ (thiếu :, thiếu ngoặc, thụt lề sai) → chương trình không chạy được.\n• Lỗi thực thi (Runtime Error): viết đúng luật nhưng khi chạy thì gặp sự cố (chia cho 0, sai kiểu...).\n• Lỗi logic: chạy được nhưng ra kết quả sai.\nCâu hỏi nói \"vi phạm quy tắc ngữ pháp\" → lỗi cú pháp."
+    },
+    {
+      "id": "python-011",
+      "topicId": "ds",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho đoạn chương trình sau. Kết quả in ra màn hình là gì?",
+      "code": "items = [\"pen\", \"book\", \"ruler\", \"eraser\"]\nitems[1:3] = [\"notebook\"]\nprint(items)",
+      "options": [
+        "[\"pen\", \"notebook\", \"eraser\"]",
+        "[\"pen\", \"notebook\", \"ruler\", \"eraser\"]",
+        "Gây lỗi ValueError vì số lượng phần tử gán không bằng độ dài lát cắt",
+        "[\"pen\", \"book\", \"notebook\", \"eraser\"]"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Bước 1: items[1:3] là đoạn gồm chỉ số 1 và 2: 'book', 'ruler'.\nBước 2: gán cho lát cắt = thay cả đoạn đó bằng list bên phải. Đoạn 2 phần tử được thay bằng 1 phần tử 'notebook'.\nKết quả: ['pen', 'notebook', 'eraser'].\nKhi gán lát cắt cho list, số phần tử hai bên không cần bằng nhau, nên không có lỗi ValueError."
+    },
+    {
+      "id": "python-012",
+      "topicId": "lp",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Trong Python, khi sử dụng nhánh else gắn với vòng lặp for hoặc while, khối lệnh bên trong else sẽ được thực thi khi nào?",
+      "options": [
+        "Luôn được thực thi sau khi lặp biến lần cuối cùng kết thúc",
+        "Chỉ khi vòng lặp kết thúc tự nhiên (chạy hết các phần tử hoặc điều kiện lặp sai) mà không gặp lệnh break",
+        "Chỉ khi vòng lặp bị ngắt sớm bởi lệnh break hoặc gặp ngoại lệ",
+        "Khi lần lặp đầu tiên của vòng lặp có điều kiện giả (False) ngay từ lần kiểm tra đầu tiên"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Có thể hiểu nhánh else của vòng lặp là \"nếu không bị break\":\n• Vòng lặp chạy hết bình thường → chạy else.\n• Vòng lặp bị break cắt ngang → bỏ qua else.\nVí dụ: tìm một số trong list, gặp thì break; nếu chạy hết mà không gặp thì else in \"Không tìm thấy\"."
+    },
+    {
+      "id": "python-013",
+      "topicId": "ds",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho đoạn chương trình sau nhằm sao chép danh sách ori sang dst và làm rỗng ori. Khi chạy đoạn mã trên, print(len(dst)) in ra 0 thay vì 4. Lỗi nằm ở dòng nào?",
+      "code": "[1] ori = [1, 2, 3, 4]\n[2] dst = ori\n[3] ori.clear()\n[4] print(len(dst))",
+      "options": [
+        "Dòng 4",
+        "Dòng 1",
+        "Dòng 2",
+        "Dòng 3"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "dst = ori KHÔNG tạo list mới. Nó chỉ thêm một cái tên dst cùng trỏ tới đúng list đó (giống một người có 2 tên gọi).\n→ ori.clear() làm rỗng list đó, nên dst cũng thấy rỗng → len(dst) = 0.\nLỗi nằm ở dòng 2. Cách sửa: dst = ori.copy() hoặc dst = ori[:] để tạo một bản sao riêng."
+    },
+    {
+      "id": "python-014",
+      "topicId": "ds",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho đoạn chương trình sau. Kết quả in ra màn hình là gì?",
+      "code": "nums = [10, 20, 30, 40, 50, 60]\nprint(nums[4:1:-1])",
+      "options": [
+        "[50, 40]",
+        "[50, 40, 30]",
+        "[40, 30]",
+        "[]"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Bước -1 nghĩa là đi lùi. Chỉ số: 10 → 0, 20 → 1, 30 → 2, 40 → 3, 50 → 4, 60 → 5.\n[4:1:-1]: bắt đầu ở chỉ số 4, lùi dần, dừng TRƯỚC chỉ số 1 (không lấy chỉ số 1).\n→ lấy chỉ số 4, 3, 2 → [50, 40, 30]."
+    },
+    {
+      "id": "python-015",
+      "topicId": "cb",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Hàm nào sau đây trong Python dùng để chuyển đổi một số nguyên thành chuỗi biểu diễn dưới hệ đếm nhị phân?",
+      "options": [
+        "bin()",
+        "oct()",
+        "int()",
+        "hex()"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Ba hàm đổi số nguyên sang hệ đếm khác:\n• bin(5) → '0b101' (nhị phân)\n• oct(8) → '0o10' (bát phân)\n• hex(255) → '0xff' (thập lục phân)\nint() làm việc ngược lại: đổi chuỗi hoặc số về số nguyên."
+    },
+    {
+      "id": "python-016",
+      "topicId": "ds",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn code sau:",
+      "code": "a = [1, 2, 3]\nb = a\nc = a[:]\nb.append(4)\nc.append(5)\nd = (10)\ne = \"Python\"\nprint(a, c, d * 2 + 1, e[::-1][1::2])",
+      "options": [
+        "[1, 2, 3, 4] [1, 2, 3, 5] 21 otP",
+        "[1, 2, 3, 4] [1, 2, 3, 5] (10, 10, 1) yhn",
+        "[1, 2, 3] [1, 2, 3, 5] 21 Pto",
+        "[1, 2, 3, 4] [1, 2, 3, 4, 5] 21 yhn"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Tách từng phần:\n• b = a: b là tên khác của cùng list → b.append(4) làm a thành [1, 2, 3, 4].\n• c = a[:]: c là bản sao riêng (lúc đó còn [1, 2, 3]) → c.append(5) → c = [1, 2, 3, 5], không ảnh hưởng a.\n• d = (10): không có dấu phẩy nên chỉ là số 10 đặt trong ngoặc, không phải tuple → d * 2 + 1 = 21.\n• e[::-1] = 'nohtyP'; [1::2] lấy chỉ số 1, 3, 5 → 'o', 't', 'P' → 'otP'."
+    },
+    {
+      "id": "python-017",
+      "topicId": "cb",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Điền từ khóa hoặc phương thức/hàm phù hợp vào chỗ trống để kiểm tra kiểu dữ liệu của biến val và in ra màn hình:",
+      "code": "print(______(val))",
+      "options": [
+        "typeof",
+        "data_type",
+        "class",
+        "type"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "type(x) cho biết x thuộc kiểu gì. Ví dụ type(5) → <class 'int'>, type(\"a\") → <class 'str'>.\ntypeof là của JavaScript; data_type không tồn tại; class là từ khóa để tạo lớp."
+    },
+    {
+      "id": "python-018",
+      "topicId": "ds",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Điền biểu thức vào chỗ trống để chuyển đổi dictionary grades thành một list chứa các tuple dạng (key, value) (kết quả: [(\"An\", 9), (\"Binh\", 8)]):",
+      "code": "grades = {\"An\": 9, \"Binh\": 8}\npairs = ________________________\nprint(pairs)",
+      "options": [
+        "list(grades)",
+        "list(grades.items())",
+        "list(grades.values())",
+        "tuple(grades.items())"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "• grades.items() cho các cặp (khóa, giá trị): ('An', 9), ('Binh', 8).\n• Bọc list(...) bên ngoài → [('An', 9), ('Binh', 8)].\nCác phương án khác: list(grades) chỉ lấy khóa ['An', 'Binh']; list(grades.values()) chỉ lấy giá trị [9, 8]; tuple(...) cho ra tuple chứ không phải list."
+    },
+    {
+      "id": "python-019",
+      "topicId": "lp",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Tại sao trong vòng lặp while, dùng để duy trì việc lặp lại cho đến khi hợp lệ, người ta thường kiểm tra điều kiện lặp dựa trên cờ hiệu (flag) hoặc điều kiện chưa đạt yêu cầu?",
+      "options": [
+        "Vì vòng lặp for không thể kết hợp với câu lệnh if",
+        "Vì vòng lặp while không thể dùng biến bị ép kiểu trong Python",
+        "Vì while chạy nhanh hơn for khi duyệt dãy số cố định",
+        "Vì số lần người dùng nhập sai hoặc số lần lặp lại thường không biết trước và phụ thuộc vào tình huống nhập liệu"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "• for hợp khi biết trước sẽ lặp bao nhiêu lần (duyệt list, range...).\n• while hợp khi KHÔNG biết trước, chỉ biết khi nào thì dừng.\nVí dụ: bắt người dùng nhập lại mật khẩu đến khi đúng. Không ai biết họ sẽ gõ sai mấy lần → dùng while với điều kiện \"chưa hợp lệ thì lặp tiếp\"."
+    },
+    {
+      "id": "python-020",
+      "topicId": "dk",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Điền code vào chỗ trống để gán cho b giá trị \"Chan\" nếu n chẵn, ngược lại bằng \"Le\", theo cú pháp biểu thức điều kiện một dòng:",
+      "code": "char = \"Chan\" ________",
+      "options": [
+        "if n % 2 == 0 else \"Le\"",
+        "if n % 2 == 0 then \"Le\"",
+        "n % 2 == 0 else \"Le\"",
+        "when n % 2 == 0 else \"Le\""
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Cách viết if-else trên một dòng trong Python:\ngiá_trị_khi_đúng if điều_kiện else giá_trị_khi_sai\nGhép vào: \"Chan\" if n % 2 == 0 else \"Le\".\nPython không có từ then hay when, và bắt buộc phải có if đứng trước điều kiện."
+    },
+    {
+      "id": "python-021",
+      "topicId": "ds",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "So sánh hai phương thức xóa phần tử .remove(x) và .discard(x) của set trong Python, phát biểu nào sau đây đúng?",
+      "options": [
+        ".remove(x) ném ra ngoại lệ KeyError nếu x không tồn tại trong set, còn .discard(x) không báo lỗi và giữ nguyên set",
+        "Cả .remove(x) và .discard(x) đều trả về phần tử vừa bị xóa khỏi set",
+        ".discard(x) ném ra ngoại lệ ValueError nếu x không tồn tại, còn .remove(x) bỏ qua không báo lỗi",
+        ".remove(x) xóa phần tử ở cuối set, còn .discard(x) xóa phần tử đầu tiên"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Cả hai đều xóa x khỏi set. Chúng chỉ khác nhau khi x KHÔNG có trong set:\n• remove(x) báo lỗi KeyError.\n• discard(x) lặng lẽ bỏ qua, không báo lỗi.\n→ Khi không chắc phần tử có tồn tại hay không, dùng discard cho an toàn."
+    },
+    {
+      "id": "python-022",
+      "topicId": "ds",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho đoạn chương trình sau. Kết quả in ra màn hình là gì?",
+      "code": "a = [1, 4, 9, 8]\nb = a\na.append(10)\nb = b + [12]\nprint(len(a), len(b))",
+      "options": [
+        "5 6",
+        "5 5",
+        "6 6",
+        "6 5"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Bước 1: b = a → a và b là cùng một list.\nBước 2: a.append(10) → list chung thành [1, 4, 9, 8, 10] (5 phần tử), a và b cùng thấy.\nBước 3: b = b + [12]: phép + tạo ra một list MỚI 6 phần tử rồi gán cho b. Từ đây b trỏ sang list mới, a vẫn giữ list cũ.\n→ len(a) = 5, len(b) = 6.\n(Nếu viết b.append(12) hoặc b += [12] thì cả hai đều thành 6.)"
+    },
+    {
+      "id": "python-023",
+      "topicId": "ds",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho đoạn chương trình sau nhằm cộng dồn giá trị cho từng khóa trong dictionary. Dòng lệnh nào gây ra lỗi KeyError ngay ở lần lặp đầu tiên?",
+      "code": "[1] logs = [(\"ERR\", 2), (\"WARN\", 1), (\"ERR\", 3)]\n[2] summary = {}\n[3] for level, cnt in logs:\n[4]     summary[level] = summary[level] + cnt\n[5] print(summary)",
+      "options": [
+        "Dòng 1",
+        "Dòng 3",
+        "Dòng 4",
+        "Dòng 5"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Vòng đầu: level = 'ERR', summary đang rỗng {}.\nDòng 4: vế phải summary['ERR'] đọc một khóa chưa có → lỗi KeyError.\nCách sửa: summary[level] = summary.get(level, 0) + cnt. get(level, 0) trả về 0 khi khóa chưa có."
+    },
+    {
+      "id": "python-024",
+      "topicId": "lp",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Trong Python, khi lặp qua một chuỗi ký tự s = \"abc\", điều kiện dừng của vòng lặp for ch in s: được xác định như thế nào?",
+      "options": [
+        "Khi chỉ số lặp đạt đến độ dài chuỗi + 1",
+        "Khi gặp ký tự kết thúc chuỗi '\\0'",
+        "Khi gặp ký tự khoảng trắng đầu tiên",
+        "Khi bộ lặp (iterator) của chuỗi s đã trả về toàn bộ các ký tự và báo hết phần tử"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "for trong Python không dùng chỉ số hay ký tự đặc biệt để biết khi nào dừng. Mỗi vòng nó hỏi chuỗi \"còn ký tự nào không?\":\n• còn → lấy ký tự tiếp theo\n• hết → vòng lặp tự dừng\nChuỗi Python không có ký tự kết thúc '\\0' như ngôn ngữ C."
+    },
+    {
+      "id": "python-025",
+      "topicId": "ds",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Khi nhân một danh sách với một số nguyên dương n (ví dụ grid = [[0] * 3] * 2), rủi ro lập trình phổ biến nhất là gì?",
+      "options": [
+        "Các hàng trong grid tham chiếu tới cùng một đối tượng list con, nên khi gán grid[0][0] = 1 sẽ làm grid[1][0] cũng thành 1",
+        "Chỉ mục âm của grid sẽ bị đảo ngược thứ tự cột so với hàng",
+        "Python chỉ tạo ra 1 phần tử 0 thay vì 6 phần tử cho mảng 2D",
+        "Lỗi TypeError vì toán tử * không áp dụng cho danh sách chứa danh sách"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "[0] * 3 tạo một list con [0, 0, 0]. Phép * 2 bên ngoài KHÔNG tạo thêm list con mới, mà chép 2 lần cùng một list con đó.\n→ grid[0] và grid[1] là cùng một list. Sửa grid[0][0] = 1 thì grid[1][0] cũng thành 1.\nCách tạo đúng: grid = [[0] * 3 for _ in range(2)] (mỗi hàng là một list riêng)."
+    },
+    {
+      "id": "python-026",
+      "topicId": "ds",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau:",
+      "code": "items = [(\"A\", 3), (\"B\", 4), (\"A\", 4), (\"B\", 5), (\"C\", 3)]\nacc = {}\nfor k, v in items:\n    acc[k] = acc.get(k, 1) * v\nprint(acc)",
+      "options": [
+        "{'A': 12, 'B': 20, 'C': 3}",
+        "{'A': 7, 'B': 9, 'C': 3}",
+        "{'A': 4, 'B': 5, 'C': 3}",
+        "{'A': 12, 'B': 20, 'C': 1}"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "acc.get(k, 1): nếu khóa chưa có thì lấy 1, rồi nhân với v.\n• ('A', 3): A chưa có → 1 * 3 = 3\n• ('B', 4): B chưa có → 1 * 4 = 4\n• ('A', 4): A đang là 3 → 3 * 4 = 12\n• ('B', 5): B đang là 4 → 4 * 5 = 20\n• ('C', 3): C chưa có → 1 * 3 = 3\nKết quả {'A': 12, 'B': 20, 'C': 3}."
+    },
+    {
+      "id": "python-027",
+      "topicId": "lp",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Điền code vào chỗ trống để tính giai thừa của số nguyên không âm n bằng vòng lặp for:",
+      "code": "gt = 1\nfor i in range(1, n + 1):\n    ________",
+      "options": [
+        "gt += i",
+        "gt = i",
+        "gt **= i",
+        "gt *= i"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Giai thừa: n! = 1 × 2 × 3 × ... × n. Ví dụ n = 4:\ngt = 1 → ×1 = 1 → ×2 = 2 → ×3 = 6 → ×4 = 24.\nMỗi vòng nhân thêm i nên dùng gt *= i (tức gt = gt * i).\ngt += i là phép cộng, không phải giai thừa."
+    },
+    {
+      "id": "python-028",
+      "topicId": "dk",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Điền code vào chỗ trống để kiểm tra x nằm ngoài khoảng [10, 20] và in \"Out\":",
+      "code": "if ________________:\n    print(\"Out\")",
+      "options": [
+        "not 10 <= x <= 20",
+        "not 10 <= x <= 20 thì là ngoài 10",
+        "x >= 10 and x <= 20",
+        "10 <= x <= 20"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "• 10 <= x <= 20 nghĩa là x nằm trong đoạn [10, 20].\n• Thêm not phía trước để đảo lại → x nằm NGOÀI đoạn.\nVí dụ x = 25: 10 <= 25 <= 20 là False → not False = True → in \"Out\".\nPhương án C và D kiểm tra x nằm TRONG đoạn nên sai."
+    },
+    {
+      "id": "python-029",
+      "topicId": "ds",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Phát biểu nào sau đây chính xác khi nói về cách hoạt động của dictionary và set khi lưu trữ các giá trị số và logic trong Python?",
+      "options": [
+        "Trong dictionary, khóa 0 và False có cùng giá trị nên 0 in {False: \"zero\"} trả về False",
+        "Trong dictionary, nếu gán d = {1: \"a\", True: \"b\"} theo thứ tự đó thì kết quả là {1: \"b\"} vì 1 == True và hash(1) == hash(True), nên khóa True ghi đè value của khóa 1 nhưng giữ lại khóa 1 ban đầu",
+        "Trong dictionary, nếu gán d = {1: \"a\", True: \"b\"} thì kết quả là {1: \"a\", True: \"b\"} vì 1 và True khác kiểu dữ liệu nên có hai khóa riêng biệt",
+        "Trong set, biểu thức {1, True} có độ dài bằng 2, còn {0, False} có độ dài bằng 1"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Trong Python True == 1, nên dict coi chúng là CÙNG một khóa.\nd = {1: \"a\", True: \"b\"} chạy như sau:\n• gán khóa 1 → \"a\"\n• gán khóa True → Python thấy trùng với khóa 1 đã có, nên chỉ đổi giá trị thành \"b\", vẫn giữ tên khóa cũ là 1.\n→ {1: 'b'}.\nSet cũng vậy: {1, True} chỉ còn 1 phần tử, nên D sai. A sai vì 0 == False nên 0 in {False: \"zero\"} là True."
+    },
+    {
+      "id": "python-030",
+      "topicId": "dk",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho đoạn chương trình sau. Kết quả khi chạy chương trình là gì?",
+      "code": "x = 0\nif x:\n    print(\"A\")\nelif not x:\n    print(\"B\")\nelif x == 0:\n    print(\"C\")",
+      "options": [
+        "B",
+        "A",
+        "C",
+        "B và C"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "x = 0, mà số 0 được coi là \"sai\" (False) trong điều kiện.\n• if x: → sai, bỏ qua.\n• elif not x: → not sai = đúng → in \"B\".\nĐã chạy một nhánh thì Python bỏ qua các elif còn lại, nên nhánh \"C\" không chạy dù x == 0 cũng đúng."
+    },
+    {
+      "id": "python-031",
+      "topicId": "exc",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Trong Python, tại sao việc đặt except Exception: hoặc except: tràn ở đầu chuỗi các khối except thường không được khuyến khích?",
+      "options": [
+        "Vì nó không thể bắt được ZeroDivisionError hay TypeError",
+        "Vì nó làm chương trình chạy chậm hơn do kiểm tra nhiều lớp con",
+        "Vì nó sẽ bắt tất cả ngoại lệ trước khi các khối except cụ thể phía sau có cơ hội xử lý riêng biệt",
+        "Vì Python cấm viết Exception trong câu lệnh except"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Python xét các khối except từ trên xuống, khối nào khớp trước thì chạy khối đó.\nException là \"lỗi chung\", khớp với hầu hết mọi lỗi. Đặt nó lên đầu thì nó bắt hết, các khối riêng như except ZeroDivisionError ở dưới không bao giờ được chạy.\nQuy tắc: lỗi cụ thể đặt trên, lỗi chung đặt cuối."
+    },
+    {
+      "id": "python-032",
+      "topicId": "lp",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Phát biểu nào sau đây đúng về range(start, stop, step) khi step < 0?",
+      "options": [
+        "stop luôn được bao gồm trong dãy giá trị sinh ra nếu start - stop chia hết cho step",
+        "step âm chỉ hợp lệ khi stop là số âm",
+        "Vòng lặp sẽ chạy nếu start > stop và dừng lại trước khi đạt tới hoặc vượt qua stop",
+        "Vòng lặp sẽ chạy nếu start < stop và dừng lại khi đạt tới stop"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Step âm nghĩa là đếm lùi, nên phải bắt đầu từ số LỚN hơn:\n• range(5, 1, -1) → 5, 4, 3, 2 (dừng trước 1)\n• range(1, 5, -1) → rỗng, vì đếm lùi từ 1 thì không bao giờ tới 5\nGiống step dương: stop không bao giờ được lấy."
+    },
+    {
+      "id": "python-033",
+      "topicId": "ds",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Điền đoạn code vào chỗ trống để xóa khóa \"token\" khỏi session và gán giá trị của khóa đó vào biến tok:",
+      "code": "session = {\"user\": \"admin\", \"token\": \"xyz\"}\n___________________________\nprint(tok, \"token\" in session)",
+      "options": [
+        "tok = session.remove(\"token\")",
+        "tok = session.popitem(\"token\")",
+        "tok = del session[\"token\"]",
+        "tok = session.pop(\"token\")"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "pop(khóa) làm 2 việc một lúc: xóa khóa khỏi dict VÀ trả về giá trị của khóa đó.\n→ tok = 'xyz', và 'token' không còn trong session → in xyz False.\nCác phương án khác: dict không có remove(); popitem() không nhận tham số; del là câu lệnh nên không đặt sau dấu = được."
+    },
+    {
+      "id": "python-034",
+      "topicId": "ds",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Điền đoạn code vào chỗ trống để sắp xếp danh sách nums = [4, 1, 9, 2] theo thứ tự giảm dần ngay trên chính danh sách đó:",
+      "code": "nums = [4, 1, 9, 2]\n_______________________\nprint(nums)",
+      "options": [
+        "sorted(nums, reverse=True)",
+        "nums.reverse(True)",
+        "nums.sort(descending=True)",
+        "nums.sort(reverse=True)"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "• nums.sort(reverse=True) sắp xếp ngay trên list nums, giảm dần → [9, 4, 2, 1].\n• sorted(nums, reverse=True) tạo list MỚI đã sắp xếp nhưng không gán cho biến nào, nên nums không đổi.\n• reverse(True) sai: reverse() chỉ đảo ngược và không nhận tham số.\n• descending không phải tham số của sort() → lỗi."
+    },
+    {
+      "id": "python-035",
+      "topicId": "lp",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Khi lồng hai vòng lặp for với for i in range(A): ở ngoài và for j in range(B): ở trong, nếu bên trong có lệnh break thì phạm vi ảnh hưởng của break là gì?",
+      "options": [
+        "Chỉ thoát khỏi vòng lặp j gần nhất chứa nó và tiếp tục vòng lặp i",
+        "Kết thúc toàn bộ chương trình ngay lập tức",
+        "Thoát đồng thời cả vòng lặp i và vòng lặp j",
+        "Chỉ bỏ qua lần lặp hiện tại của j và sang lần lặp kế tiếp của j"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "break chỉ thoát khỏi vòng lặp GẦN NHẤT bao quanh nó, tức vòng j.\nSau đó vòng i vẫn chạy tiếp lượt sau như bình thường (và vòng j lại bắt đầu từ đầu).\nPhương án D là tác dụng của continue (bỏ qua lượt hiện tại), không phải break."
+    },
+    {
+      "id": "python-036",
+      "topicId": "ds",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Trong Python, khi sử dụng biểu thức lst.copy() hoặc lst[:] trên một danh sách lst chứa các phần tử kiểu bất biến (như int, str), phát biểu nào sau đây là đúng?",
+      "options": [
+        "Chỉ hoạt động nếu danh sách lst không có phần tử nào trùng lặp giá trị",
+        "Tạo ra một danh sách mới độc lập, nên thay đổi các phần tử trong bản sao không làm thay đổi lst gốc",
+        "Tự động chuyển lst sang kiểu tuple để ngăn việc chỉnh sửa phần tử",
+        "Chỉ tạo thêm một tên biến trỏ tới cùng vùng nhớ với lst, nên lst vẫn bị thay đổi khi sửa bản sao"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "lst.copy() và lst[:] tạo ra một list MỚI chứa cùng các giá trị.\nVới phần tử là số hoặc chuỗi: sửa bản sao (ví dụ c[0] = 9) không ảnh hưởng gì tới list gốc.\nPhương án D mô tả phép gán b = lst (chỉ thêm tên mới), không phải sao chép."
+    },
+    {
+      "id": "python-037",
+      "topicId": "dk",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Xác định dòng lệnh gây ra lỗi cú pháp (Syntax Error) trong đoạn code sau:",
+      "code": "[1] x = 5\n[2] if x > 3:\n[3]     print(\"Lớn hơn 3\")\n[4] else\n[5]     print(\"Nhỏ hơn hoặc bằng 3\")",
+      "options": [
+        "Dòng 3",
+        "Dòng 2",
+        "Dòng 4",
+        "Dòng 5"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Trong Python, dòng mở đầu một khối lệnh (if, elif, else, for, while, def, class, try...) phải kết thúc bằng dấu hai chấm :.\nDòng 4 viết else mà thiếu : → lỗi cú pháp. Sửa: else:."
+    },
+    {
+      "id": "python-038",
+      "topicId": "exc",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Tìm dòng lệnh lỗi trong đoạn chương trình sau khi chạy với đầu vào s = \"abc\":",
+      "code": "Dòng 1: s = \"abc\"\nDòng 2: try:\nDòng 3:     val = int(s)\nDòng 4: except ValueError as e:\nDòng 5:     print(\"Error:\", e)\nDòng 6: print(val)",
+      "options": [
+        "Dòng 3",
+        "Dòng 5",
+        "Dòng 4",
+        "Dòng 6"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Chạy từng bước:\n• Dòng 3: int(\"abc\") không đổi được → lỗi ValueError. Phép gán chưa kịp xảy ra, nên biến val chưa từng được tạo.\n• Dòng 4–5: except bắt được lỗi, in \"Error: ...\". Chương trình chạy tiếp.\n• Dòng 6: print(val) → val không tồn tại → lỗi NameError ở dòng này."
+    },
+    {
+      "id": "python-039",
+      "topicId": "ds",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau:",
+      "code": "s = {True, 1, 1.0, False, 0, 2}\nprint(len(s), sorted(s))",
+      "options": [
+        "3 [0, 1, 2]",
+        "4 [False, True, 1.0, 2]",
+        "6 [0, 0, 1, 1, 1, 2]",
+        "3 [False, True, 2]"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Trong set, các giá trị BẰNG nhau chỉ được giữ một lần. Mà True == 1 == 1.0 và False == 0.\nĐi lần lượt: True (giữ) → 1, 1.0 (trùng True, bỏ) → False (giữ) → 0 (trùng False, bỏ) → 2 (giữ).\n→ s = {True, False, 2}, len = 3.\nSắp xếp theo giá trị: False (0) < True (1) < 2 → [False, True, 2]."
+    },
+    {
+      "id": "python-040",
+      "topicId": "cb",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của lệnh sau:",
+      "code": "print(type(7 // 2 + (2 + 3j) * 1.5))",
+      "options": [
+        "<class 'int'>",
+        "<class 'complex'>",
+        "<class 'str'>",
+        "<class 'float'>"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Khi tính với nhiều kiểu số, Python tự \"nâng kiểu\" theo thứ tự int → float → complex.\n• 7 // 2 = 3 (int)\n• (2 + 3j) * 1.5 → complex (số phức, có phần j)\n• int + complex → complex\nVậy kết quả là <class 'complex'>."
+    },
+    {
+      "id": "python-041",
+      "topicId": "ds",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau:",
+      "code": "s1 = {10, 20, 30, 40}\ns2 = {30, 40, 50, 60}\ns3 = s1 ^ s2\ns3.discard(20)\ns3.discard(99)\nprint(sorted(s3))",
+      "options": [
+        "[10, 20, 50, 60]",
+        "[10, 50, 60]",
+        "Lỗi KeyError",
+        "[30, 40]"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "• s1 ^ s2: lấy phần tử có ở ĐÚNG MỘT trong hai set (bỏ phần chung 30, 40) → {10, 20, 50, 60}.\n• discard(20) → xóa 20 → {10, 50, 60}.\n• discard(99) → không có 99, discard không báo lỗi.\n• sorted → [10, 50, 60]."
+    },
+    {
+      "id": "python-042",
+      "topicId": "ds",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Điền đoạn code vào chỗ trống để xóa 2 phần tử liên tiếp bắt đầu từ chỉ mục 1 của danh sách lst (kết quả mong đợi: [100, 103, 104]):",
+      "code": "lst = [100, 101, 102, 103, 104]\n_______________________________\nprint(lst)",
+      "options": [
+        "del lst[1:3]",
+        "del lst[1:2]",
+        "lst.remove(1:3)",
+        "lst.pop(1:3)"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Cần xóa 101 (chỉ số 1) và 102 (chỉ số 2).\nLát cắt lst[1:3] lấy chỉ số 1 và 2 (dừng trước 3), del xóa cả đoạn đó → [100, 103, 104].\ndel lst[1:2] chỉ xóa được 1 phần tử. remove và pop không nhận lát cắt kiểu 1:3."
+    },
+    {
+      "id": "python-043",
+      "topicId": "dk",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Tìm dòng lệnh gây lỗi khi chạy đoạn chương trình sau:",
+      "code": "Dòng 1: score = 85\nDòng 2: if score >= 90:\nDòng 3:     grade = \"A\"\nDòng 4: elif score >= 80\nDòng 5:     grade = \"B\"",
+      "options": [
+        "Dòng 5",
+        "Dòng 2",
+        "Dòng 4",
+        "Dòng 3"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Dòng 4 elif score >= 80 thiếu dấu : ở cuối → lỗi cú pháp.\nLưu ý: Python kiểm tra cú pháp của cả file TRƯỚC khi chạy, nên dù score = 85 thì chương trình cũng không chạy được dòng nào."
+    },
+    {
+      "id": "python-044",
+      "topicId": "exc",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Tìm dòng lệnh gây lỗi khi chạy đoạn chương trình sau:",
+      "code": "Dòng 1: a = 10\nDòng 2: b = 0\nDòng 3: try:\nDòng 4:     c = a / b\nDòng 5: except ZeroDivisionError:\nDòng 6:     print(\"Chia cho 0\")",
+      "options": [
+        "Dòng 5",
+        "Dòng 4",
+        "Dòng 6",
+        "Không có dòng nào gây lỗi dừng chương trình"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "• Dòng 4: 10 / 0 gây lỗi ZeroDivisionError.\n• Nhưng dòng này nằm trong try, và except ZeroDivisionError khớp đúng loại lỗi → bắt được, in \"Chia cho 0\".\nLỗi đã được xử lý nên chương trình không bị dừng."
+    },
+    {
+      "id": "python-045",
+      "topicId": "exc",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho đoạn chương trình sau. Kết quả khi chạy chương trình là gì?",
+      "code": "x = -3\ntry:\n    if x < 0:\n        raise ValueError(\"Negative\")\n    print(\"Valid\")\nexcept ValueError:\n    print(\"Handled\")\nfinally:\n    print(\"Finally\")",
+      "options": [
+        "Handled",
+        "Lỗi ValueError chưa được xử lý",
+        "Valid rồi Finally",
+        "Handled rồi Finally"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "• x = -3 < 0 → raise ValueError chủ động tạo lỗi, lệnh print(\"Valid\") bị bỏ qua.\n• except ValueError bắt được → in \"Handled\".\n• finally luôn chạy dù có lỗi hay không → in \"Finally\"."
+    },
+    {
+      "id": "python-046",
+      "topicId": "dk",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Trong Python, khi sử dụng chuỗi biểu thức điều kiện liên tiếp như a < b < c so với (a < b) and (b < c), đặc điểm nào sau đây là chính xác nhất?",
+      "options": [
+        "a < b < c chỉ hợp lệ khi a, b, c đều là số nguyên",
+        "Cả hai cách viết đều đánh giá b hai lần và không có cơ chế ngắn mạch",
+        "(a < b) and (b < c) đánh giá c trước khi kiểm tra b",
+        "a < b < c đánh giá b chỉ một lần và dừng sớm ngay khi a < b sai"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "a < b < c được Python hiểu như a < b and b < c, nhưng có 2 điểm hay hơn:\n• b chỉ được tính MỘT lần (có ích khi b là một lời gọi hàm).\n• Nếu a < b đã sai thì dừng luôn, không xét b < c nữa.\nCách so sánh nối liền này dùng được với mọi kiểu so sánh được, không riêng số nguyên."
+    },
+    {
+      "id": "python-047",
+      "topicId": "str",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Điền đặc tả định dạng thích hợp vào chỗ trống để đoạn code sau in ra đúng 007.50|***42|42***|",
+      "code": "a = 7.5\nn = 42\nprint(f\"{a:______}|{n:*>5d}|{n:*<5d}|\")",
+      "options": [
+        "6.2f",
+        "06.1f",
+        "06.2f",
+        "06.2e"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Đọc đặc tả 06.2f từng phần:\n• f: số thực\n• .2: giữ 2 chữ số sau dấu chấm → 7.50\n• 6: tổng độ dài 6 ký tự (tính cả dấu chấm)\n• 0 đứng đầu: chỗ trống bên trái điền số 0 → 007.50\n06.1f chỉ giữ 1 chữ số lẻ (0007.5); e là dạng số khoa học (7.50e+00)."
+    },
+    {
+      "id": "python-048",
+      "topicId": "cb",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Phát biểu nào sau đây là đúng khi nói về toán tử chia lấy phần nguyên // trong Python?",
+      "options": [
+        "Chỉ áp dụng được cho kiểu dữ liệu chuỗi.",
+        "Luôn trả về kết quả kiểu số thực (float).",
+        "Tương đương hoàn toàn với hàm round().",
+        "Trả về phần nguyên của phép chia kiểu số nguyên hoặc số thực."
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "// là chia rồi làm tròn XUỐNG:\n• 7 // 2 = 3\n• 7.5 // 2 = 3.0 (có số thực thì kết quả là số thực)\n• -7 // 2 = -4 (làm tròn xuống, không phải bỏ phần lẻ)\nNên // dùng được cho cả int và float, không phải lúc nào cũng ra float, và khác với round()."
+    },
+    {
+      "id": "python-049",
+      "topicId": "lp",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Điền code vào chỗ trống để tính tổng các số nguyên từ 1 đến n bằng vòng lặp while:",
+      "code": "tong, i = 0, 1\nwhile _______:\n    tong += i\n    i += 1",
+      "options": [
+        "i <= n",
+        "i == n",
+        "i < n",
+        "i > n"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Cần cộng 1, 2, ..., n (tính cả n). i bắt đầu = 1, mỗi vòng cộng i rồi tăng i.\n• i <= n: vẫn lặp khi i = n → cộng đủ tới n ✓\n• i < n: dừng khi i = n → thiếu số n\n• i == n, i > n: ngay từ đầu (i = 1) đã sai → không lặp lần nào (khi n > 1)"
+    },
+    {
+      "id": "python-050",
+      "topicId": "exc",
+      "difficulty": 3,
+      "type": "open-ended",
+      "prompt": "Cho đoạn chương trình sau. Kết quả khi chạy chương trình là gì?",
+      "code": "res = []\nfor i in range(4):\n    try:\n        if i == 1:\n            raise ValueError\n        if i == 3:\n            raise KeyError\n        res.append(i)\n    except ValueError:\n        res.append(-1)\n        continue\n    except KeyError:\n        break\n    else:\n        res.append(10)\n    finally:\n        res.append(99)\nprint(res)",
+      "answer": "[0, 10, 99, -1, 99, 2, 10, 99, 99]",
+      "explanation": "Nhớ thứ tự chạy: try → (có lỗi thì except, không lỗi thì else) → finally LUÔN chạy, kể cả khi gặp continue hoặc break.\n• i = 0: không lỗi → thêm 0 → else thêm 10 → finally thêm 99\n• i = 1: ValueError → except thêm -1 → gặp continue, nhưng finally vẫn thêm 99 trước khi sang vòng sau\n• i = 2: giống i = 0 → thêm 2, 10, 99\n• i = 3: KeyError → except gặp break, nhưng finally vẫn thêm 99 trước khi thoát\nKết quả: [0, 10, 99, -1, 99, 2, 10, 99, 99]"
+    },
+    {
+      "id": "python-051",
+      "topicId": "str",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "s = \"Python\"\nprint(s[1:4])",
+      "options": [
+        "yth",
+        "ytho",
+        "Pyt",
+        "pyth"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Đánh chỉ số từng ký tự: P = 0, y = 1, t = 2, h = 3, o = 4, n = 5.\ns[1:4] lấy từ chỉ số 1 đến TRƯỚC 4, tức 1, 2, 3 → y, t, h → \"yth\"."
+    },
+    {
+      "id": "python-052",
+      "topicId": "str",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "print(\"Hello\"[::-2])",
+      "options": [
+        "olH",
+        "oll",
+        "Hlo",
+        "leH"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Bước -2: đi từ cuối về đầu, mỗi lần nhảy 2 ô.\nChỉ số của \"Hello\": H = 0, e = 1, l = 2, l = 3, o = 4.\nBắt đầu ở cuối (4) → 2 → 0: o, l, H → \"olH\"."
+    },
+    {
+      "id": "python-053",
+      "topicId": "str",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "s = \"a,b,,c\"\nprint(s.split(\",\"))",
+      "options": [
+        "['a', 'b', 'c']",
+        "['a', 'b', '', 'c']",
+        "['a,b,,c']",
+        "['a', 'b', ',', 'c']"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "split(\",\") cắt chuỗi tại mỗi dấu phẩy: \"a\" | \"b\" | \"\" | \"c\".\nGiữa hai dấu phẩy liền nhau (,,) không có ký tự nào, nên tạo ra một chuỗi rỗng ''.\n→ ['a', 'b', '', 'c']"
+    },
+    {
+      "id": "python-054",
+      "topicId": "str",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Dòng lệnh nào gây lỗi khi chạy đoạn chương trình sau?",
+      "code": "[1] s = \"hello\"\n[2] t = s.upper()\n[3] s[0] = \"H\"\n[4] print(s, t)",
+      "options": [
+        "Dòng 1",
+        "Dòng 2",
+        "Dòng 3",
+        "Dòng 4"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Chuỗi trong Python là kiểu \"bất biến\": đã tạo ra thì không sửa từng ký tự được.\n• Dòng 2: upper() không sửa s mà tạo ra chuỗi MỚI \"HELLO\" gán cho t → không lỗi.\n• Dòng 3: s[0] = \"H\" cố sửa ký tự đầu → lỗi TypeError.\nCách sửa: tạo chuỗi mới s = \"H\" + s[1:]."
+    },
+    {
+      "id": "python-055",
+      "topicId": "str",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "print(\"-\".join([\"2024\", \"05\", \"01\"]))",
+      "options": [
+        "2024-05-01",
+        "-2024-05-01-",
+        "['2024', '05', '01']",
+        "2024 05 01"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "\"-\".join(...) nối các phần tử trong list lại, đặt dấu \"-\" vào GIỮA hai phần tử liền nhau (không thêm ở đầu và cuối).\n→ \"2024\" + \"-\" + \"05\" + \"-\" + \"01\" = \"2024-05-01\"."
+    },
+    {
+      "id": "python-056",
+      "topicId": "str",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "s = \"  Py thon  \"\nprint(len(s.strip()), s.strip().replace(\" \", \"\"))",
+      "options": [
+        "7 Python",
+        "11 Python",
+        "6 Python",
+        "7 Py thon"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "s = \"  Py thon  \" (2 dấu cách ở mỗi đầu, 1 dấu cách ở giữa).\n• strip() chỉ xóa khoảng trắng ở HAI ĐẦU → \"Py thon\", dài 7 ký tự (tính cả dấu cách giữa).\n• .replace(\" \", \"\") thay mọi dấu cách bằng chuỗi rỗng → \"Python\".\n→ in ra 7 Python."
+    },
+    {
+      "id": "python-057",
+      "topicId": "str",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "w = \"banana\"\nprint(w.count(\"an\"), w.find(\"na\"), w.find(\"x\"))",
+      "options": [
+        "2 2 -1",
+        "2 3 -1",
+        "3 2 -1",
+        "2 2 Lỗi ValueError"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "w = \"banana\", chỉ số: b = 0, a = 1, n = 2, a = 3, n = 4, a = 5.\n• count(\"an\"): b-AN-AN-a → 2 lần.\n• find(\"na\"): chữ \"na\" đầu tiên bắt đầu ở chỉ số 2 → 2.\n• find(\"x\"): không có → find trả về -1 (không báo lỗi).\n→ in ra 2 2 -1."
+    },
+    {
+      "id": "python-058",
+      "topicId": "str",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "So sánh hai phương thức s.find(x) và s.index(x) của chuỗi, phát biểu nào đúng?",
+      "options": [
+        "Cả hai đều trả về -1 khi không tìm thấy x",
+        "find() trả về -1 khi không tìm thấy, còn index() ném lỗi ValueError",
+        "index() trả về -1 khi không tìm thấy, còn find() ném lỗi ValueError",
+        "find() chỉ dùng cho list, index() chỉ dùng cho chuỗi"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Cả hai đều tìm vị trí đầu tiên của x. Chúng chỉ khác nhau khi KHÔNG tìm thấy:\n• find() trả về -1\n• index() báo lỗi ValueError\nVí dụ: \"ab\".find(\"x\") → -1; \"ab\".index(\"x\") → lỗi."
+    },
+    {
+      "id": "python-059",
+      "topicId": "str",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "print(\"Python\"[-3:])",
+      "options": [
+        "hon",
+        "Pyt",
+        "noh",
+        "tho"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Chỉ số âm đếm từ cuối: n = -1, o = -2, h = -3.\n[-3:] lấy từ chỉ số -3 tới hết chuỗi → \"hon\" (3 ký tự cuối)."
+    },
+    {
+      "id": "python-060",
+      "topicId": "str",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "s = \"hello world\"\nprint(s.title(), \"|\", s.capitalize())",
+      "options": [
+        "Hello World | Hello world",
+        "Hello world | Hello World",
+        "HELLO WORLD | Hello world",
+        "Hello World | Hello World"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "• title(): viết hoa chữ cái đầu của TỪNG từ → \"Hello World\".\n• capitalize(): chỉ viết hoa chữ cái đầu của CẢ chuỗi, phần còn lại viết thường → \"Hello world\"."
+    },
+    {
+      "id": "python-061",
+      "topicId": "str",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Điền phương thức vào chỗ trống để kiểm tra chuỗi s chỉ gồm các chữ số (ví dụ \"2024\" cho True):",
+      "code": "s = input()\nif s.______():\n    print(int(s) * 2)",
+      "options": [
+        "isdigit",
+        "isnumber",
+        "isint",
+        "isdigits"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "isdigit() kiểm tra chuỗi có toàn là chữ số không:\n• \"2024\".isdigit() → True\n• \"20a4\".isdigit() → False\nCác tên isnumber, isint, isdigits không tồn tại trong Python → gọi sẽ bị lỗi AttributeError."
+    },
+    {
+      "id": "python-062",
+      "topicId": "str",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "print(\"a\" < \"B\", \"apple\" < \"banana\", \"10\" < \"9\")",
+      "options": [
+        "True True False",
+        "False True True",
+        "False True False",
+        "True True True"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Python so sánh chuỗi theo từng ký tự từ trái sang, dựa vào mã số của ký tự (xem mã bằng ord()).\n• \"a\" < \"B\": mã của 'a' là 97, của 'B' là 66 → 97 < 66 sai → False. (Chữ hoa có mã nhỏ hơn chữ thường.)\n• \"apple\" < \"banana\": 'a' < 'b' → True.\n• \"10\" < \"9\": đây là CHUỖI, so ký tự đầu '1' < '9' → True (không so như số 10 và 9)."
+    },
+    {
+      "id": "python-063",
+      "topicId": "str",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "name = \"An\"\nage = 7\nprint(f\"{name:*>5}|{age:03d}\")",
+      "options": [
+        "***An|007",
+        "An***|007",
+        "***An|7",
+        "An|007"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Đọc từng đặc tả:\n• {name:*>5}: > là căn phải, độ rộng 5, chỗ trống điền *. \"An\" dài 2 → thêm 3 dấu * bên trái → \"***An\".\n• {age:03d}: d là số nguyên, độ rộng 3, điền số 0 bên trái → \"007\".\n→ in ra ***An|007."
+    },
+    {
+      "id": "python-064",
+      "topicId": "str",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "print(ord(\"A\") + 1, chr(98))",
+      "options": [
+        "66 b",
+        "B b",
+        "66 98",
+        "A1 b"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Mỗi ký tự có một mã số:\n• ord(\"A\") = 65 → 65 + 1 = 66\n• chr(98) làm ngược lại: mã 98 là chữ \"b\"\n→ in ra 66 b. (Nên nhớ: 'A' = 65, 'a' = 97.)"
+    },
+    {
+      "id": "python-065",
+      "topicId": "str",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "s = \"Mississippi\"\nprint(s.replace(\"ss\", \"S\", 1))",
+      "options": [
+        "MiSissippi",
+        "MiSiSippi",
+        "Mississippi",
+        "MiSSissippi"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "replace(cũ, mới, số_lần): tham số thứ 3 giới hạn số lần thay.\n\"Mississippi\" có 2 chỗ \"ss\": Mi-ss-i-ss-ippi.\nVới số lần = 1, chỉ chỗ \"ss\" ĐẦU TIÊN bị thay bằng \"S\" → \"MiSissippi\"."
+    },
+    {
+      "id": "python-066",
+      "topicId": "str",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "words = \"the quick brown fox\".split()\nprint(max(words, key=len), sorted(words)[0])",
+      "options": [
+        "quick brown",
+        "brown brown",
+        "quick the",
+        "fox brown"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "words = ['the', 'quick', 'brown', 'fox'].\n• max(words, key=len): so theo độ dài. quick và brown cùng dài 5 → khi bằng nhau, max lấy từ gặp TRƯỚC → \"quick\".\n• sorted(words): xếp theo bảng chữ cái → ['brown', 'fox', 'quick', 'the'], phần tử [0] là \"brown\".\n→ in ra quick brown."
+    },
+    {
+      "id": "python-067",
+      "topicId": "str",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "s = \"abc\"\nresult = \"\"\nfor ch in s:\n    result = ch + result\nprint(result)",
+      "options": [
+        "cba",
+        "abc",
+        "aabbcc",
+        "Lỗi"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Mỗi vòng đặt ký tự mới lên TRƯỚC kết quả cũ (ch + result):\n• ch = 'a': result = \"a\"\n• ch = 'b': result = \"b\" + \"a\" = \"ba\"\n• ch = 'c': result = \"c\" + \"ba\" = \"cba\"\nĐây là cách đảo chuỗi bằng vòng lặp (giống s[::-1])."
+    },
+    {
+      "id": "python-068",
+      "topicId": "str",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "print(\"Py\" in \"Python\", \"py\" in \"Python\")",
+      "options": [
+        "True False",
+        "True True",
+        "False False",
+        "False True"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "in kiểm tra chuỗi con có nằm trong chuỗi lớn không, và có PHÂN BIỆT chữ hoa với chữ thường.\n• \"Py\" in \"Python\" → True\n• \"py\" in \"Python\" → False (p thường khác P hoa)"
+    },
+    {
+      "id": "python-069",
+      "topicId": "fn",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Từ khóa nào dùng để định nghĩa một hàm trong Python?",
+      "options": [
+        "def",
+        "function",
+        "func",
+        "define"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Cú pháp định nghĩa hàm: def ten_ham(tham_so): rồi viết thân hàm thụt vào bên dưới.\nfunction là của JavaScript, func là của Go; Python chỉ dùng def."
+    },
+    {
+      "id": "python-070",
+      "topicId": "fn",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "def f(a, b=2):\n    return a * b\nprint(f(3), f(3, 4))",
+      "options": [
+        "6 12",
+        "6 6",
+        "12 12",
+        "Lỗi vì thiếu đối số b"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "b=2 là giá trị mặc định: lúc gọi mà không truyền b thì b tự lấy 2.\n• f(3): a = 3, không truyền b → b = 2 → 3 * 2 = 6\n• f(3, 4): a = 3, b = 4 → 12\n→ in ra 6 12."
+    },
+    {
+      "id": "python-071",
+      "topicId": "fn",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "def add(x, lst=[]):\n    lst.append(x)\n    return lst\nprint(add(1), add(2))",
+      "options": [
+        "[1] [2]",
+        "[1] [1, 2]",
+        "[1, 2] [1, 2]",
+        "Lỗi"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Điểm bẫy: list mặc định lst=[] chỉ được tạo MỘT lần duy nhất lúc định nghĩa hàm, chứ không tạo mới mỗi lần gọi.\n• add(1): thêm 1 vào list chung → [1]\n• add(2): thêm 2 vào CÙNG list đó → [1, 2]\nHai lời gọi trả về cùng một list. Lúc print in ra thì list đã là [1, 2] → in [1, 2] [1, 2].\nCách viết đúng: def add(x, lst=None): rồi trong hàm viết if lst is None: lst = []."
+    },
+    {
+      "id": "python-072",
+      "topicId": "fn",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "x = 10\ndef f():\n    x = 5\nf()\nprint(x)",
+      "options": [
+        "10",
+        "5",
+        "None",
+        "Lỗi"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Biến tạo ra bên trong hàm là biến \"cục bộ\", chỉ tồn tại trong hàm.\nx = 5 trong f() tạo một x MỚI riêng của hàm, không đụng tới x = 10 ở ngoài.\nRa khỏi hàm, x bên ngoài vẫn là 10."
+    },
+    {
+      "id": "python-073",
+      "topicId": "fn",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Đoạn chương trình sau gây ra lỗi gì?",
+      "code": "x = 10\ndef f():\n    x += 1\nf()",
+      "options": [
+        "UnboundLocalError",
+        "NameError",
+        "Không lỗi, x thành 11",
+        "SyntaxError"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Python quyết định một biến là cục bộ hay ở ngoài TRƯỚC khi chạy hàm: thấy trong hàm có gán cho x (x += 1 cũng là phép gán) → coi x là biến cục bộ.\nKhi chạy x += 1 (tức x = x + 1), Python phải đọc x cục bộ trước, mà x cục bộ chưa có giá trị → lỗi UnboundLocalError.\nCách sửa: thêm dòng global x ở đầu hàm để báo là dùng x ở ngoài."
+    },
+    {
+      "id": "python-074",
+      "topicId": "fn",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "def f(*args):\n    return len(args), sum(args)\nprint(f(1, 2, 3))",
+      "options": [
+        "(3, 6)",
+        "[3, 6]",
+        "3 6",
+        "Lỗi"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "*args gom TẤT CẢ đối số truyền vào thành một tuple: args = (1, 2, 3).\n• len(args) = 3, sum(args) = 6\n• return 3, 6 trả về tuple (3, 6)\nIn một tuple sẽ in cả dấu ngoặc → (3, 6)."
+    },
+    {
+      "id": "python-075",
+      "topicId": "fn",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "def f(**kw):\n    return sorted(kw)\nprint(f(b=1, a=2))",
+      "options": [
+        "['a', 'b']",
+        "[1, 2]",
+        "[('a', 2), ('b', 1)]",
+        "Lỗi"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "**kw gom các đối số dạng tên=giá_trị thành dict: kw = {'b': 1, 'a': 2}.\nsorted() trên dict chỉ sắp xếp các KHÓA → ['a', 'b']."
+    },
+    {
+      "id": "python-076",
+      "topicId": "fn",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "nums = [3, -1, 2]\nprint(sorted(nums, key=lambda x: abs(x)))",
+      "options": [
+        "[-1, 2, 3]",
+        "[-1, 3, 2]",
+        "[3, 2, -1]",
+        "[1, 2, 3]"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "key=lambda x: abs(x) nghĩa là: lúc so sánh thì dùng trị tuyệt đối, nhưng kết quả vẫn giữ số gốc.\n• 3 → 3, -1 → 1, 2 → 2\n• Xếp theo 1, 2, 3 → các số gốc tương ứng: -1, 2, 3\n→ [-1, 2, 3]"
+    },
+    {
+      "id": "python-077",
+      "topicId": "fn",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "def f(a, b):\n    return b, a\nx, y = f(1, 2)\nprint(x, y)",
+      "options": [
+        "2 1",
+        "1 2",
+        "(2, 1)",
+        "Lỗi"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "• f(1, 2): a = 1, b = 2 → return b, a trả về tuple (2, 1)\n• x, y = (2, 1) → x = 2, y = 1\n→ in ra 2 1."
+    },
+    {
+      "id": "python-078",
+      "topicId": "fn",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Khi một hàm viết return a, b thì giá trị trả về thực chất thuộc kiểu dữ liệu nào?",
+      "options": [
+        "tuple",
+        "list",
+        "dict",
+        "Hàm chỉ trả về a, bỏ qua b"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Khi viết return a, b, Python tự gói 2 giá trị thành một tuple (a, b).\nNhờ vậy mới viết được x, y = ham() để tách ra 2 biến."
+    },
+    {
+      "id": "python-079",
+      "topicId": "fn",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho hàm def f(a, b, c): .... Lời gọi nào sau đây gây lỗi cú pháp?",
+      "options": [
+        "f(1, 2, 3)",
+        "f(1, c=3, b=2)",
+        "f(a=1, b=2, c=3)",
+        "f(1, c=3, 2)"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Luật: đối số không có tên (theo vị trí) phải đứng TRƯỚC, đối số có tên (như c=3) đứng SAU.\n• f(1, c=3, 2): số 2 không có tên mà lại đứng sau c=3 → lỗi cú pháp.\n• f(1, c=3, b=2) đúng: 1 cho a, còn b và c đều có tên nên thứ tự tùy ý."
+    },
+    {
+      "id": "python-080",
+      "topicId": "fn",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "print(list(map(lambda x: x * 2, [1, 2, 3])))",
+      "options": [
+        "[2, 4, 6]",
+        "[1, 2, 3, 1, 2, 3]",
+        "[1, 4, 9]",
+        "<map object>"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "map(hàm, list) áp dụng hàm cho TỪNG phần tử: 1 * 2 = 2, 2 * 2 = 4, 3 * 2 = 6.\nmap trả về một đối tượng map, phải bọc list() mới in ra được [2, 4, 6]."
+    },
+    {
+      "id": "python-081",
+      "topicId": "fn",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "print(list(filter(lambda x: x % 2, range(6))))",
+      "options": [
+        "[1, 3, 5]",
+        "[0, 2, 4]",
+        "[1, 1, 1]",
+        "[0, 1, 0, 1, 0, 1]"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "filter(hàm, dãy) giữ lại phần tử mà hàm trả về giá trị \"đúng\".\nx % 2: số lẻ dư 1 (coi là đúng) → giữ; số chẵn dư 0 (coi là sai) → bỏ.\nrange(6) = 0, 1, 2, 3, 4, 5 → giữ 1, 3, 5."
+    },
+    {
+      "id": "python-082",
+      "topicId": "fn",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "def outer():\n    count = 0\n    def inner():\n        nonlocal count\n        count += 1\n        return count\n    return inner\n\nc = outer()\nc()\nprint(c())",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "Lỗi UnboundLocalError"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "• c = outer(): outer chạy, tạo count = 0, rồi trả về hàm inner (inner chưa chạy).\n• inner vẫn \"nhớ\" biến count của outer, dù outer đã chạy xong (gọi là closure).\n• nonlocal count: cho phép inner sửa count của outer.\n• c() lần 1: count = 1; c() lần 2: count = 2 → in ra 2."
+    },
+    {
+      "id": "python-083",
+      "topicId": "fn",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "def f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)\nprint(f(4))",
+      "options": [
+        "10",
+        "4",
+        "24",
+        "Lỗi RecursionError"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Hàm tự gọi lại chính nó với n nhỏ dần, tới n = 0 thì dừng:\nf(4) = 4 + f(3)\n= 4 + 3 + f(2)\n= 4 + 3 + 2 + f(1)\n= 4 + 3 + 2 + 1 + f(0)\n= 4 + 3 + 2 + 1 + 0 = 10"
+    },
+    {
+      "id": "python-084",
+      "topicId": "fn",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "def greet(name):\n    print(\"Hi\", name)\nr = greet(\"An\")\nprint(r)",
+      "options": [
+        "Hi An\nNone",
+        "Hi An\nHi An",
+        "None",
+        "Hi An"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "• r = greet(\"An\"): hàm chạy và in ra \"Hi An\".\n• greet không có return → hàm trả về None → r = None.\n• print(r) in ra None.\nLưu ý: print() chỉ in ra màn hình, KHÔNG phải là trả về giá trị."
+    },
+    {
+      "id": "python-085",
+      "topicId": "fn",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "def f(x):\n    x.append(1)\n    x = [9]\n    x.append(2)\n\na = [0]\nf(a)\nprint(a)",
+      "options": [
+        "[0, 1]",
+        "[0, 1, 2]",
+        "[9, 2]",
+        "[0]"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Hãy nghĩ x và a như hai cái nhãn dán lên cùng một list:\n• Gọi f(a): nhãn x dán lên cùng list [0] với a.\n• x.append(1): sửa chính list đó → a thấy [0, 1].\n• x = [9]: bóc nhãn x dán sang một list MỚI [9]. Nhãn a vẫn ở list cũ.\n• x.append(2): chỉ sửa list mới [9, 2], không liên quan a.\n→ a = [0, 1]"
+    },
+    {
+      "id": "python-086",
+      "topicId": "fn",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Điền vào chỗ trống để hàm tong trả về tổng mọi số được truyền vào (tong(1, 2, 3) trả về 6):",
+      "code": "def tong(*so):\n    return ______",
+      "options": [
+        "sum(so)",
+        "sum(*so)",
+        "so.sum()",
+        "len(so)"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "*so gom các đối số thành tuple: tong(1, 2, 3) → so = (1, 2, 3).\nsum(so) cộng các phần tử → 6.\n• sum(*so) thành sum(1, 2, 3) → lỗi, vì sum cần một dãy chứ không nhận 3 số rời.\n• tuple không có phương thức .sum().\n• len(so) là đếm số phần tử (3), không phải tổng."
+    },
+    {
+      "id": "python-087",
+      "topicId": "cls",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Từ khóa nào dùng để định nghĩa một lớp (class) trong Python?",
+      "options": [
+        "class",
+        "def",
+        "object",
+        "struct"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Cú pháp tạo lớp: class TenLop: rồi viết các phương thức thụt vào bên dưới.\ndef dùng để tạo hàm; struct là của C; object là lớp gốc chứ không phải từ khóa."
+    },
+    {
+      "id": "python-088",
+      "topicId": "cls",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Phương thức nào được tự động gọi khi tạo một đối tượng mới từ lớp?",
+      "options": [
+        "__init__",
+        "__new_object__",
+        "__start__",
+        "__main__"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Khi viết TenLop(...) để tạo đối tượng, Python tự gọi __init__ ngay.\nThường dùng __init__ để gán giá trị ban đầu, ví dụ self.name = name."
+    },
+    {
+      "id": "python-089",
+      "topicId": "cls",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Tham số self trong phương thức của lớp đại diện cho điều gì?",
+      "options": [
+        "Chính đối tượng đang gọi phương thức",
+        "Lớp cha của lớp hiện tại",
+        "Module chứa lớp",
+        "Một từ khóa bắt buộc phải viết đúng tên self"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "self chính là đối tượng đang gọi phương thức.\nVí dụ d.speak() → bên trong speak, self chính là d → self.name là tên của d.\n\"self\" chỉ là tên quen dùng; đặt tên khác vẫn chạy (nhưng không nên)."
+    },
+    {
+      "id": "python-090",
+      "topicId": "cls",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return self.name + \" gâu\"\n\nd = Dog(\"Lu\")\nprint(d.speak())",
+      "options": [
+        "Lu gâu",
+        "name gâu",
+        "Dog gâu",
+        "Lỗi vì speak() thiếu đối số"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "• Dog(\"Lu\") → __init__ chạy, gán self.name = \"Lu\".\n• d.speak() → Python tự đưa d vào self, nên trong ngoặc không cần truyền gì.\n• Trả về self.name + \" gâu\" = \"Lu gâu\"."
+    },
+    {
+      "id": "python-091",
+      "topicId": "cls",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "class A:\n    items = []\n\na = A()\nb = A()\na.items.append(1)\nprint(b.items)",
+      "options": [
+        "[1]",
+        "[]",
+        "Lỗi AttributeError",
+        "None"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "items = [] viết thẳng trong lớp (không nằm trong __init__) là thuộc tính của LỚP → mọi đối tượng DÙNG CHUNG một list này.\n• a.items.append(1) → list chung thành [1]\n• b.items cũng là list chung đó → [1]\nMuốn mỗi đối tượng có list riêng: viết self.items = [] trong __init__."
+    },
+    {
+      "id": "python-092",
+      "topicId": "cls",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "class C:\n    n = 0\n    def __init__(self):\n        C.n += 1\n\nC()\nC()\nx = C()\nprint(C.n, x.n)",
+      "options": [
+        "3 3",
+        "3 1",
+        "1 1",
+        "3 0"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "• n = 0 là thuộc tính của lớp C (dùng chung).\n• Mỗi lần tạo đối tượng, __init__ chạy C.n += 1. Tạo 3 lần → C.n = 3.\n• x.n: x không có n riêng → Python tìm lên lớp → 3.\n→ in ra 3 3."
+    },
+    {
+      "id": "python-093",
+      "topicId": "cls",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "class Animal:\n    def sound(self):\n        return \"...\"\n\nclass Cat(Animal):\n    def sound(self):\n        return \"meo\"\n\nprint(Cat().sound(), Animal().sound())",
+      "options": [
+        "meo ...",
+        "... ...",
+        "meo meo",
+        "... meo"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Cat kế thừa Animal nhưng viết lại hàm sound của riêng mình (gọi là ghi đè).\n• Cat().sound() → dùng bản của Cat → \"meo\"\n• Animal().sound() → dùng bản gốc → \"...\"\n→ in ra meo ..."
+    },
+    {
+      "id": "python-094",
+      "topicId": "cls",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "class A:\n    def __init__(self):\n        self.x = 1\n\nclass B(A):\n    def __init__(self):\n        super().__init__()\n        self.y = 2\n\nb = B()\nprint(b.x + b.y)",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "Lỗi AttributeError"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "• Tạo B() → __init__ của B chạy.\n• super().__init__() gọi __init__ của lớp cha A → gán self.x = 1.\n• Tiếp theo gán self.y = 2.\n→ b.x + b.y = 1 + 2 = 3"
+    },
+    {
+      "id": "python-095",
+      "topicId": "cls",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "class A:\n    def __init__(self):\n        self.x = 1\n\nclass B(A):\n    def __init__(self):\n        self.y = 2\n\nprint(B().x)",
+      "options": [
+        "Lỗi AttributeError",
+        "1",
+        "None",
+        "0"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "B tự viết __init__ riêng, nên __init__ của A KHÔNG còn được tự động gọi.\nB cũng không gọi super().__init__() → dòng self.x = 1 không bao giờ chạy.\n→ Đối tượng chỉ có y, không có x → B().x báo lỗi AttributeError.\nCách sửa: thêm super().__init__() vào __init__ của B."
+    },
+    {
+      "id": "python-096",
+      "topicId": "cls",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "class P:\n    def __init__(self, n):\n        self.n = n\n    def __str__(self):\n        return f\"P({self.n})\"\n\nprint(P(5))",
+      "options": [
+        "P(5)",
+        "<__main__.P object at 0x...>",
+        "5",
+        "P(n)"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Khi print một đối tượng, Python gọi hàm __str__ của nó để lấy chữ cần in.\nLớp P có __str__ trả về f\"P({self.n})\" → in ra P(5).\nNếu lớp KHÔNG có __str__ thì in ra dạng <__main__.P object at 0x...>."
+    },
+    {
+      "id": "python-097",
+      "topicId": "cls",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Dòng lệnh nào gây lỗi khi chạy đoạn chương trình sau?",
+      "code": "[1] class A:\n[2]     def hi():\n[3]         return \"hi\"\n[4] a = A()\n[5] print(a.hi())",
+      "options": [
+        "Dòng 2",
+        "Dòng 3",
+        "Dòng 4",
+        "Dòng 5"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Bước 1: định nghĩa hi() không có tham số → Python vẫn chấp nhận, chưa báo lỗi gì (dòng 1–3 ổn).\nBước 2: a = A() tạo đối tượng bình thường (dòng 4 ổn).\nBước 3: khi viết a.hi(), Python ngầm đổi thành A.hi(a), tức là tự đưa a vào làm đối số đầu tiên (đây chính là việc của self).\nBước 4: nhưng hi() không có chỗ nào để nhận a → Python báo \"hi() không nhận đối số nào nhưng lại được đưa 1 đối số\" (TypeError) → lỗi ở dòng 5.\nCách sửa: viết def hi(self):. Vì vậy phương thức thường luôn có self."
+    },
+    {
+      "id": "python-098",
+      "topicId": "cls",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "class A:\n    pass\n\nclass B(A):\n    pass\n\nb = B()\nprint(isinstance(b, A), type(b) == A)",
+      "options": [
+        "True False",
+        "True True",
+        "False False",
+        "False True"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "• isinstance(b, A): hỏi \"b có phải là A không?\", có tính cả lớp cha. B kế thừa A → B cũng là một loại A → True.\n• type(b) == A: hỏi \"kiểu chính xác của b có phải là A không?\". Kiểu chính xác là B → False.\n→ in ra True False."
+    },
+    {
+      "id": "python-099",
+      "topicId": "cls",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Với lớp class A: def __init__(self): self.__x = 1 và a = A(), phát biểu nào sau đây đúng?",
+      "options": [
+        "a.__x trả về 1",
+        "a.__x gây lỗi AttributeError, nhưng a._A__x trả về 1",
+        "Thuộc tính __x hoàn toàn không truy cập được từ bên ngoài",
+        "self.__x = 1 gây lỗi cú pháp"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Tên thuộc tính bắt đầu bằng 2 dấu gạch dưới (__x) bị Python ngầm đổi tên thành _A__x (thêm _TênLớp vào trước).\n• a.__x → không tìm thấy tên này → lỗi AttributeError.\n• a._A__x → đúng tên thật → 1.\nĐây là cách \"giấu\" thuộc tính cho khó đụng tới, không phải khóa hoàn toàn."
+    },
+    {
+      "id": "python-100",
+      "topicId": "cls",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Phương thức được đánh dấu @classmethod nhận tham số đầu tiên là gì?",
+      "options": [
+        "Chính lớp đó (thường đặt tên cls)",
+        "Đối tượng hiện tại (self)",
+        "Không nhận tham số tự động nào",
+        "Lớp cha (super)"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Có ba loại phương thức:\n• Phương thức thường: tự nhận đối tượng → self\n• @classmethod: tự nhận chính lớp → cls\n• @staticmethod: không tự nhận gì cả\nclassmethod hay dùng để tạo đối tượng theo cách khác, ví dụ Ngay.tu_chuoi(\"2024-01-01\")."
+    },
+    {
+      "id": "python-101",
+      "topicId": "cls",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "class A:\n    def f(self):\n        return \"A\"\n\nclass B(A):\n    pass\n\nclass C(A):\n    def f(self):\n        return \"C\"\n\nclass D(B, C):\n    pass\n\nprint(D().f())",
+      "options": [
+        "C",
+        "A",
+        "Lỗi vì đa kế thừa",
+        "B"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Khi gọi D().f(), Python tìm f theo thứ tự: D → B → C → A (lớp cha ghi bên trái được tìm trước, lớp chung A để cuối).\n• D: không có f\n• B: không có f\n• C: CÓ f → dùng luôn, trả về \"C\"\nKhông cần tìm lên tới A."
+    },
+    {
+      "id": "python-102",
+      "topicId": "cls",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "class P:\n    def __init__(self, x):\n        self.x = x\n\nprint(P(1) == P(1))",
+      "options": [
+        "False",
+        "True",
+        "Lỗi TypeError",
+        "None"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Nếu lớp không tự định nghĩa cách so sánh (__eq__), phép == chỉ ra True khi hai bên là CÙNG MỘT đối tượng.\nHai lần gọi P(1) tạo ra 2 đối tượng riêng (dù giá trị giống nhau) → False.\nMuốn so sánh theo giá trị thì phải viết thêm hàm __eq__."
+    },
+    {
+      "id": "python-103",
+      "topicId": "cls",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "class R:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n    @property\n    def area(self):\n        return self.w * self.h\n\nr = R(2, 3)\nprint(r.area)",
+      "options": [
+        "6",
+        "<bound method R.area>",
+        "Lỗi vì thiếu dấu ()",
+        "5"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "@property biến hàm thành thứ dùng giống thuộc tính: viết r.area (KHÔNG có ngoặc) là hàm area tự chạy.\n→ 2 * 3 = 6.\nNếu viết r.area() thì lại lỗi, vì r.area đã là số 6 rồi."
+    },
+    {
+      "id": "python-104",
+      "topicId": "cls",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "class A:\n    x = 1\n\na = A()\na.x = 5\nprint(A.x, a.x)",
+      "options": [
+        "1 5",
+        "5 5",
+        "1 1",
+        "Lỗi"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "• x = 1 trong lớp: thuộc tính của lớp A.\n• a.x = 5: tạo thuộc tính x RIÊNG cho đối tượng a, không sửa A.x.\n• A.x → 1; a.x → tìm thấy x riêng của a trước → 5.\n→ in ra 1 5."
+    },
+    {
+      "id": "python-105",
+      "topicId": "cls",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "class Bag:\n    def __init__(self):\n        self.items = [1, 2, 3]\n    def __len__(self):\n        return len(self.items)\n\nprint(len(Bag()))",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "Lỗi TypeError"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Khi gọi len(obj), Python thực chất gọi obj.__len__().\nLớp Bag có __len__ trả về len(self.items) = len([1, 2, 3]) = 3.\nNếu lớp không có __len__ thì len() báo lỗi TypeError."
+    },
+    {
+      "id": "python-106",
+      "topicId": "cls",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Điền vào chỗ trống để lớp Student kế thừa lớp Person:",
+      "code": "class Person:\n    pass\n\nclass Student______:\n    pass",
+      "options": [
+        "(Person)",
+        " extends Person",
+        "<Person>",
+        "[Person]"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Python ghi lớp cha trong ngoặc tròn ngay sau tên lớp: class Student(Person):.\nTừ khóa extends là của Java, không có trong Python."
+    },
+    {
+      "id": "python-107",
+      "topicId": "mod",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "import math\nprint(math.sqrt(25))",
+      "options": [
+        "5.0",
+        "5",
+        "25",
+        "Lỗi"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "math.sqrt() luôn trả về số thực (float), kể cả khi căn ra số tròn.\n√25 = 5 → in ra 5.0 chứ không phải 5."
+    },
+    {
+      "id": "python-108",
+      "topicId": "mod",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Từ khóa nào dùng để đặt tên ngắn khác cho module khi import (ví dụ import numpy ___ np)?",
+      "options": [
+        "as",
+        "to",
+        "rename",
+        "alias"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "import ten as ten_ngan đặt cho module một tên ngắn để gõ cho nhanh.\nVí dụ: import math as m rồi gọi m.sqrt(4)."
+    },
+    {
+      "id": "python-109",
+      "topicId": "mod",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "from math import pi\nprint(round(pi, 2))",
+      "options": [
+        "3.14",
+        "3.1416",
+        "3",
+        "Lỗi NameError"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "• from math import pi lấy riêng pi ra, dùng thẳng pi mà không cần viết math.pi.\n• pi = 3.14159... → round(pi, 2) làm tròn 2 chữ số sau dấu chấm → 3.14."
+    },
+    {
+      "id": "python-110",
+      "topicId": "mod",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Sau khi chỉ chạy lệnh from math import sqrt, câu lệnh nào sau đây gây lỗi?",
+      "options": [
+        "print(sqrt(9))",
+        "x = sqrt(16)",
+        "print(math.sqrt(4))",
+        "y = sqrt(2) * 2"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "from math import sqrt chỉ lấy riêng tên sqrt. Tên math KHÔNG được tạo ra.\n• sqrt(9) → chạy được.\n• math.sqrt(4) → Python không biết math là gì → lỗi NameError.\nMuốn dùng math. thì phải viết import math."
+    },
+    {
+      "id": "python-111",
+      "topicId": "mod",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Lệnh random.randint(1, 3) có thể trả về những giá trị nào?",
+      "options": [
+        "1, 2 hoặc 3",
+        "1 hoặc 2",
+        "Số thực bất kỳ trong khoảng [1, 3)",
+        "0, 1, 2 hoặc 3"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "randint(a, b) lấy số nguyên ngẫu nhiên từ a đến b, TÍNH CẢ b.\n→ randint(1, 3) có thể ra 1, 2 hoặc 3.\nDễ nhầm với range(1, 3) (không tính 3). randint luôn ra số nguyên, không ra số thực."
+    },
+    {
+      "id": "python-112",
+      "topicId": "mod",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Hàm random.choice(lst) dùng để làm gì?",
+      "options": [
+        "Chọn ngẫu nhiên một phần tử trong lst",
+        "Trộn ngẫu nhiên thứ tự các phần tử trong lst",
+        "Trả về chỉ số ngẫu nhiên của lst",
+        "Xóa ngẫu nhiên một phần tử khỏi lst"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "random.choice(lst) bốc ngẫu nhiên 1 phần tử trong lst; lst không bị thay đổi.\nVí dụ: random.choice([\"kéo\", \"búa\", \"bao\"]) → có thể ra \"búa\".\nMuốn xáo trộn cả list thì dùng random.shuffle(lst)."
+    },
+    {
+      "id": "python-113",
+      "topicId": "mod",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "File tien_ich.py chỉ có một dòng print(__name__). File main.py có dòng import tien_ich. Khi chạy python main.py, màn hình in ra gì?",
+      "options": [
+        "tien_ich",
+        "__main__",
+        "main",
+        "Không in gì"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Mỗi file .py có một biến __name__:\n• File được chạy trực tiếp (python main.py) → __name__ của main.py là \"__main__\".\n• File bị import (tien_ich) → __name__ của nó là tên file: \"tien_ich\".\nDòng print(__name__) nằm trong tien_ich.py nên in ra tien_ich."
+    },
+    {
+      "id": "python-114",
+      "topicId": "mod",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Trong cùng một chương trình, viết import tien_ich hai lần liên tiếp. Code cấp cao nhất (ngoài hàm) trong tien_ich.py được chạy mấy lần?",
+      "options": [
+        "1 lần",
+        "2 lần",
+        "0 lần",
+        "Báo lỗi vì import trùng"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Lần import đầu: Python chạy file tien_ich.py rồi ghi nhớ module đó lại.\nLần import thứ hai: Python thấy đã có sẵn nên dùng lại, KHÔNG chạy file lần nữa.\n→ Code trong file chỉ chạy 1 lần."
+    },
+    {
+      "id": "python-115",
+      "topicId": "mod",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "from collections import Counter\nprint(Counter(\"aabbbc\").most_common(1))",
+      "options": [
+        "[('b', 3)]",
+        "('b', 3)",
+        "{'b': 3}",
+        "b"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "• Counter(\"aabbbc\") đếm số lần xuất hiện của mỗi ký tự: a: 2, b: 3, c: 1.\n• most_common(1) lấy 1 ký tự xuất hiện nhiều nhất, trả về dạng LIST các cặp (ký tự, số lần).\n→ [('b', 3)] (có ngoặc vuông bên ngoài)."
+    },
+    {
+      "id": "python-116",
+      "topicId": "mod",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Phát biểu nào đúng về package (gói) trong Python?",
+      "options": [
+        "Package là thư mục chứa nhiều module, thường có file __init__.py",
+        "Package là một hàm đặc biệt trong module",
+        "Package là tên gọi khác của class",
+        "Package chỉ chứa được đúng một module"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "• Module = 1 file .py.\n• Package = 1 thư mục chứa nhiều module (thường có file __init__.py).\nVí dụ: thư mục tienich/ chứa chuoi.py → dùng from tienich.chuoi import ham."
+    },
+    {
+      "id": "python-117",
+      "topicId": "mod",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Vì sao không nên dùng from math import * trong chương trình lớn?",
+      "options": [
+        "Vì mọi tên trong module được đưa vào chương trình, dễ ghi đè các tên trùng và khó biết hàm đến từ đâu",
+        "Vì lệnh này gây lỗi cú pháp",
+        "Vì nó chỉ import được hàm sqrt",
+        "Vì chương trình sẽ không chạy được trên Windows"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "from math import * lấy TẤT CẢ tên trong math vào chương trình.\nRủi ro:\n• Nếu bạn có hàm hay biến trùng tên (ví dụ tự viết hàm pow), nó bị đè mất mà không báo gì.\n• Người đọc code không biết hàm đó đến từ module nào.\nNên dùng import math, hoặc chỉ lấy đúng tên cần dùng."
+    },
+    {
+      "id": "python-118",
+      "topicId": "mod",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Cho biết kết quả của đoạn chương trình sau?",
+      "code": "from datetime import date, timedelta\nprint(date(2024, 2, 28) + timedelta(days=2))",
+      "options": [
+        "2024-03-01",
+        "2024-02-30",
+        "2024-03-02",
+        "Lỗi ValueError"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "• date(2024, 2, 28) là ngày 28/02/2024.\n• timedelta(days=2) là khoảng thời gian 2 ngày.\n• 2024 là năm nhuận, tháng 2 có 29 ngày: 28/2 → 29/2 → 1/3.\n→ in ra 2024-03-01 (dạng năm-tháng-ngày)."
+    },
+    {
+      "id": "python-119",
+      "topicId": "mod",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Dòng lệnh nào gây lỗi khi chạy đoạn chương trình sau?",
+      "code": "[1] import math as m\n[2] print(m.pi)\n[3] print(math.pi)",
+      "options": [
+        "Dòng 1",
+        "Dòng 2",
+        "Dòng 3",
+        "Không có dòng nào lỗi"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "import math as m chỉ tạo tên m, không có tên math.\n• Dòng 2: m.pi → chạy được.\n• Dòng 3: math.pi → Python không biết math là gì → lỗi NameError."
+    },
+    {
+      "id": "python-120",
+      "topicId": "mod",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Khi chạy lệnh import ten_module, Python tìm file module ở đâu?",
+      "options": [
+        "Lần lượt trong các thư mục có trong danh sách sys.path (bắt đầu từ thư mục của file đang chạy)",
+        "Chỉ trong thư mục cài đặt Python",
+        "Trên Internet nếu không có sẵn trong máy",
+        "Trong mọi thư mục trên ổ đĩa"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Python có một danh sách các thư mục để dò tìm module, gọi là sys.path. Nó tìm lần lượt từ đầu danh sách:\n1. Thư mục chứa file đang chạy\n2. Các thư mục thư viện của Python\nVì thư mục của bạn được tìm TRƯỚC, nên nếu bạn đặt tên file là random.py thì import random sẽ lấy file của bạn thay cho module random thật."
+    }
+  ]
+}
