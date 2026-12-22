@@ -24,8 +24,13 @@ export interface Question extends QuestionContent {
   correctOptionIndex: number
 }
 
-export interface OpenQuestion extends QuestionContent {
-  answer: string
+export interface OpenQuestion extends Omit<QuestionContent, 'explanation'> {
+  answer?: string
+  explanation?: string
+}
+
+export interface UngradedQuestion extends Omit<QuestionContent, 'explanation'> {
+  options: string[]
 }
 
 export interface Topic {
@@ -34,6 +39,7 @@ export interface Topic {
   theory: TheoryItem[]
   questions: Question[]
   openQuestions: OpenQuestion[]
+  ungradedQuestions?: UngradedQuestion[]
 }
 
 export interface Subject {
@@ -41,6 +47,7 @@ export interface Subject {
   name: string
   shortDesc: string
   badge: string
+  icon?: string
   topics: Topic[]
 }
 

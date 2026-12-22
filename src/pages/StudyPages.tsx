@@ -1,6 +1,17 @@
 ﻿import { useState } from 'react'
 import { BookOpen, ChevronLeft, CircleAlert, CircleCheck, ChevronRight, ListChecks, Shuffle, Timer } from 'lucide-react'
 import type { HistoryEntry, Mode, Subject, Topic } from '../types'
+import { maxQuestionsPerAttempt } from '../utils/shuffle'
+
+function SubjectIcon({ icon }: { icon?: string }) {
+  if (!icon) return null
+
+  return (
+    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-slate-100 dark:bg-slate-200">
+      <img src={import.meta.env.BASE_URL + icon} alt="" width={28} height={28} className="size-7 object-contain" />
+    </span>
+  )
+}
 
 export function HomePage({ subjects, history, wrongCounts, onSubject }: {
   subjects: Subject[]
@@ -11,29 +22,38 @@ export function HomePage({ subjects, history, wrongCounts, onSubject }: {
   return (
     <section className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Chọn môn ôn tập</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Ôn tập</h1>
         <p className="muted mt-1">Ôn lý thuyết và luyện trắc nghiệm theo từng chủ đề.</p>
       </div>
       <div className="grid gap-4">
         {subjects.map(subject => {
+          const hasTopics = subject.topics.length > 0
           const latest = history.find(entry => entry.subjectId === subject.id)
-          const total = subject.topics.reduce((sum, topic) => sum + topic.questions.length + topic.openQuestions.length, 0)
+          const total = subject.topics.reduce((sum, topic) =>
+            sum + topic.questions.length + topic.openQuestions.length + (topic.ungradedQuestions?.length ?? 0), 0)
           const wrong = wrongCounts[subject.id] ?? 0
           return (
             <button key={subject.id} onClick={() => onSubject(subject)}
               className="panel group w-full text-left transition-shadow hover:border-indigo-400 hover:shadow-md">
               <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <span className="badge">{subject.badge}</span>
-                <span className={latest ? 'badge' : 'muted'}>{latest ? `Gần nhất: ${latest.score}/${latest.total}` : 'Chưa làm bài'}</span>
+                {hasTopics && <span className={latest ? 'badge' : 'muted'}>{latest ? `Gần nhất: ${latest.score}/${latest.total}` : 'Chưa làm bài'}</span>}
               </div>
-              <span className="block text-lg font-bold group-hover:text-indigo-600 dark:group-hover:text-indigo-400">{subject.name}</span>
-              <span className="muted mt-1 block">{subject.shortDesc}</span>
+              <span className="flex items-center gap-3">
+                <SubjectIcon icon={subject.icon} />
+                <span>
+                  <span className="block text-lg font-bold text-[#44eac8]">{subject.name}</span>
+                  <span className="muted mt-1 block">{subject.shortDesc}</span>
+                </span>
+              </span>
               <span className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3.5 text-xs font-semibold dark:border-slate-800">
                 <span className="text-slate-600 dark:text-slate-400">
-                  {subject.topics.length} chủ đề · {total} câu hỏi
+                  {hasTopics ? `${subject.topics.length} chủ đề · ${total} câu hỏi` : 'Chưa có tài liệu'}
                   {wrong > 0 && <span className="text-amber-800 dark:text-amber-400"> · {wrong} câu cần ôn lại</span>}
                 </span>
-                <span className="inline-flex items-center gap-1 text-indigo-700 dark:text-indigo-400">Vào ôn <ChevronRight size={16} /></span>
+                <span className="inline-flex items-center gap-1 text-indigo-700 dark:text-indigo-400">
+                  {hasTopics ? 'Vào ôn' : 'Xem khóa học'} <ChevronRight size={16} />
+                </span>
               </span>
             </button>
           )
@@ -56,10 +76,19 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onT
   return (
     <section className="space-y-5">
       <button className="back" onClick={onBack}><ChevronLeft size={17} /> Danh sách môn học</button>
-      <div>
-        <h1 className="text-2xl font-extrabold tracking-tight">{subject.name}</h1>
-        <p className="muted mt-1">{subject.shortDesc}</p>
+      <div className="flex items-center gap-3">
+        <SubjectIcon icon={subject.icon} />
+        <div>
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#44eac8]">{subject.name}</h1>
+          <p className="muted mt-1">{subject.shortDesc}</p>
+        </div>
       </div>
+      {subject.topics.length === 0 && (
+        <section className="panel">
+          <h2 className="font-bold">Chưa có tài liệu</h2>
+          <p className="muted mt-1">Lý thuyết và bài trắc nghiệm của khóa học này sẽ được bổ sung sau.</p>
+        </section>
+      )}
       {wrongCount > 0 && (
         <div className="flex flex-col gap-3 rounded-2xl bg-linear-to-r from-amber-700 to-orange-700 p-4 text-white sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-2 font-bold"><CircleAlert size={21} className="shrink-0" /> Ôn lại các câu hay sai ({wrongCount} câu)</p>
@@ -70,7 +99,9 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onT
         <article className="panel flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="flex items-center gap-2 font-bold"><ListChecks size={20} className="shrink-0 text-indigo-500" /> Trắc nghiệm tất cả chủ đề</h2>
-            <p className="muted mt-1">{allQuestionCount} câu · Trộn đề · Không giới hạn thời gian</p>
+            <p className="muted mt-1">
+              {Math.min(allQuestionCount, maxQuestionsPerAttempt)} câu ngẫu nhiên từ {allQuestionCount} câu · Không giới hạn thời gian
+            </p>
           </div>
           <button className="primary shrink-0" onClick={onQuizAll}>Bắt đầu ôn tổng hợp</button>
         </article>
@@ -81,24 +112,46 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onT
             <div>
               <h2 className="font-bold sm:text-lg">{topic.title}</h2>
               <p className="muted mt-1">
-                {topic.theory.length ? `${topic.theory.length} mục lý thuyết` : 'Chưa có lý thuyết'} · {topic.questions.length} câu trắc nghiệm
+                {topic.openQuestions.length > 0 && !topic.questions.length && !topic.ungradedQuestions?.length
+                  ? `${topic.openQuestions.length} câu tự luận`
+                  : `${topic.theory.length ? `${topic.theory.length} mục lý thuyết` : 'Chưa có lý thuyết'} · ${topic.questions.length + (topic.ungradedQuestions?.length ?? 0)} câu trắc nghiệm`}
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <button className="secondary" onClick={() => onTheory(topic)}><BookOpen size={16} className="shrink-0 text-indigo-500" /> Học lý thuyết</button>
-              <button className="primary" disabled={!topic.questions.length} onClick={() => onQuiz(topic)}><CircleCheck size={16} className="shrink-0" /> Làm trắc nghiệm</button>
-            </div>
-            {topic.openQuestions.map(question => (
+            {(topic.theory.length > 0 || topic.questions.length > 0) && (
+              <div className="grid grid-cols-2 gap-3">
+                <button className="secondary" onClick={() => onTheory(topic)}><BookOpen size={16} className="shrink-0 text-indigo-500" /> Học lý thuyết</button>
+                <button className="primary" disabled={!topic.questions.length} onClick={() => onQuiz(topic)}><CircleCheck size={16} className="shrink-0" /> Làm trắc nghiệm</button>
+              </div>
+            )}
+            {!!topic.ungradedQuestions?.length && (
+              <details className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
+                <summary className="text-sm font-semibold">Xem câu hỏi trắc nghiệm</summary>
+                <p className="muted mt-2">Tài liệu này chưa có đáp án để tính điểm.</p>
+                <ol className="mt-3 space-y-4">
+                  {topic.ungradedQuestions.map((question, index) => (
+                    <li key={question.id} className="space-y-2 border-t border-slate-200 pt-3 dark:border-slate-700">
+                      <p className="whitespace-pre-wrap"><strong>Câu {index + 1}.</strong> {question.prompt}</p>
+                      <ol type="A" className="list-[upper-alpha] space-y-1 pl-6 text-sm">
+                        {question.options.map((option, optionIndex) => <li key={optionIndex} className="whitespace-pre-wrap">{option}</li>)}
+                      </ol>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )}
+            {topic.openQuestions.map((question, index) => (
               <details key={question.id} className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
-                <summary className="text-sm font-semibold">Câu tự luận</summary>
+                <summary className="text-sm font-semibold">Câu tự luận{topic.openQuestions.length > 1 ? ` ${index + 1}` : ''}</summary>
                 <div className="mt-3 space-y-3">
                   <p className="whitespace-pre-wrap">{question.prompt}</p>
                   {question.code && <pre className="code-block" tabIndex={0}><code>{question.code}</code></pre>}
-                  <details>
-                    <summary className="text-sm font-semibold text-indigo-700 dark:text-indigo-400">Xem đáp án</summary>
-                    <p className="my-2 whitespace-pre-wrap font-mono text-sm">{question.answer}</p>
-                    <p className="explanation">{question.explanation}</p>
-                  </details>
+                  {question.answer ? (
+                    <details>
+                      <summary className="text-sm font-semibold text-indigo-700 dark:text-indigo-400">Xem đáp án</summary>
+                      <p className="my-2 whitespace-pre-wrap font-mono text-sm">{question.answer}</p>
+                      {question.explanation && <p className="explanation">{question.explanation}</p>}
+                    </details>
+                  ) : <p className="muted">Chưa có đáp án mẫu.</p>}
                 </div>
               </details>
             ))}

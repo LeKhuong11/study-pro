@@ -7,7 +7,7 @@ import { TheoryPage } from './pages/TheoryPage'
 import { QuizPage, ResultPage } from './pages/QuizPages'
 import type { Answers } from './pages/QuizPages'
 import type { HistoryEntry, Mode, Question, Subject } from './types'
-import { prepareQuestions } from './utils/shuffle'
+import { maxQuestionsPerAttempt, prepareQuestions } from './utils/shuffle'
 import type { QuizQuestion } from './utils/shuffle'
 import { readStorage, readTheme, writeStorage, writeTheme } from './utils/storage'
 
@@ -191,7 +191,7 @@ function SubjectRoute({ page, reviewQuestions, onFinish }: {
     case 'setup':
       if (!topic) return <NotFound />
       if (topic.questions.length === 0) return <Navigate to={base} replace />
-      return <QuizSetupPage key={topicPath(topic.id)} title={topic.title} count={topic.questions.length}
+      return <QuizSetupPage key={topicPath(topic.id)} title={topic.title} count={Math.min(topic.questions.length, maxQuestionsPerAttempt)}
         onBack={() => navigate(base)}
         onStart={(mode, randomize) => start({ title: topic.title, questions: topic.questions }, mode, randomize)} />
     case 'quiz':

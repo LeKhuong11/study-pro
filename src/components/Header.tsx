@@ -1,4 +1,4 @@
-﻿import { BookOpen, GraduationCap, History, Moon, Sun, X } from 'lucide-react'
+﻿import { History, Moon, Sun, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import type { HistoryEntry } from '../types'
 
@@ -16,14 +16,15 @@ export function Header({ theme, history, onHome, onTheme, onClear }: Props) {
 
   return (
     <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
-      <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-2 px-4">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-4">
         <button onClick={onHome} className="flex items-center gap-2 rounded-xl" aria-label="Study Pro, trang chủ">
-          <span className="relative grid size-10 place-items-center rounded-xl bg-linear-to-br from-indigo-600 to-blue-500 text-white shadow-sm">
-            <GraduationCap className="absolute top-1 size-5" />
-            <BookOpen className="absolute bottom-1 size-5" />
+          <img src={import.meta.env.BASE_URL + 'favicon.svg'} width={32} height={32} alt="" className="size-8 shrink-0" />
+          <span className="flex items-baseline gap-1.5">
+            <span className="text-xl leading-none font-bold tracking-tight">Study</span>
+            <span className="rounded-[4px] bg-[#f1eee8] px-1.5 py-0.5 font-mono text-[10px] leading-none font-semibold tracking-wider text-[#161616] ring-1 ring-black/10">
+              PRO
+            </span>
           </span>
-          <span className="text-xl font-extrabold">Study</span>
-          <span className="rounded-lg bg-linear-to-r from-indigo-600 to-blue-500 px-2 py-0.5 text-[11px] font-extrabold text-white">PRO</span>
         </button>
         <div className="flex gap-1">
           <button className="back px-2" onClick={() => dialog.current?.showModal()} aria-label="Lịch sử làm bài">

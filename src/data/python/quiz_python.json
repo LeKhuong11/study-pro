@@ -1899,6 +1899,646 @@
       ],
       "correctOptionIndex": 0,
       "explanation": "Python có một danh sách các thư mục để dò tìm module, gọi là sys.path. Nó tìm lần lượt từ đầu danh sách:\n1. Thư mục chứa file đang chạy\n2. Các thư mục thư viện của Python\nVì thư mục của bạn được tìm TRƯỚC, nên nếu bạn đặt tên file là random.py thì import random sẽ lấy file của bạn thay cho module random thật."
+    },
+    {
+      "id": "python-121",
+      "topicId": "cls",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "class Box:\n    def __init__(self, n):\n        self.n = n\nprint(Box(4).n)",
+      "options": [
+        "4",
+        "0",
+        "None",
+        "Box"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "__init__ gán n = 4 cho đối tượng vừa tạo."
+    },
+    {
+      "id": "python-122",
+      "topicId": "cls",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "class Lamp:\n    def turn_on(self):\n        return \"on\"\nprint(Lamp().turn_on())",
+      "options": [
+        "off",
+        "on",
+        "None",
+        "Lamp"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Phương thức turn_on trả về chuỗi on."
+    },
+    {
+      "id": "python-123",
+      "topicId": "cls",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "class Counter:\n    def __init__(self):\n        self.n = 0\n    def add(self, step=1):\n        self.n += step\nc = Counter()\nc.add(3)\nc.add()\nprint(c.n)",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "0"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Lần đầu cộng 3, lần sau dùng step mặc định là 1."
+    },
+    {
+      "id": "python-124",
+      "topicId": "cls",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "class Parent:\n    def name(self):\n        return \"A\"\nclass Child(Parent):\n    pass\nprint(Child().name())",
+      "options": [
+        "Child",
+        "None",
+        "AttributeError",
+        "A"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Child kế thừa phương thức name từ Parent."
+    },
+    {
+      "id": "python-125",
+      "topicId": "cls",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "class Book:\n    pages = 10\nbook = Book()\nbook.pages = 20\nprint(book.pages, Book.pages)",
+      "options": [
+        "20 10",
+        "20 20",
+        "10 10",
+        "10 20"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Phép gán tạo thuộc tính riêng cho book. Thuộc tính lớp vẫn là 10."
+    },
+    {
+      "id": "python-126",
+      "topicId": "cls",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "class Base:\n    def value(self):\n        return 2\nclass Derived(Base):\n    def value(self):\n        return 5\nprint(Derived().value())",
+      "options": [
+        "2",
+        "5",
+        "7",
+        "None"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Derived ghi đè phương thức value nên kết quả là 5."
+    },
+    {
+      "id": "python-127",
+      "topicId": "cls",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "class Team:\n    members = []\nx = Team()\ny = Team()\nx.members.append(\"An\")\ny.members = [\"Binh\"]\nprint(x.members, Team.members)",
+      "options": [
+        "['Binh'] ['Binh']",
+        "['An'] ['Binh']",
+        "['An'] ['An']",
+        "[] ['An']"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "append sửa danh sách dùng chung. Phép gán y.members tạo danh sách riêng cho y."
+    },
+    {
+      "id": "python-128",
+      "topicId": "cls",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "class Base:\n    def value(self):\n        return self.factor * 2\nclass Child(Base):\n    factor = 3\n    def value(self):\n        return super().value() + 1\nprint(Child().value())",
+      "options": [
+        "6",
+        "3",
+        "AttributeError",
+        "7"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "super gọi phương thức Base với self vẫn là đối tượng Child. Kết quả là 3 × 2 + 1."
+    },
+    {
+      "id": "python-129",
+      "topicId": "fn",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "def square(n):\n    return n * n\nprint(square(5))",
+      "options": [
+        "25",
+        "10",
+        "5",
+        "None"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Hàm trả về 5 nhân 5."
+    },
+    {
+      "id": "python-130",
+      "topicId": "fn",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "def label(word):\n    return \"[\" + word + \"]\"\nprint(label(\"A\"))",
+      "options": [
+        "A",
+        "[A]",
+        "[]",
+        "None"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Hàm nối chuỗi A với hai dấu ngoặc vuông."
+    },
+    {
+      "id": "python-131",
+      "topicId": "fn",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "def price(amount, fee=2):\n    return amount + fee\nprint(price(5, fee=4))",
+      "options": [
+        "7",
+        "6",
+        "9",
+        "11"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Đối số fee=4 thay cho giá trị mặc định."
+    },
+    {
+      "id": "python-132",
+      "topicId": "fn",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "x = 10\ndef change():\n    x = 3\n    return x + 1\nprint(change(), x)",
+      "options": [
+        "4 3",
+        "11 10",
+        "3 10",
+        "4 10"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "x trong hàm là biến cục bộ. x bên ngoài vẫn là 10."
+    },
+    {
+      "id": "python-133",
+      "topicId": "fn",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "def limits(values):\n    return min(values), max(values)\nlo, hi = limits([5, 2, 8])\nprint(hi - lo)",
+      "options": [
+        "6",
+        "3",
+        "8",
+        "10"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Hàm trả về cặp (2, 8), sau đó lấy 8 trừ 2."
+    },
+    {
+      "id": "python-134",
+      "topicId": "fn",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "def join_words(first, *rest):\n    return first + str(len(rest))\nprint(join_words(\"A\", \"B\", \"C\"))",
+      "options": [
+        "A3",
+        "A2",
+        "ABC",
+        "B2"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "first nhận A. rest chứa hai đối số còn lại nên len(rest) bằng 2."
+    },
+    {
+      "id": "python-135",
+      "topicId": "fn",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "def collect(n, values=[]):\n    values.append(n)\n    return len(values)\nprint(collect(2), collect(8, []), collect(3))",
+      "options": [
+        "1 1 1",
+        "1 2 3",
+        "1 1 2",
+        "2 1 2"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Hai lời gọi không truyền values dùng chung danh sách mặc định. Lời gọi giữa truyền một danh sách riêng."
+    },
+    {
+      "id": "python-136",
+      "topicId": "fn",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "def outer(x):\n    def inner(y):\n        return x + y\n    return inner\nadd4 = outer(4)\nprint(add4(3) + outer(1)(2))",
+      "options": [
+        "7",
+        "9",
+        "TypeError",
+        "10"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "add4 giữ x = 4 nên trả về 7. outer(1)(2) trả về 3. Tổng là 10."
+    },
+    {
+      "id": "python-137",
+      "topicId": "ds",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "items = [\"a\", \"b\"]\nitems.append(\"c\")\nprint(items[-1])",
+      "options": [
+        "c",
+        "a",
+        "b",
+        "IndexError"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "append thêm c vào cuối list. Chỉ mục -1 lấy phần tử cuối."
+    },
+    {
+      "id": "python-138",
+      "topicId": "ds",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "colors = {\"red\", \"blue\", \"red\"}\nprint(len(colors))",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Set chỉ giữ mỗi giá trị duy nhất một lần."
+    },
+    {
+      "id": "python-139",
+      "topicId": "ds",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "coordinates = (3, 7)\nx, y = coordinates\nprint(y - x)",
+      "options": [
+        "10",
+        "-4",
+        "4",
+        "TypeError"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Giải nén tuple gán x = 3 và y = 7."
+    },
+    {
+      "id": "python-140",
+      "topicId": "ds",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "points = {\"An\": 4, \"Binh\": 7}\nprint(points.get(\"Chi\", 2) + points[\"An\"])",
+      "options": [
+        "4",
+        "9",
+        "KeyError",
+        "6"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "get trả về 2 vì thiếu khóa Chi. Điểm của An là 4."
+    },
+    {
+      "id": "python-141",
+      "topicId": "ds",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "numbers = [10, 20, 30, 40, 50]\nprint(numbers[1:4:2])",
+      "options": [
+        "[20, 40]",
+        "[20, 30, 40]",
+        "[10, 30]",
+        "[20, 50]"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Lát cắt lấy chỉ mục 1 và 3, dừng trước 4."
+    },
+    {
+      "id": "python-142",
+      "topicId": "ds",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "a = {1, 3, 5}\nb = {3, 4, 5}\nprint(sorted(a.intersection(b)))",
+      "options": [
+        "[1, 4]",
+        "[3, 5]",
+        "[1, 3, 4, 5]",
+        "[1, 5]"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "intersection lấy phần tử thuộc cả hai set. sorted trả về list đã sắp xếp."
+    },
+    {
+      "id": "python-143",
+      "topicId": "ds",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "groups = [[1], [2]]\ncopy = groups[:]\ncopy[0].append(9)\ncopy[1] = [8]\nprint(groups)",
+      "options": [
+        "[[1], [2]]",
+        "[[1, 9], [8]]",
+        "[[1, 9], [2]]",
+        "[[1], [8]]"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Lát cắt tạo list ngoài mới. append sửa list con dùng chung, còn phép gán chỉ thay phần tử trong list ngoài mới."
+    },
+    {
+      "id": "python-144",
+      "topicId": "ds",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "data = {(1, 2): \"A\", (2, 1): \"B\"}\ndata[(1, 2)] += data.get((1, 1), \"C\")\nprint(data[(1, 2)], len(data))",
+      "options": [
+        "AB 2",
+        "AC 3",
+        "A 2",
+        "AC 2"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Khóa (1, 1) vắng mặt nên get trả về C. Cập nhật khóa (1, 2) đang có nên số khóa giữ nguyên."
+    },
+    {
+      "id": "python-145",
+      "topicId": "lp",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "total = 0\nfor n in [1, 3, 5]:\n    total += n\nprint(total)",
+      "options": [
+        "9",
+        "8",
+        "5",
+        "3"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Vòng lặp cộng lần lượt 1, 3 và 5."
+    },
+    {
+      "id": "python-146",
+      "topicId": "lp",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "count = 0\nfor i in range(2, 5):\n    count += 1\nprint(count)",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "2"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "range(2, 5) sinh 2, 3, 4 nên vòng lặp chạy ba lần."
+    },
+    {
+      "id": "python-147",
+      "topicId": "lp",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "total = 0\nfor n in range(1, 6):\n    if n % 2 == 0:\n        total += n\nprint(total)",
+      "options": [
+        "9",
+        "15",
+        "6",
+        "4"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Các số chẵn trong dãy là 2 và 4."
+    },
+    {
+      "id": "python-148",
+      "topicId": "lp",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "n = 10\nsteps = 0\nwhile n > 3:\n    n -= 3\n    steps += 1\nprint(n, steps)",
+      "options": [
+        "4 2",
+        "0 3",
+        "1 4",
+        "1 3"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "n đổi lần lượt thành 7, 4 và 1. Điều kiện sai sau ba lần lặp."
+    },
+    {
+      "id": "python-149",
+      "topicId": "lp",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "count = 0\nfor x in range(3):\n    for y in range(2):\n        count += 1\nprint(count)",
+      "options": [
+        "6",
+        "5",
+        "3",
+        "9"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Mỗi lượt vòng ngoài có hai lượt vòng trong, tổng cộng 3 × 2."
+    },
+    {
+      "id": "python-150",
+      "topicId": "lp",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "total = 0\nfor n in [4, 2, 0, 6]:\n    if n == 0:\n        break\n    total += n\nprint(total)",
+      "options": [
+        "12",
+        "6",
+        "4",
+        "0"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "break dừng vòng lặp ở 0, nên chỉ cộng 4 và 2."
+    },
+    {
+      "id": "python-151",
+      "topicId": "lp",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "total = 0\nfor i in range(1, 4):\n    for j in range(1, 4):\n        if j == i:\n            break\n        total += j\nprint(total)",
+      "options": [
+        "6",
+        "9",
+        "4",
+        "0"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "i = 1 không cộng gì, i = 2 cộng 1, i = 3 cộng 1 và 2."
+    },
+    {
+      "id": "python-152",
+      "topicId": "lp",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "total = 0\nfor i in range(3):\n    for j in range(i + 1):\n        if (i + j) % 2 == 0:\n            continue\n        total += i + j\nprint(total)",
+      "options": [
+        "6",
+        "3",
+        "10",
+        "4"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Chỉ hai cặp (1, 0) và (2, 1) có tổng lẻ, nên cộng 1 và 3."
+    },
+    {
+      "id": "python-153",
+      "topicId": "cb",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "print(23 // 5, 23 % 5)",
+      "options": [
+        "4 3",
+        "4 2",
+        "5 3",
+        "4.6 3"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "23 = 5 × 4 + 3. // lấy phần nguyên và % lấy số dư."
+    },
+    {
+      "id": "python-154",
+      "topicId": "cb",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "print(2 + 3 * 4)",
+      "options": [
+        "20",
+        "14",
+        "24",
+        "11"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Phép nhân được thực hiện trước phép cộng."
+    },
+    {
+      "id": "python-155",
+      "topicId": "cb",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "print((2 + 3) ** 2 - 9 // 2)",
+      "options": [
+        "20.5",
+        "16",
+        "21",
+        "11"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "(2 + 3) mũ 2 bằng 25 và 9 // 2 bằng 4."
+    },
+    {
+      "id": "python-156",
+      "topicId": "cb",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "x = 9\nx *= 2\nx -= 7\nprint(x % 4)",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "x lần lượt bằng 18 rồi 11. Chia 11 cho 4 dư 3."
+    },
+    {
+      "id": "python-157",
+      "topicId": "cb",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "print(3 ** 2 * 2 - 5)",
+      "options": [
+        "13",
+        "31",
+        "8",
+        "18"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Lũy thừa tính trước, sau đó là phép nhân rồi phép trừ."
+    },
+    {
+      "id": "python-158",
+      "topicId": "cb",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "a, b = 3, 8\na, b = b - a, a + b\nprint(a * b)",
+      "options": [
+        "65",
+        "55",
+        "40",
+        "33"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Hai vế phải dùng giá trị cũ, nên a = 5 và b = 11."
+    },
+    {
+      "id": "python-159",
+      "topicId": "cb",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "print(-17 // 5, -17 % 5)",
+      "options": [
+        "-3 -2",
+        "-3 2",
+        "-4 3",
+        "-4 -3"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "// làm tròn xuống thành -4. Số dư là -17 - (-4 × 5) = 3."
+    },
+    {
+      "id": "python-160",
+      "topicId": "cb",
+      "difficulty": 3,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã sau in ra kết quả gì?",
+      "code": "print(-2 ** 2 + 2 ** 3 ** 2)",
+      "options": [
+        "516",
+        "60",
+        "68",
+        "508"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Dấu âm áp dụng sau lũy thừa nên số hạng đầu là -4. Lũy thừa kết hợp từ phải sang trái nên số hạng sau là 2 mũ 9 = 512."
     }
   ]
 }

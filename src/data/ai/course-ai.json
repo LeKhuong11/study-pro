@@ -1,0 +1,2231 @@
+{
+  "topics": [
+    {
+      "id": "chuong-1",
+      "title": "Chương 1: Giới thiệu chung về AI",
+      "theory": [],
+      "questions": [
+        {
+          "id": "ai-chuong-1-1",
+          "prompt": "Mục tiêu chính của Trí tuệ nhân tạo (AI) là gì?",
+          "options": [
+            "Phát triển các máy tính có tốc độ xử lý nhanh nhất thế giới.",
+            "Phát triển các máy móc có hành vi thông minh tương đương hoặc giống con người.",
+            "Thay thế hoàn toàn con người trong mọi công việc chân tay.",
+            "Xây dựng các hệ thống lưu trữ dữ liệu khổng lồ."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Phát triển các máy móc có hành vi thông minh tương đương hoặc giống con người."
+        },
+        {
+          "id": "ai-chuong-1-2",
+          "prompt": "Ba yếu tố cốt lõi nào sau đây thúc đẩy sự phát triển mạnh mẽ của AI?",
+          "options": [
+            "Con người, máy móc và ngân sách đầu tư.",
+            "Thuật toán (Algorithms), Dữ liệu (Data) và Năng lực tính toán (Computing Power).",
+            "Internet, mạng xã hội và điện thoại thông minh.",
+            "Lập trình truyền thống, phần cứng và người dùng cuối."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Thuật toán (Algorithms), Dữ liệu (Data) và Năng lực tính toán (Computing Power)."
+        },
+        {
+          "id": "ai-chuong-1-3",
+          "prompt": "Thuật ngữ Artificial Narrow Intelligence (ANI) dùng để chỉ loại AI nào?",
+          "options": [
+            "AI có khả năng tự nhận thức và có cảm xúc như con người.",
+            "AI được thiết kế để thực hiện một nhiệm vụ cụ thể hoặc một tập hợp nhiệm vụ hạn hẹp.",
+            "AI có trí thông minh vượt xa mọi khả năng của con người.",
+            "AI có thể tự học mọi lĩnh vực mà không cần dữ liệu đầu vào."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "AI được thiết kế để thực hiện một nhiệm vụ cụ thể hoặc một tập hợp nhiệm vụ hạn hẹp."
+        },
+        {
+          "id": "ai-chuong-1-4",
+          "prompt": "Hệ thống AI nào sau đây là một ví dụ điển hình của Trí tuệ nhân tạo hẹp (ANI)?",
+          "options": [
+            "Một hệ thống có thể giải quyết mọi vấn đề tri thức của nhân loại.",
+            "Bộ lọc thư rác (Email spam filter).",
+            "Một robot có thể tự suy nghĩ và thực hiện mọi công việc của con người.",
+            "Một thực thể siêu trí tuệ kiểm soát toàn bộ hạ tầng kỹ thuật số."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Bộ lọc thư rác (Email spam filter)."
+        },
+        {
+          "id": "ai-chuong-1-5",
+          "prompt": "Đặc điểm Veracity (Tính xác thực) trong Big Data mô tả khía cạnh nào của dữ liệu?",
+          "options": [
+            "Khối lượng dữ liệu cực kỳ khổng lồ.",
+            "Tốc độ tạo ra và xử lý dữ liệu nhanh chóng.",
+            "Sự không chính xác hoặc tính không đáng tin cậy của một số nguồn dữ liệu.",
+            "Sự đa dạng về định dạng như văn bản, hình ảnh và âm thanh."
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Sự không chính xác hoặc tính không đáng tin cậy của một số nguồn dữ liệu."
+        },
+        {
+          "id": "ai-chuong-1-6",
+          "prompt": "Lĩnh vực nghiên cứu cách làm cho máy tính thực hiện những nhiệm vụ mà tại thời điểm đó con người đang làm tốt hơn máy tính được gọi là gì?",
+          "options": [
+            "Trí tuệ nhân tạo (theo định nghĩa của Elaine Rich).",
+            "Lập trình vạn vật (IoT).",
+            "Khoa học dữ liệu (Data Science).",
+            "Điện toán đám mây (Cloud Computing)."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Trí tuệ nhân tạo (theo định nghĩa của Elaine Rich)."
+        },
+        {
+          "id": "ai-chuong-1-7",
+          "prompt": "Mục đích chính của phép thử Turing là gì?",
+          "options": [
+            "Đo lường dung lượng bộ nhớ tối đa của một máy tính.",
+            "Kiểm tra xem máy tính có thể bắt chước hành vi thông minh khiến con người không thể phân biệt được hay không.",
+            "Đánh giá khả năng tiết kiệm năng lượng của các hệ thống AI.",
+            "Xác định khả năng xử lý đồ họa của siêu máy tính."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Kiểm tra xem máy tính có thể bắt chước hành vi thông minh khiến con người không thể phân biệt được hay không."
+        },
+        {
+          "id": "ai-chuong-1-8",
+          "prompt": "Phương pháp học nào trong Machine Learning dựa trên cơ chế thử và sai (Trial & Error) để tối ưu hóa kết quả thông qua phần thưởng?",
+          "options": [
+            "Supervised Learning (Học có giám sát).",
+            "Unsupervised Learning (Học không giám sát).",
+            "Reinforcement Learning (Học tăng cường).",
+            "Traditional Programming (Lập trình truyền thống)."
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Reinforcement Learning (Học tăng cường)."
+        },
+        {
+          "id": "ai-chuong-1-9",
+          "prompt": "Điểm khác biệt căn bản giữa AI và Lập trình truyền thống (Traditional Pro-gramming) là gì?",
+          "options": [
+            "AI không sử dụng bất kỳ thuật toán nào.",
+            "AI có khả năng học hỏi và tự điều chỉnh từ dữ liệu thay vì chỉ chạy theo các quy tắc cố định.",
+            "Lập trình truyền thống luôn xử lý dữ liệu lớn tốt hơn AI.",
+            "AI luôn cho kết quả chính xác tuyệt đối trong mọi tình huống."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "AI có khả năng học hỏi và tự điều chỉnh từ dữ liệu thay vì chỉ chạy theo các quy tắc cố định."
+        },
+        {
+          "id": "ai-chuong-1-10",
+          "prompt": "Đơn vị dữ liệu nào sau đây có giá trị lớn nhất?",
+          "options": [
+            "Terabyte (TB).",
+            "Petabyte (PB).",
+            "Exabyte (EB).",
+            "Zettabyte (ZB)."
+          ],
+          "correctOptionIndex": 3,
+          "explanation": "Zettabyte (ZB)."
+        },
+        {
+          "id": "ai-chuong-1-11",
+          "prompt": "Thuật ngữ Black Box (Hộp đen) thường dùng để chỉ vấn đề gì của các hệ thống AI hiện đại?",
+          "options": [
+            "Hệ thống tiêu tốn quá nhiều điện năng.",
+            "Khó khăn trong việc hiểu hoặc giải thích cách thức AI đưa ra một kết quả cụ thể.",
+            "AI chỉ có thể hoạt động trong môi trường thiếu ánh sáng.",
+            "Dữ liệu nạp vào AI luôn bị mất đi sau khi xử lý."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Khó khăn trong việc hiểu hoặc giải thích cách thức AI đưa ra một kết quả cụ thể."
+        },
+        {
+          "id": "ai-chuong-1-12",
+          "prompt": "Việc sử dụng AI trong sàng lọc ung thư vú mang lại lợi ích gì (ví dụ từ nghiên cứu năm 2023)?",
+          "options": [
+            "Tự động chữa khỏi bệnh mà không cần can thiệp y tế.",
+            "Trong thử nghiệm MASAI năm 2023, khối lượng đọc ảnh giảm 44,3% và nhóm có AI phát hiện nhiều ca hơn.",
+            "Chỉ chẩn đoán chính xác cho các trường hợp bệnh nhân trẻ tuổi.",
+            "Thay thế hoàn toàn nhu cầu về máy chụp nhũ ảnh."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Trong thử nghiệm MASAI năm 2023, khối lượng đọc ảnh giảm 44,3% và nhóm có AI phát hiện nhiều ca hơn."
+        },
+        {
+          "id": "ai-chuong-1-13",
+          "prompt": "Những chuyên gia nào được mệnh danh là cha đẻ của AI (Godfathers of AI) vì những đóng góp cho Deep Learning?",
+          "options": [
+            "Alan Turing, John McCarthy và Marvin Minsky.",
+            "Yann LeCun, Geoffrey Hinton và Yoshua Bengio.",
+            "Bill Gates, Steve Jobs và Elon Musk.",
+            "Sam Altman, Sundar Pichai và Satya Nadella."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Yann LeCun, Geoffrey Hinton và Yoshua Bengio."
+        },
+        {
+          "id": "ai-chuong-1-14",
+          "prompt": "Giải pháp Explainable AI (XAI) được phát triển nhằm mục đích gì?",
+          "options": [
+            "Tăng tốc độ xử lý của thuật toán Deep Learning.",
+            "Giúp con người hiểu và tin tưởng vào cách AI đưa ra quyết định.",
+            "Giảm lượng dữ liệu cần thiết để huấn luyện AI.",
+            "Tự động hóa việc viết mã nguồn cho các hệ thống AI."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Giúp con người hiểu và tin tưởng vào cách AI đưa ra quyết định."
+        },
+        {
+          "id": "ai-chuong-1-15",
+          "prompt": "Loại phần cứng nào thực hiện xử lý song song (Parallel Processing) hiệu quả cho các ứng dụng AI?",
+          "options": [
+            "CPU truyền thống.",
+            "GPU (Graphics Processing Unit).",
+            "Bộ nhớ RAM.",
+            "Ổ cứng HDD."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "GPU (Graphics Processing Unit)."
+        },
+        {
+          "id": "ai-chuong-1-16",
+          "prompt": "Khái niệm Artificial General Intelligence (AGI) mô tả một hệ thống AI như thế nào?",
+          "options": [
+            "Chỉ có khả năng chơi cờ vua ở mức độ chuyên gia.",
+            "Có khả năng thực hiện đa dạng các nhiệm vụ và áp dụng trí tuệ vào nhiều lĩnh vực như con người.",
+            "Một hệ thống AI đơn giản được tích hợp trong máy tính bỏ túi.",
+            "AI chỉ hoạt động dựa trên các quy tắc Nếu - Thì cố định."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Có khả năng thực hiện đa dạng các nhiệm vụ và áp dụng trí tuệ vào nhiều lĩnh vực như con người."
+        },
+        {
+          "id": "ai-chuong-1-17",
+          "prompt": "Sự kiện lịch sử nào vào năm 1997 đã đánh dấu việc siêu máy tính đánh bại nhà vô địch cờ vua thế giới?",
+          "options": [
+            "Hội nghị Dartmouth đưa ra thuật ngữ AI.",
+            "IBM Watson thắng giải Jeopardy.",
+            "Siêu máy tính Deep Blue đánh bại Garry Kasparov.",
+            "AlphaFold dự đoán cấu trúc Protein."
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Siêu máy tính Deep Blue đánh bại Garry Kasparov."
+        },
+        {
+          "id": "ai-chuong-1-18",
+          "prompt": "Khái niệm Singularity (Điểm kỳ dị) thường được gắn liền với sự phát triển của loại AI nào?",
+          "options": [
+            "Trí tuệ nhân tạo hẹp (ANI).",
+            "Hệ chuyên gia (Expert Systems).",
+            "Siêu trí tuệ nhân tạo (Artificial Super Intelligence - ASI).",
+            "AI dự báo (Predictive AI)."
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Siêu trí tuệ nhân tạo (Artificial Super Intelligence - ASI)."
+        },
+        {
+          "id": "ai-chuong-1-19",
+          "prompt": "Thành phần nào được coi là bộ não (brains) chỉ dẫn máy tính cách thức thực hiện nhiệm vụ trong AI?",
+          "options": [
+            "Dữ liệu (Data).",
+            "Thuật toán (Algorithms).",
+            "Thiết bị lưu trữ.",
+            "Cảm biến ngoại vi."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Thuật toán (Algorithms)."
+        },
+        {
+          "id": "ai-chuong-1-20",
+          "prompt": "Hệ chuyên gia (AI Expert System) thường bao gồm các thành phần chính nào để đưa ra lời khuyên?",
+          "options": [
+            "Giao diện người dùng, Công cụ suy diễn và Cơ sở tri thức.",
+            "Bàn phím, chuột và màn hình.",
+            "Hệ điều hành và các ứng dụng văn phòng.",
+            "Cáp mạng và bộ định tuyến."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Giao diện người dùng, Công cụ suy diễn và Cơ sở tri thức."
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "id": "chuong-2",
+      "title": "Chương 2: Python",
+      "theory": [],
+      "questions": [
+        {
+          "id": "ai-chuong-2-1",
+          "prompt": "Trong Python, kết quả của biểu thức 3 + 2 ∗ 2 là bao nhiêu?",
+          "options": [
+            "7.",
+            "10.",
+            "9.",
+            "8."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "7."
+        },
+        {
+          "id": "ai-chuong-2-2",
+          "prompt": "Kiểu dữ liệu nào sau đây là immutable (không thể thay đổi sau khi tạo) trong Python?",
+          "options": [
+            "List.",
+            "Dictionary.",
+            "Tuple.",
+            "Set."
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Tuple."
+        },
+        {
+          "id": "ai-chuong-2-3",
+          "prompt": "Cú pháp nào sau đây là cách đúng để khai báo một hàm trong Python?",
+          "options": [
+            "function  myFunc():",
+            "def myFunc():",
+            "void myFunc()",
+            "define myFunc:"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "def myFunc():"
+        },
+        {
+          "id": "ai-chuong-2-4",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "options": [
+            "[1, 2, 3]",
+            "[1, 2, 3, 4]",
+            "Error",
+            "[1, 2, 3, [4]]"
+          ],
+          "code": "x = [1, 2, 3]\ny = x\ny.append(4)\nprint(x)",
+          "correctOptionIndex": 1,
+          "explanation": "y = x khiến hai tên cùng trỏ tới một danh sách. append sửa danh sách tại chỗ, vì vậy in x cũng thấy phần tử 4."
+        },
+        {
+          "id": "ai-chuong-2-5",
+          "prompt": "Biểu thức List Comprehension nào sau đây tạo ra danh sách các số chẵn từ 0 đến 8?",
+          "options": [
+            "[i for i in range(10) if i % 2 == 0]",
+            "[i if i % 2 == 0 for i in range(10)]",
+            "[i for i in range(0, 8)]",
+            "list(range(0, 9, 1))"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "[i for i in range(10) if i % 2 == 0]"
+        },
+        {
+          "id": "ai-chuong-2-6",
+          "prompt": "Để truy cập vào giá trị AI trong dictionary d = {’course’: ’AI’, ’code’: 123}, ta sử dụng lệnh nào?",
+          "options": [
+            "d[0]",
+            "d[’AI’]",
+            "d[’course’]",
+            "d.get(0)"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "d[’course’]"
+        },
+        {
+          "id": "ai-chuong-2-7",
+          "prompt": "Trong thư viện NumPy, thuộc tính nào cho biết số chiều và kích thước các chiều của mảng?",
+          "options": [
+            ".size",
+            ".shape",
+            ".dim",
+            ".length"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": ".shape"
+        },
+        {
+          "id": "ai-chuong-2-8",
+          "prompt": "Lệnh nào dùng để cài đặt thư viện bên thứ ba (như numpy) từ cửa sổ dòng lệnh (terminal)?",
+          "options": [
+            "install  numpy",
+            "python get numpy",
+            "pip install numpy",
+            "import  numpy"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "pip install numpy"
+        },
+        {
+          "id": "ai-chuong-2-9",
+          "prompt": "Kết quả của lệnh print(’AI’ * 3) trong Python là gì?",
+          "options": [
+            "AIAIAI",
+            "AI 3",
+            "Error",
+            "[’AI’, ’AI’, ’AI’]"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "AIAIAI"
+        },
+        {
+          "id": "ai-chuong-2-10",
+          "prompt": "Cấu trúc nào sau đây được dùng để xử lý ngoại lệ (lỗi) trong Python?",
+          "options": [
+            "if...else",
+            "try...except",
+            "catch...throw",
+            "error...handle"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "try...except"
+        },
+        {
+          "id": "ai-chuong-2-11",
+          "prompt": "Tại sao mảng NumPy thường được ưu tiên sử dụng hơn List của Python trong các bài toán AI lớn?",
+          "options": [
+            "Vì NumPy hỗ trợ nhiều kiểu dữ liệu hỗn hợp trong cùng một mảng tốt hơn.",
+            "Vì mảng NumPy tiêu tốn ít bộ nhớ và có tốc độ tính toán nhanh hơn nhờ thực thi bằng mã C tối ưu.",
+            "Vì List của Python không thể chứa được các số thực (float).",
+            "Vì NumPy tự động đồng bộ dữ liệu lên các hệ thống lưu trữ đám mây."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Vì mảng NumPy tiêu tốn ít bộ nhớ và có tốc độ tính toán nhanh hơn nhờ thực thi bằng mã C tối ưu."
+        },
+        {
+          "id": "ai-chuong-2-12",
+          "prompt": "Cho mảng a = np.array([[1, 2], [3, 4]]). Lệnh print(a.sum(axis=0)) sẽ in ra kết quả nào?",
+          "options": [
+            "[3, 7]",
+            "[4, 6]",
+            "10",
+            "[1, 2, 3, 4]"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "[4, 6]"
+        },
+        {
+          "id": "ai-chuong-2-13",
+          "prompt": "Hàm khởi tạo chuyên dụng nào của NumPy tạo mảng gồm 5 số 0?",
+          "options": [
+            "np.zeros(5)",
+            "np.empty(5)",
+            "np.array([0]*5)",
+            "np.make_zeros(5)"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "zeros là hàm chuyên tạo mảng toàn số 0. np.array([0]*5) cũng tạo được dữ liệu tương tự nhưng là cách chuyển một danh sách có sẵn thành mảng."
+        },
+        {
+          "id": "ai-chuong-2-14",
+          "prompt": "Điểm khác biệt cơ bản giữa range(5) và np.arange(5) là gì?",
+          "options": [
+            "Không có sự khác biệt về chức năng và kiểu dữ liệu trả về.",
+            "range(5) tạo đối tượng range, còn np.arange(5) trả về một ndarray.",
+            "range(5) cho tốc độ tính toán trên mảng nhanh hơn np.arange(5).",
+            "range(5) bao gồm cả số 5, còn np.arange(5) thì không."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "range biểu diễn dãy số nguyên bằng điểm đầu, điểm dừng và bước. NumPy trả về mảng chứa các phần tử."
+        },
+        {
+          "id": "ai-chuong-2-15",
+          "prompt": "Để lấy ra phần tử có giá trị ’3’ từ mảng arr = np.array([1, 2, 3, 4, 5]), ta dùng chỉ số (index) nào?",
+          "options": [
+            "arr[3]",
+            "arr[2]",
+            "arr[1]",
+            "arr.get(3)"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "arr[2]"
+        },
+        {
+          "id": "ai-chuong-2-16",
+          "prompt": "Sự khác biệt giữa toán tử and và toán tử & khi làm việc với mảng NumPy là gì?",
+          "options": [
+            "Chúng hoàn toàn giống nhau về cách thức hoạt động.",
+            "and dùng cho so sánh logic đơn lẻ, & dùng cho so sánh từng phần tử (bitwise/element-wise) trong mảng.",
+            "and có tốc độ xử lý mảng nhanh hơn toán tử &.",
+            "& chỉ dùng được cho số nguyên, còn and dùng được cho mọi kiểu dữ liệu."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "and dùng cho so sánh logic đơn lẻ, & dùng cho so sánh từng phần tử (bitwise/element-wise) trong mảng."
+        },
+        {
+          "id": "ai-chuong-2-17",
+          "prompt": "Lệnh arr.reshape(2, -1) có ý nghĩa gì nếu mảng arr ban đầu có 6 phần tử?",
+          "options": [
+            "Chuyển mảng thành cấu trúc 2 hàng và 3 cột (tự động tính toán số cột).",
+            "Gây ra lỗi vì thiếu thông số xác định số cột cụ thể.",
+            "Chuyển mảng thành mảng một chiều chỉ còn 2 phần tử.",
+            "Xóa bớt các phần tử dư thừa để mảng chỉ còn 2 hàng."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Chuyển mảng thành cấu trúc 2 hàng và 3 cột (tự động tính toán số cột)."
+        },
+        {
+          "id": "ai-chuong-2-18",
+          "prompt": "Trong Python, Indentation (khoảng thụt đầu dòng) có vai trò bắt buộc gì?",
+          "options": [
+            "Chỉ dùng để làm cho mã nguồn dễ đọc hơn (không bắt buộc).",
+            "Dùng để xác định các khối lệnh (scope) như trong hàm, vòng lặp hoặc câu lệnh điều kiện.",
+            "Có thể sử dụng tùy ý và không gây ra lỗi nếu thực hiện không nhất quán.",
+            "Chỉ được phép sử dụng cho các dòng chú thích (comment)."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Dùng để xác định các khối lệnh (scope) như trong hàm, vòng lặp hoặc câu lệnh điều kiện."
+        },
+        {
+          "id": "ai-chuong-2-19",
+          "prompt": "Kết quả của phép so sánh nội dung [1, 2] == [1, 2] trong Python là gì?",
+          "options": [
+            "True",
+            "False",
+            "Error",
+            "None"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "True"
+        },
+        {
+          "id": "ai-chuong-2-20",
+          "prompt": "Hàm nào sau đây được dùng để tạo một mảng NumPy từ một List sẵn có của Python?",
+          "options": [
+            "np.from_list()",
+            "np.array()",
+            "np.tolist()",
+            "np.convert()"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "np.array()"
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "id": "chuong-3",
+      "title": "Chương 3: Đạo đức và Pháp luật trong AI",
+      "theory": [],
+      "questions": [
+        {
+          "id": "ai-chuong-3-1",
+          "prompt": "Vấn đề nào sau đây mô tả sự không công bằng khi kết quả của hệ thống AI có xu hướng ưu tiên hoặc gây bất lợi cho một nhóm đối tượng cụ thể?",
+          "options": [
+            "Algorithmic Bias (Định kiến thuật toán).",
+            "Data Privacy (Quyền riêng tư dữ liệu).",
+            "Transparency (Tính minh bạch).",
+            "Accountability (Trách nhiệm giải trình)."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Algorithmic Bias (Định kiến thuật toán)."
+        },
+        {
+          "id": "ai-chuong-3-2",
+          "prompt": "Trong đạo đức AI, khái niệm nào yêu cầu các nhà phát triển phải giải thích được cách thức và lý do hệ thống đưa ra một quyết định cụ thể?",
+          "options": [
+            "Security.",
+            "Explainability (Khả năng giải thích).",
+            "Efficiency.",
+            "Profitability."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Explainability (Khả năng giải thích)."
+        },
+        {
+          "id": "ai-chuong-3-3",
+          "prompt": "Thuật ngữ nào dùng để chỉ tình trạng các mô hình AI tạo ra các thông tin sai lệch nhưng trình bày chúng một cách rất thuyết phục?",
+          "options": [
+            "Optimization.",
+            "Generalization.",
+            "Hallucination.",
+            "Deepfake."
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Hallucination."
+        },
+        {
+          "id": "ai-chuong-3-4",
+          "prompt": "Quyền nào sau đây cho phép cá nhân yêu cầu các tổ chức xóa bỏ dữ liệu cá nhân của họ khỏi hệ thống lưu trữ và huấn luyện AI?",
+          "options": [
+            "Right to be forgotten (Quyền được lãng quên).",
+            "Right to access.",
+            "Right to data portability.",
+            "Right to rectification."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Điều 17 GDPR quy định quyền yêu cầu xóa khi có căn cứ áp dụng và có các ngoại lệ."
+        },
+        {
+          "id": "ai-chuong-3-5",
+          "prompt": "Khung pháp lý nào của Liên minh Châu Âu (EU) được coi là tiêu chuẩn toàn cầu về bảo vệ dữ liệu cá nhân mà các hệ thống AI phải tuân thủ?",
+          "options": [
+            "IEEE Standard.",
+            "GDPR (General Data Protection Regulation).",
+            "ISO 9001.",
+            "NIST Framework."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "GDPR (General Data Protection Regulation)."
+        },
+        {
+          "id": "ai-chuong-3-6",
+          "prompt": "Khi một chiếc xe tự lái gây tai nạn, việc xác định ai là người chịu trách nhiệm pháp lý (chủ xe, lập trình viên hay hãng xe) liên quan đến khái niệm nào?",
+          "options": [
+            "Liability.",
+            "Sustainability.",
+            "Scalability.",
+            "Usability."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Liability."
+        },
+        {
+          "id": "ai-chuong-3-7",
+          "prompt": "Kỹ thuật sử dụng AI để thay đổi khuôn mặt hoặc giọng nói của một người trong video nhằm mục đích lừa đảo hoặc bôi nhọ được gọi là gì?",
+          "options": [
+            "Data mining.",
+            "Deepfake.",
+            "Face recognition.",
+            "Blockchain."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Deepfake."
+        },
+        {
+          "id": "ai-chuong-3-8",
+          "prompt": "Tại sao dữ liệu huấn luyện (Training Data) bị thiếu hụt hoặc không đa dạng lại gây ra rủi ro về đạo đức?",
+          "options": [
+            "Làm tăng chi phí vận hành hệ thống.",
+            "Dẫn đến các quyết định mang tính phân biệt đối xử và sai lệch thực tế.",
+            "Làm cho máy tính xử lý chậm hơn.",
+            "Làm giảm dung lượng lưu trữ của máy chủ."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Dẫn đến các quyết định mang tính phân biệt đối xử và sai lệch thực tế."
+        },
+        {
+          "id": "ai-chuong-3-9",
+          "prompt": "Nguyên tắc đạo đức nào nhấn mạnh rằng AI nên được phát triển để hỗ trợ và nâng cao năng lực của con người thay vì thay thế hoàn toàn quyền kiểm soát của con người?",
+          "options": [
+            "Human-in-the-loop.",
+            "Black-box processing.",
+            "Autonomous supremacy.",
+            "Algorithmic dictatorship."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Human-in-the-loop."
+        },
+        {
+          "id": "ai-chuong-3-10",
+          "prompt": "Việc sử dụng hệ thống nhận diện khuôn mặt ở nơi công cộng thường gây ra các cuộc tranh luận gay gắt nhất về vấn đề gì?",
+          "options": [
+            "Hardware performance.",
+            "Mass surveillance.",
+            "Electricity consumption.",
+            "Internet bandwidth."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Mass surveillance."
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "id": "chuong-4",
+      "title": "Chương 4: Hệ thống thông minh",
+      "theory": [],
+      "questions": [
+        {
+          "id": "ai-chuong-4-1",
+          "prompt": "Trong lý thuyết về hệ thống thông minh, một Agent (Tác tử) được định nghĩa là gì?",
+          "options": [
+            "Một thực thể có khả năng nhận thức môi trường thông qua các cảm biến và tác động lên môi trường đó thông qua các bộ phận thực thi.",
+            "Một chương trình máy tính chỉ chạy trong môi trường ngoại tuyến.",
+            "Một bộ phận phần cứng không có khả năng tương tác với dữ liệu bên ngoài.",
+            "Một cơ sở dữ liệu dùng để lưu trữ các thông tin về AI."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Một thực thể có khả năng nhận thức môi trường thông qua các cảm biến và tác động lên môi trường đó thông qua các bộ phận thực thi."
+        },
+        {
+          "id": "ai-chuong-4-2",
+          "prompt": "Thành phần nào của Agent dùng để nhận biết môi trường xung quanh?",
+          "options": [
+            "Actuators.",
+            "Sensors.",
+            "Inference Engine.",
+            "Knowledge Base."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Sensors."
+        },
+        {
+          "id": "ai-chuong-4-3",
+          "prompt": "Khái niệm Percept trong hệ thống thông minh dùng để chỉ điều gì?",
+          "options": [
+            "Tập các hành động của Agent có thể thực hiện được tại một thời điểm.",
+            "Trạng thái của môi trường mà Agent nhận được tại một thời điểm nhất định.",
+            "Một thuật toán xử lý dữ liệu số mà Agent thực hiện.",
+            "Tốc độ phản hồi của hệ thống Agent."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Trạng thái của môi trường mà Agent nhận được tại một thời điểm nhất định."
+        },
+        {
+          "id": "ai-chuong-4-4",
+          "prompt": "Một Agent được coi là Rational (Hợp lý) nếu nó thực hiện hành động nhằm mục đích gì?",
+          "options": [
+            "Thực hiện hành động nhanh nhất có thể.",
+            "Luôn bắt chước hành động của con người một cách tuyệt đối.",
+            "Tối đa hóa giá trị kỳ vọng của chỉ số hiệu suất.",
+            "Tiết kiệm năng lượng nhất cho hệ thống máy chủ."
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Tối đa hóa giá trị kỳ vọng của chỉ số hiệu suất."
+        },
+        {
+          "id": "ai-chuong-4-5",
+          "prompt": "Trong cấu trúc mã PEAS để thiết kế Agent, chữ E đại diện cho thành phần nào?",
+          "options": [
+            "Execution.",
+            "Efficiency.",
+            "Environment (Môi trường).",
+            "Evidence."
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Environment (Môi trường)."
+        },
+        {
+          "id": "ai-chuong-4-6",
+          "prompt": "Đặc điểm nào sau đây mô tả một môi trường Fully Observable?",
+          "options": [
+            "Agent có thể cảm nhận toàn diện của môi trường tại thời điểm ban đầu.",
+            "Agent có thể cảm nhận toàn diện của môi trường tại mỗi thời điểm.",
+            "Môi trường luôn thay đổi khi Agent đang suy nghĩ.",
+            "Chỉ có một phần nhỏ dữ liệu được cung cấp cho Agent."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Agent có thể cảm nhận toàn diện của môi trường tại mỗi thời điểm."
+        },
+        {
+          "id": "ai-chuong-4-7",
+          "prompt": "Một môi trường được gọi là Deterministic (Xác định) khi nào?",
+          "options": [
+            "Khi trạng thái tiếp theo của môi trường được quyết định hoàn toàn bởi trạng thái hiện tại và hành động của Agent.",
+            "Khi trạng thái tiếp theo của môi trường được quyết định hoàn toàn bởi trạng thái hiện tại.",
+            "Khi trạng thái tiếp theo của môi trường được quyết định hoàn toàn bởi trạng thái quá khứ và hành động của Agent.",
+            "Khi trạng thái tiếp theo của môi trường được quyết định hoàn toàn bởi hành động của Agent."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Khi trạng thái tiếp theo của môi trường được quyết định hoàn toàn bởi trạng thái hiện tại và hành động của Agent."
+        },
+        {
+          "id": "ai-chuong-4-8",
+          "prompt": "Môi trường chơi cờ vua (Chess) được phân loại là loại môi trường nào sau đây?",
+          "options": [
+            "Stochastic và Continuous.",
+            "Discrete (Rời rạc) và Static (Tĩnh).",
+            "Partially Observable và Dynamic.",
+            "Continuous và Multi-agent."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Discrete (Rời rạc) và Static (Tĩnh)."
+        },
+        {
+          "id": "ai-chuong-4-9",
+          "prompt": "Loại Agent nào là đơn giản nhất, chỉ hoạt động dựa trên các quy tắc Condition-action rules mà không quan tâm đến lịch sử nhận thức?",
+          "options": [
+            "Model-based reflex agents.",
+            "Simple reflex agents.",
+            "Goal-based agents.",
+            "Learning agents."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Simple reflex agents."
+        },
+        {
+          "id": "ai-chuong-4-10",
+          "prompt": "Thành phần nào trong một Learning Agent chịu trách nhiệm đưa ra các thay đổi để cải thiện hiệu suất của Agent trong tương lai?",
+          "options": [
+            "Performance element.",
+            "Learning element (Thành phần học).",
+            "Critic.",
+            "Problem generator."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Learning element (Thành phần học)."
+        },
+        {
+          "id": "ai-chuong-4-11",
+          "prompt": "Nếu thiết kế một Robot hút bụi tự động, thành phần Actuators của nó sẽ bao gồm những gì?",
+          "options": [
+            "Camera và cảm biến va chạm.",
+            "Bánh xe, chổi quét và bộ phận hút.",
+            "Bản đồ căn nhà và lịch trình làm việc.",
+            "Pin và bộ vi xử lý trung tâm."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Bánh xe, chổi quét và bộ phận hút."
+        },
+        {
+          "id": "ai-chuong-4-12",
+          "prompt": "Môi trường lái xe tự động trong thực tế (Automated Driving) thuộc loại nào?",
+          "options": [
+            "Static (vì con đường không thay đổi).",
+            "Dynamic (vì các phương tiện khác và người đi bộ luôn di chuyển).",
+            "Fully Observable (vì xe có camera 360 độ).",
+            "Discrete (vì xe chỉ có thể rẽ trái hoặc rẽ phải)."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Dynamic (vì các phương tiện khác và người đi bộ luôn di chuyển)."
+        },
+        {
+          "id": "ai-chuong-4-13",
+          "prompt": "Khi tham gia một trò chơi bài (như Poker), môi trường này có đặc điểm gì nổi bật về tính quan sát?",
+          "options": [
+            "Fully Observable vì mọi người đều thấy bài trên bàn.",
+            "Partially Observable vì Agent không biết các lá bài đối thủ đang cầm.",
+            "Deterministic vì luật chơi đã cố định.",
+            "Single-agent vì mỗi người tự chơi phần mình."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Partially Observable vì Agent không biết các lá bài đối thủ đang cầm."
+        },
+        {
+          "id": "ai-chuong-4-14",
+          "prompt": "Một Agent tư vấn chứng khoán hoạt động trong môi trường có tính chất nào?",
+          "options": [
+            "Stochastic do biến động thị trường khó dự báo chính xác tuyệt đối.",
+            "Static vì dữ liệu lịch sử không thay đổi.",
+            "Discrete vì giá cổ phiếu chỉ nhảy theo từng bước cố định.",
+            "Episodic vì mỗi lần mua bán không liên quan đến nhau."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Stochastic do biến động thị trường khó dự báo chính xác tuyệt đối."
+        },
+        {
+          "id": "ai-chuong-4-15",
+          "prompt": "Sự khác biệt chính giữa Goal-based Agent và Utility-based Agent là gì?",
+          "options": [
+            "Một bên có mục tiêu, một bên thì không.",
+            "Utility-based Agent có thể so sánh giữa các mục tiêu để chọn ra hành động tốt nhất (hạnh phúc nhất/hiệu quả nhất).",
+            "Goal-based Agent luôn hoạt động nhanh hơn.",
+            "Không có sự khác biệt, hai khái niệm này là một."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Utility-based Agent có thể so sánh giữa các mục tiêu để chọn ra hành động tốt nhất (hạnh phúc nhất/hiệu quả nhất)."
+        },
+        {
+          "id": "ai-chuong-4-16",
+          "prompt": "Tại sao môi trường Continuous (Liên tục) lại khó xử lý hơn môi trường Discrete (Rời rạc)?",
+          "options": [
+            "Vì nó có vô số trạng thái và hành động khả thi tại mỗi thời điểm.",
+            "Vì nó tiêu tốn ít bộ nhớ hơn.",
+            "Vì nó không yêu cầu cảm biến phức tạp.",
+            "Vì nó chỉ tồn tại trong các trò chơi đơn giản."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Vì nó có vô số trạng thái và hành động khả thi tại mỗi thời điểm."
+        },
+        {
+          "id": "ai-chuong-4-17",
+          "prompt": "Trong mô hình PEAS cho một hệ thống Tự động chấm bài trắc nghiệm, thành phần Performance có thể là gì?",
+          "options": [
+            "Máy quét hình ảnh bài thi.",
+            "Độ chính xác của kết quả chấm bài.",
+            "Tập hợp các bài thi của sinh viên.",
+            "Phần mềm xử lý ảnh."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Độ chính xác của kết quả chấm bài."
+        },
+        {
+          "id": "ai-chuong-4-18",
+          "prompt": "Nếu một Agent chơi trò chơi Oẳn tù tì, môi trường này mang tính chất gì?",
+          "options": [
+            "Competitive Multi-agent.",
+            "Collaborative Multi-agent.",
+            "Single-agent.",
+            "Static."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Competitive Multi-agent."
+        },
+        {
+          "id": "ai-chuong-4-19",
+          "prompt": "Một hệ thống AI chẩn đoán bệnh từ ảnh X-quang được coi là loại Agent nào nếu nó chỉ đưa ra kết luận dựa trên tấm ảnh hiện tại?",
+          "options": [
+            "Simple reflex agent.",
+            "Learning agent.",
+            "Goal-based agent.",
+            "Utility-based agent."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Simple reflex agent."
+        },
+        {
+          "id": "ai-chuong-4-20",
+          "prompt": "Thành phần Problem Generator trong Learning Agent có vai trò gì?",
+          "options": [
+            "Sửa các lỗi mà Agent gặp phải.",
+            "Gợi ý các hành động mới để Agent khám phá.",
+            "Tạo ra các bài toán khó để làm chậm tốc độ của Agent.",
+            "Lưu trữ toàn bộ dữ liệu nhận thức cũ."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Gợi ý các hành động mới để Agent khám phá."
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "id": "chuong-5",
+      "title": "Chương 5: Bài toán tìm kiếm",
+      "theory": [],
+      "questions": [
+        {
+          "id": "ai-chuong-5-1",
+          "prompt": "Trong AI, một bài toán tìm kiếm thường được xác định bởi các thành phần nào sau đây?",
+          "options": [
+            "Trạng thái bắt đầu, các hành động, mô hình chuyển trạng thái, kiểm tra mục tiêu và chi phí đường đi.",
+            "Chỉ cần trạng thái bắt đầu và trạng thái mục tiêu.",
+            "Các thuật toán lập trình Python và bộ nhớ RAM.",
+            "Dữ liệu khách hàng và các cảm biến của Robot."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Trạng thái bắt đầu, các hành động, mô hình chuyển trạng thái, kiểm tra mục tiêu và chi phí đường đi."
+        },
+        {
+          "id": "ai-chuong-5-2",
+          "prompt": "Tập hợp tất cả các trạng thái có thể đạt tới từ trạng thái bắt đầu thông qua bất kỳ chuỗi hành động nào được gọi là gì?",
+          "options": [
+            "Search Tree.",
+            "State Space.",
+            "Action Set.",
+            "Goal Test."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "State Space."
+        },
+        {
+          "id": "ai-chuong-5-3",
+          "prompt": "Thành phần State Space Graph là một thực thể toán học dùng để biểu diễn điều gì?",
+          "options": [
+            "Các nút trong cây tìm kiếm.",
+            "Bản tóm tắt các cấu trúc dữ liệu của bài toán.",
+            "Một đồ thị trong đó các nút là các trạng thái và các cung là các hành động.",
+            "Lịch sử các bước di chuyển của Agent."
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Một đồ thị trong đó các nút là các trạng thái và các cung là các hành động."
+        },
+        {
+          "id": "ai-chuong-5-4",
+          "prompt": "Trong tìm kiếm theo chiều rộng (Breadth-First Search - BFS), cấu trúc dữ liệu nào thường được sử dụng để quản lý danh sách các nút đang chờ khám phá (Frontier)?",
+          "options": [
+            "Stack (LIFO).",
+            "Queue (FIFO).",
+            "Priority Queue.",
+            "Linked List."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Queue (FIFO)."
+        },
+        {
+          "id": "ai-chuong-5-5",
+          "prompt": "Thuật toán tìm kiếm nào luôn mở rộng nút nông nhất (nút có độ sâu thấp nhất) trong Frontier?",
+          "options": [
+            "Depth-First Search (DFS).",
+            "Breadth-First Search (BFS).",
+            "Uniform-Cost Search.",
+            "Depth-Limited Search."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Breadth-First Search (BFS)."
+        },
+        {
+          "id": "ai-chuong-5-6",
+          "prompt": "Ưu điểm chính của thuật toán Breadth-First Search (BFS) là gì?",
+          "options": [
+            "Tiết kiệm bộ nhớ nhất.",
+            "Luôn tìm thấy giải pháp tối ưu nếu chi phí các bước là bằng nhau.",
+            "Hoạt động tốt nhất trong không gian trạng thái vô hạn.",
+            "Dễ cài đặt hơn tất cả các thuật toán khác."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Luôn tìm thấy giải pháp tối ưu nếu chi phí các bước là bằng nhau."
+        },
+        {
+          "id": "ai-chuong-5-7",
+          "prompt": "Nhược điểm lớn nhất của thuật toán Breadth-First Search (BFS) khi đối mặt với các bài toán thực tế phức tạp là gì?",
+          "options": [
+            "Không bao giờ tìm thấy mục tiêu.",
+            "Độ phức tạp về thời gian và không gian (bộ nhớ) tăng theo hàm mũ.",
+            "Chỉ hoạt động trên đồ thị có hướng.",
+            "Luôn chọn đường đi có chi phí cao nhất."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Độ phức tạp về thời gian và không gian (bộ nhớ) tăng theo hàm mũ."
+        },
+        {
+          "id": "ai-chuong-5-8",
+          "prompt": "Thuật toán Depth-First Search (DFS) quản lý Frontier bằng cấu trúc dữ liệu nào?",
+          "options": [
+            "Queue (FIFO).",
+            "Stack (LIFO).",
+            "Priority Queue.",
+            "Array."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Stack (LIFO)."
+        },
+        {
+          "id": "ai-chuong-5-9",
+          "prompt": "Thuật toán tìm kiếm nào mở rộng nút sâu nhất trong Frontier hiện tại?",
+          "options": [
+            "Breadth-First Search.",
+            "Depth-First Search.",
+            "Uniform-Cost Search.",
+            "Iterative Deepening Search."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Depth-First Search."
+        },
+        {
+          "id": "ai-chuong-5-10",
+          "prompt": "Trong trường hợp không gian trạng thái là một cây hữu hạn, thuật toán Depth-First Search (DFS) có tính chất nào sau đây?",
+          "options": [
+            "Optimal.",
+            "Complete.",
+            "Tốn nhiều bộ nhớ hơn BFS.",
+            "Luôn tìm thấy đường đi ngắn nhất."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Complete."
+        },
+        {
+          "id": "ai-chuong-5-11",
+          "prompt": "Thuật toán Uniform-Cost Search (UCS) mở rộng nút nào trong Frontier?",
+          "options": [
+            "Nút có độ sâu nhỏ nhất.",
+            "Nút có tổng chi phí đường đi g(n) từ nút bắt đầu là nhỏ nhất.",
+            "Nút được đưa vào danh sách sau cùng.",
+            "Nút ngẫu nhiên."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Nút có tổng chi phí đường đi g(n) từ nút bắt đầu là nhỏ nhất."
+        },
+        {
+          "id": "ai-chuong-5-12",
+          "prompt": "Trong không gian tìm kiếm có thể vô hạn với hệ số nhánh hữu hạn, điều kiện đủ nào về chi phí bước giúp UCS đầy đủ và tối ưu?",
+          "options": [
+            "Phải là hằng số bằng 1.",
+            "Phải lớn hơn hoặc bằng một số dương epsilon nhỏ.",
+            "Có thể là số âm.",
+            "Không cần bất kỳ điều kiện nào."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Cận dưới dương giới hạn số bước của mọi đường có chi phí dưới một ngưỡng, tránh việc mở rộng mãi các đường rẻ hơn nghiệm."
+        },
+        {
+          "id": "ai-chuong-5-13",
+          "prompt": "Thuật toán nào kết hợp được ưu điểm về bộ nhớ của DFS và tính tối ưu (với chi phí bước bằng nhau) của BFS?",
+          "options": [
+            "Depth-Limited Search.",
+            "Iterative Deepening Search.",
+            "Uniform-Cost Search.",
+            "Bidirectional Search."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Iterative Deepening Search."
+        },
+        {
+          "id": "ai-chuong-5-14",
+          "prompt": "Trong thuật toán Iterative Deepening Search, điều gì xảy ra ở mỗi lần lặp?",
+          "options": [
+            "Giảm độ sâu tìm kiếm đi 1.",
+            "Tăng giới hạn độ sâu (limit) và thực hiện lại tìm kiếm DFS từ đầu.",
+            "Chuyển sang tìm kiếm BFS.",
+            "Agent tự động thay đổi trạng thái mục tiêu."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Tăng giới hạn độ sâu (limit) và thực hiện lại tìm kiếm DFS từ đầu."
+        },
+        {
+          "id": "ai-chuong-5-15",
+          "prompt": "Thành phần nào trong bài toán tìm kiếm dùng để xác định xem một trạng thái hiện tại có phải là kết quả mong muốn hay không?",
+          "options": [
+            "Path Cost.",
+            "Goal Test.",
+            "Successor Function.",
+            "Initial State."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Goal Test."
+        },
+        {
+          "id": "ai-chuong-5-16",
+          "prompt": "Khái niệm Branching Factor (b) trong cây tìm kiếm có nghĩa là gì?",
+          "options": [
+            "Độ sâu của cây.",
+            "Số lượng nút con tối đa của một nút.",
+            "Tổng số nút trong cây tìm kiếm.",
+            "Số lượng mục tiêu trong bài toán."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Số lượng nút con tối đa của một nút."
+        },
+        {
+          "id": "ai-chuong-5-17",
+          "prompt": "Tại sao việc kiểm tra các trạng thái đã lặp lại (Redundant paths) lại quan trọng trong thuật toán tìm kiếm trên đồ thị?",
+          "options": [
+            "Để làm cho thuật toán chạy chậm hơn.",
+            "Để tránh việc lặp vô hạn và giảm bớt các tính toán không cần thiết.",
+            "Vì máy tính không thể lưu trữ quá 10 trạng thái.",
+            "Để đảm bảo chi phí đường đi luôn bằng 0."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Để tránh việc lặp vô hạn và giảm bớt các tính toán không cần thiết."
+        },
+        {
+          "id": "ai-chuong-5-18",
+          "prompt": "Một thuật toán tìm kiếm được gọi là Optimal khi nó thỏa mãn điều kiện nào?",
+          "options": [
+            "Luôn tìm thấy giải pháp trong thời gian nhanh nhất.",
+            "Luôn tìm thấy giải pháp có chi phí thấp nhất.",
+            "Không bao giờ sử dụng quá nhiều bộ nhớ.",
+            "Có thể áp dụng cho mọi loại bài toán."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Luôn tìm thấy giải pháp có chi phí thấp nhất."
+        },
+        {
+          "id": "ai-chuong-5-19",
+          "prompt": "Với hệ số nhánh hữu hạn và chi phí bước bằng 1, thuật toán nào có thể bỏ lỡ mục tiêu ở độ sâu hữu hạn vì mải đi theo một nhánh vô hạn?",
+          "options": [
+            "Breadth-First Search.",
+            "Depth-First Search với nhánh vô hạn.",
+            "Uniform-Cost Search.",
+            "Iterative Deepening Search."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Depth-First Search với nhánh vô hạn."
+        },
+        {
+          "id": "ai-chuong-5-20",
+          "prompt": "Trong tìm kiếm hai chiều (Bidirectional Search), quá trình tìm kiếm dừng lại khi nào?",
+          "options": [
+            "Khi một trong hai hướng tìm thấy mục tiêu.",
+            "Khi Frontier của hai hướng tìm kiếm gặp nhau (giao nhau).",
+            "Khi bộ nhớ máy tính bị đầy.",
+            "Khi Agent đi hết bản đồ."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Khi Frontier của hai hướng tìm kiếm gặp nhau (giao nhau)."
+        },
+        {
+          "id": "ai-chuong-5-21",
+          "prompt": "Giả sử bạn đang giải bài toán 8-puzzle, một trạng thái của bài toán này là gì?",
+          "options": [
+            "Cách sắp xếp cụ thể của 8 con số trên khung 3 × 3.",
+            "Hành động di chuyển một ô số.",
+            "Số lượng các bước đã thực hiện.",
+            "Thời gian cần thiết để giải bài toán."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Cách sắp xếp cụ thể của 8 con số trên khung 3 × 3."
+        },
+        {
+          "id": "ai-chuong-5-22",
+          "prompt": "Trong bài toán tìm đường trên bản đồ, Path Cost thường được tính dựa trên yếu tố nào?",
+          "options": [
+            "Số lượng thành phố hiện có trên bản đồ.",
+            "Khoảng cách thực tế hoặc thời gian di chuyển giữa các địa điểm.",
+            "Tên của các thành phố.",
+            "Màu sắc của các con đường trên bản đồ."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Khoảng cách thực tế hoặc thời gian di chuyển giữa các địa điểm."
+        },
+        {
+          "id": "ai-chuong-5-23",
+          "prompt": "Nếu một mê cung có các vòng lặp (cycles), thuật toán DFS không kiểm tra trạng thái đã thăm (visited) sẽ gặp hiện tượng gì?",
+          "options": [
+            "Tìm thấy lối thoát nhanh hơn.",
+            "Có thể lặp vô hạn nếu cứ đi theo một chu trình.",
+            "Tự động chuyển sang tìm kiếm BFS.",
+            "Tiết kiệm được bộ nhớ."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Có thể lặp vô hạn nếu cứ đi theo một chu trình."
+        },
+        {
+          "id": "ai-chuong-5-24",
+          "prompt": "Thuật toán BFS sẽ tiêu tốn bộ nhớ nhiều nhất ở đâu?",
+          "options": [
+            "Ở trạng thái bắt đầu.",
+            "Ở danh sách Frontier lưu trữ các nút ở mức sâu nhất hiện tại.",
+            "Ở việc tính toán chi phí bước đi.",
+            "Ở các ghi chú chú thích trong mã nguồn."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Ở danh sách Frontier lưu trữ các nút ở mức sâu nhất hiện tại."
+        },
+        {
+          "id": "ai-chuong-5-25",
+          "prompt": "Tại sao trong bài toán tìm đường từ A đến B, ta lại ưu tiên UCS hơn BFS nếu các đoạn đường có độ dài khác nhau?",
+          "options": [
+            "Vì UCS luôn chạy nhanh hơn BFS.",
+            "Vì BFS chỉ tìm đường đi có ít chặng nhất.",
+            "Vì BFS không thể xử lý được đồ thị có trọng số.",
+            "Vì UCS không cần dùng đến hàng đợi ưu tiên."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Vì BFS chỉ tìm đường đi có ít chặng nhất."
+        },
+        {
+          "id": "ai-chuong-5-26",
+          "prompt": "Trong cây nhị phân đầy đủ tới độ sâu 10 (gốc ở độ sâu 0), riêng tầng 10 có bao nhiêu nút?",
+          "options": [
+            "20 nút.",
+            "1024 nút.",
+            "100 nút.",
+            "2 nút."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Số nút ở tầng 10 là 2^10 = 1024. Tổng từ gốc tới hết tầng 10 là 2047."
+        },
+        {
+          "id": "ai-chuong-5-27",
+          "prompt": "Trong trò chơi tìm đường trong mê cung lớn, nếu bộ nhớ máy tính của bạn rất hạn chế, bạn sẽ ưu tiên chọn thuật toán nào?",
+          "options": [
+            "Breadth-First Search.",
+            "Depth-First Search.",
+            "Uniform-Cost Search.",
+            "Bidirectional Search."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Depth-First Search."
+        },
+        {
+          "id": "ai-chuong-5-28",
+          "prompt": "Thuật toán Depth-Limited Search giải quyết vấn đề gì của DFS?",
+          "options": [
+            "Vấn đề chi phí đường đi quá cao.",
+            "Vấn đề đi quá sâu vào các nhánh vô hạn.",
+            "Vấn đề tìm thấy mục tiêu quá nhanh.",
+            "Vấn đề lặp lại trạng thái bắt đầu."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Vấn đề đi quá sâu vào các nhánh vô hạn."
+        },
+        {
+          "id": "ai-chuong-5-29",
+          "prompt": "Nếu ta đặt giới hạn độ sâu trong Depth-Limited Search nhỏ hơn độ sâu thực tế của mục tiêu, chuyện gì sẽ xảy ra?",
+          "options": [
+            "Thuật toán sẽ tìm thấy mục tiêu ở độ sâu nhỏ hơn.",
+            "Thuật toán sẽ thất bại và không tìm thấy giải pháp (không đầy đủ).",
+            "Thuật toán sẽ tự động tăng giới hạn độ sâu.",
+            "Thuật toán sẽ trả về trạng thái gần mục tiêu nhất."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Thuật toán sẽ thất bại và không tìm thấy giải pháp (không đầy đủ)."
+        },
+        {
+          "id": "ai-chuong-5-30",
+          "prompt": "Trong thuật toán IDS, việc thực hiện lại các tìm kiếm từ độ sâu 1 đến d − 1 có lãng phí thời gian không?",
+          "options": [
+            "Rất lãng phí, không nên sử dụng.",
+            "Không đáng kể vì số lượng nút ở tầng sâu nhất (d) áp đảo tổng số nút ở các tầng phía trên.",
+            "Có, nhưng máy tính hiện nay quá mạnh nên không cần quan tâm.",
+            "Chỉ lãng phí nếu hệ số nhánh b = 1."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Không đáng kể vì số lượng nút ở tầng sâu nhất (d) áp đảo tổng số nút ở các tầng phía trên."
+        },
+        {
+          "id": "ai-chuong-5-31",
+          "prompt": "Một bài toán tìm kiếm có không gian trạng thái cực kỳ rộng lớn nhưng mục tiêu lại nằm rất nông, thuật toán nào hiệu quả nhất?",
+          "options": [
+            "Depth-First Search.",
+            "Breadth-First Search.",
+            "Uniform-Cost Search.",
+            "Bidirectional Search."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Breadth-First Search."
+        },
+        {
+          "id": "ai-chuong-5-32",
+          "prompt": "Nếu Agent thực hiện hành động nhưng môi trường làm thay đổi kết quả theo cách ngẫu nhiên, mô hình nào bị ảnh hưởng trực tiếp?",
+          "options": [
+            "Initial State.",
+            "Transition Model.",
+            "Goal Test.",
+            "Path Cost."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Transition Model."
+        },
+        {
+          "id": "ai-chuong-5-33",
+          "prompt": "Trong tìm kiếm mù (Uninformed Search), Agent có thông tin gì về khoảng cách đến mục tiêu?",
+          "options": [
+            "Biết chính xác còn bao nhiêu bước nữa.",
+            "Biết ước lượng khoảng cách chim bay.",
+            "Không có thông tin gì ngoài định nghĩa của bài toán.",
+            "Biết được hướng nào mục tiêu đang nằm."
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Không có thông tin gì ngoài định nghĩa của bài toán."
+        },
+        {
+          "id": "ai-chuong-5-34",
+          "prompt": "Khi thực hiện BFS trên một đồ thị có các cung trọng số không bằng nhau, kết quả tìm thấy đầu tiên có chắc chắn là tối ưu không?",
+          "options": [
+            "Chắc chắn có.",
+            "Không chắc chắn, nó chỉ tối ưu về số lượng cung (số bước di chuyển).",
+            "Luôn luôn là đường đi tệ nhất.",
+            "Chỉ tối ưu nếu đồ thị là một cây."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Không chắc chắn, nó chỉ tối ưu về số lượng cung (số bước di chuyển)."
+        },
+        {
+          "id": "ai-chuong-5-35",
+          "prompt": "Cấu trúc Search Tree khác State Space Graph ở điểm nào?",
+          "options": [
+            "Một trạng thái có thể xuất hiện nhiều lần trong cây tìm kiếm nhưng chỉ xuất hiện một lần trong đồ thị không gian trạng thái.",
+            "Một trạng thái có thể xuất hiện nhiều lần trong đồ thị không gian trạng thái nhưng chỉ xuất hiện một lần trong cây tìm kiếm.",
+            "Đồ thị không gian trạng thái luôn lớn hơn cây tìm kiếm.",
+            "Không có sự khác biệt."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Một trạng thái có thể xuất hiện nhiều lần trong cây tìm kiếm nhưng chỉ xuất hiện một lần trong đồ thị không gian trạng thái."
+        },
+        {
+          "id": "ai-chuong-5-36",
+          "prompt": "Thuật toán UCS thực tế là phiên bản tổng quát của thuật toán nào nếu tất cả chi phí bước đi bằng 1?",
+          "options": [
+            "Depth-First Search.",
+            "Breadth-First Search.",
+            "Bidirectional Search.",
+            "Depth-Limited Search."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Breadth-First Search."
+        },
+        {
+          "id": "ai-chuong-5-37",
+          "prompt": "Tại sao Bidirectional Search lại có độ phức tạp thời gian là O(b^(d/2))?",
+          "options": [
+            "Vì nó chạy nhanh gấp đôi máy tính bình thường.",
+            "Vì mỗi hướng tìm kiếm chỉ cần đi được nửa quãng đường đến mục tiêu.",
+            "Vì nó sử dụng ít hệ số nhánh hơn.",
+            "Vì nó không cần kiểm tra mục tiêu."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Vì mỗi hướng tìm kiếm chỉ cần đi được nửa quãng đường đến mục tiêu."
+        },
+        {
+          "id": "ai-chuong-5-38",
+          "prompt": "Để tìm kiếm ngược từ một đích đã biết trong tìm kiếm hai chiều, ta cần khả năng nào?",
+          "options": [
+            "Phải có nhiều trạng thái mục tiêu.",
+            "Xác định được các trạng thái tiền nhiệm của mỗi trạng thái đang xét.",
+            "Trạng thái mục tiêu phải nằm ở độ sâu dưới 10.",
+            "Không cần điều kiện gì."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Phải sinh được các trạng thái tiền nhiệm. Việc duyệt cạnh ngược trên đồ thị không đòi hỏi tác tử thực hiện được hành động ngược trong thực tế."
+        },
+        {
+          "id": "ai-chuong-5-39",
+          "prompt": "Trong Python, nếu dùng list để làm Stack cho DFS, ta sử dụng cặp phương thức nào?",
+          "options": [
+            "append() và pop(0).",
+            "append() và pop().",
+            "insert(0) và pop().",
+            "push() và pop()."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "append() và pop()."
+        },
+        {
+          "id": "ai-chuong-5-40",
+          "prompt": "Nếu sử dụng collections.deque để làm Queue cho BFS, phương thức nào dùng để lấy phần tử ra theo đúng chuẩn FIFO?",
+          "options": [
+            "pop().",
+            "popleft().",
+            "remove().",
+            "get()."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "popleft()."
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "id": "chuong-6",
+      "title": "Chương 6: Tìm kiếm cục bộ",
+      "theory": [],
+      "questions": [
+        {
+          "id": "ai-chuong-6-1",
+          "prompt": "Đặc điểm chính của các thuật toán tìm kiếm cục bộ (Local Search) so với tìm kiếm có hệ thống là gì?",
+          "options": [
+            "Quan tâm sâu sắc đến đường đi từ trạng thái bắt đầu đến mục tiêu.",
+            "Chỉ tập trung vào trạng thái hiện tại và thường không lưu trữ các đường đi.",
+            "Tập trung vào cả trạng thái hiện tại và lưu trữ các đường đi.",
+            "Luôn đảm bảo tìm thấy giải pháp tối ưu toàn cục."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Chỉ tập trung vào trạng thái hiện tại và thường không lưu trữ các đường đi."
+        },
+        {
+          "id": "ai-chuong-6-2",
+          "prompt": "Thuật toán tìm kiếm cục bộ thường được sử dụng cho loại bài toán nào?",
+          "options": [
+            "Các bài toán mà đường đi đến mục tiêu là quan trọng nhất.",
+            "Các bài toán mà chỉ cần tìm thấy trạng thái mục tiêu.",
+            "Các bài toán có không gian trạng thái rất nhỏ và đơn giản.",
+            "Các bài toán tìm kiếm mù trên đồ thị ít nút."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Các bài toán mà chỉ cần tìm thấy trạng thái mục tiêu."
+        },
+        {
+          "id": "ai-chuong-6-3",
+          "prompt": "Trong không gian trạng thái của tìm kiếm cục bộ, thuật ngữ Local Maximum dùng để chỉ điều gì?",
+          "options": [
+            "Trạng thái có giá trị hàm mục tiêu cao nhất trong toàn bộ không gian.",
+            "Trạng thái có giá trị không thấp hơn mọi trạng thái láng giềng.",
+            "Trạng thái tốt hơn tất cả các trạng thái láng giềng và tốt hơn trạng thái tối ưu toàn cục.",
+            "Một vùng phẳng mà tất cả các trạng thái láng giềng có giá trị bằng nhau."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Cực đại được xác định bằng cách so sánh trong lân cận; nó cũng có thể đồng thời là cực đại toàn cục."
+        },
+        {
+          "id": "ai-chuong-6-4",
+          "prompt": "Thuật toán Hill Climbing (Leo núi) hoạt động theo nguyên tắc cơ bản nào?",
+          "options": [
+            "Di chuyển liên tục về hướng có giá trị hàm mục tiêu tăng dần.",
+            "Di chuyển ngẫu nhiên đến bất kỳ trạng thái nào trong không gian.",
+            "Luôn chọn trạng thái có giá trị thấp hơn trạng thái hiện tại.",
+            "Dừng lại ngay khi gặp trạng thái đầu tiên."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Di chuyển liên tục về hướng có giá trị hàm mục tiêu tăng dần."
+        },
+        {
+          "id": "ai-chuong-6-5",
+          "prompt": "Đặc điểm nào của vùng Plateau khiến leo núi khó chọn được hướng cải thiện?",
+          "options": [
+            "Thuật toán sẽ dừng lại vì không tìm thấy được đỉnh cao hơn nó.",
+            "Thuật toán bị lạc hướng vì giá trị tại các trạng thái láng giềng bằng nhau.",
+            "Thuật toán chắc chắn sẽ tìm thấy đỉnh cao nhất toàn cục.",
+            "Thuật toán sẽ tự động khởi động lại từ đầu."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Thuật toán bị lạc hướng vì giá trị tại các trạng thái láng giềng bằng nhau."
+        },
+        {
+          "id": "ai-chuong-6-6",
+          "prompt": "Thuật toán Simulated Annealing (Tôi thép luyện kim) giải quyết nhược điểm của leo núi thuần túy bằng cách nào?",
+          "options": [
+            "Chỉ chấp nhận các bước đi tốt hơn.",
+            "Cho phép các bước đi tệ hơn với một xác suất nhất định.",
+            "Sử dụng bộ nhớ cực lớn để lưu lại mọi trạng thái đã qua.",
+            "Cho phép tối đa một bước đi tệ hơn để thoát khỏi cực trị cục bộ."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Cho phép các bước đi tệ hơn với một xác suất nhất định."
+        },
+        {
+          "id": "ai-chuong-6-7",
+          "prompt": "Trong Simulated Annealing, khi nhiệt độ T giảm dần về 0, thuật toán sẽ có xu hướng hành xử giống thuật toán nào?",
+          "options": [
+            "Tìm kiếm ngẫu nhiên (Random Walk).",
+            "Leo núi thuần túy (Hill Climbing).",
+            "Tìm kiếm theo chiều rộng (BFS).",
+            "Thuật toán di truyền (Genetic Algorithm)."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Leo núi thuần túy (Hill Climbing)."
+        },
+        {
+          "id": "ai-chuong-6-8",
+          "prompt": "Thuật toán di truyền (Genetic Algorithm) bắt đầu với một tập hợp các trạng thái được gọi là gì?",
+          "options": [
+            "Frontier.",
+            "Population.",
+            "Successor list.",
+            "Individual."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Population."
+        },
+        {
+          "id": "ai-chuong-6-9",
+          "prompt": "Trong thuật toán di truyền, hàm nào được dùng để đánh giá mức độ tốt của một cá thể trong quần thể?",
+          "options": [
+            "Successor function.",
+            "Fitness function.",
+            "Transition function.",
+            "Heuristic function."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Fitness function."
+        },
+        {
+          "id": "ai-chuong-6-10",
+          "prompt": "Thao tác Crossover (Lai ghép) trong thuật toán di truyền có ý nghĩa gì?",
+          "options": [
+            "Thay đổi ngẫu nhiên một gene trong cá thể.",
+            "Kết hợp các phần tử từ hai cá thể cha mẹ để tạo ra cá thể con mới.",
+            "Loại bỏ các cá thể yếu nhất khỏi quần thể.",
+            "Nhân bản một cá thể thành nhiều bản sao giống nhau."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Kết hợp các phần tử từ hai cá thể cha mẹ để tạo ra cá thể con mới."
+        },
+        {
+          "id": "ai-chuong-6-11",
+          "prompt": "Thao tác Mutation (Đột biến) trong thuật toán di truyền nhằm mục đích gì?",
+          "options": [
+            "Đảm bảo quần thể luôn giữ nguyên các đặc tính cũ.",
+            "Duy trì sự đa dạng di truyền và tránh rơi vào cực trị cục bộ.",
+            "Làm cho thuật toán chạy nhanh hơn.",
+            "Loại bỏ hoàn toàn các bước đi sai lầm của cha mẹ."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Duy trì sự đa dạng di truyền và tránh rơi vào cực trị cục bộ."
+        },
+        {
+          "id": "ai-chuong-6-12",
+          "prompt": "Một biến thể của leo núi trong đó chọn ngẫu nhiên các bước đi lên cho đến khi tìm thấy hướng đi lên được gọi là gì?",
+          "options": [
+            "First-choice hill climbing.",
+            "Random-restart hill climbing.",
+            "Stochastic hill climbing.",
+            "Steepest-ascent hill climbing."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "First-choice hill climbing."
+        },
+        {
+          "id": "ai-chuong-6-13",
+          "prompt": "Tại sao tìm kiếm cục bộ lại cực kỳ tiết kiệm bộ nhớ?",
+          "options": [
+            "Vì nó không cần dùng hàm mục tiêu mà chỉ quan tâm đến phương án tối ưu.",
+            "Vì nó chỉ lưu trữ trạng thái hiện tại hoặc một số rất ít trạng thái.",
+            "Vì nó chỉ hoạt động trên các mảng 1 chiều.",
+            "Vì nó tự động xóa dữ liệu sau một khoảng thời gian nhất định."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Vì nó chỉ lưu trữ trạng thái hiện tại hoặc một số rất ít trạng thái."
+        },
+        {
+          "id": "ai-chuong-6-14",
+          "prompt": "Trong bài toán N-Queens, hàm mục tiêu thường được định nghĩa như thế nào để áp dụng tìm kiếm cục bộ?",
+          "options": [
+            "Số lượng quân hậu đã đặt lên bàn cờ.",
+            "Số cặp quân hậu đang tấn công lẫn nhau cần tối thiểu hóa.",
+            "Tổng số ô trống còn lại trên bàn cờ.",
+            "Kích thước của bàn cờ."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Số cặp quân hậu đang tấn công lẫn nhau cần tối thiểu hóa."
+        },
+        {
+          "id": "ai-chuong-6-15",
+          "prompt": "Khái niệm Shoulder trong biểu đồ hàm mục tiêu là loại địa hình như thế nào?",
+          "options": [
+            "Một đỉnh cao nhất của toàn bộ không gian.",
+            "Một vùng phẳng mà từ đó có thể tiếp tục đi lên được.",
+            "Một hố sâu không thể thoát ra.",
+            "Một đỉnh nhọn không có trạng thái láng giềng."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Một vùng phẳng mà từ đó có thể tiếp tục đi lên được."
+        },
+        {
+          "id": "ai-chuong-6-16",
+          "prompt": "Trong thuật toán di truyền, việc lựa chọn cá thể để lai ghép thường dựa trên nguyên tắc nào?",
+          "options": [
+            "Chọn ngẫu nhiên hoàn toàn.",
+            "Ưu tiên các cá thể có giá trị hàm thích nghi cao hơn.",
+            "Chỉ chọn những cá thể xuất hiện sớm nhất.",
+            "Chỉ chọn những cá thể bị đột biến."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Ưu tiên các cá thể có giá trị hàm thích nghi cao hơn."
+        },
+        {
+          "id": "ai-chuong-6-17",
+          "prompt": "Điều gì xảy ra trong Random-restart hill climbing?",
+          "options": [
+            "Thực hiện nhiều thuật toán leo núi khác nhau và chọn giá trị tối ưu.",
+            "Thực hiện leo núi nhiều lần từ các trạng thái bắt đầu ngẫu nhiên khác nhau.",
+            "Thuật toán chỉ thực hiện một lần duy nhất với bộ nhớ lớn hơn.",
+            "Thuật toán sẽ chuyển sang sử dụng BFS nếu thất bại."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Thực hiện leo núi nhiều lần từ các trạng thái bắt đầu ngẫu nhiên khác nhau."
+        },
+        {
+          "id": "ai-chuong-6-18",
+          "prompt": "Một trạng thái trong thuật toán di truyền thường được mã hóa dưới dạng nào để dễ dàng thực hiện lai ghép và đột biến?",
+          "options": [
+            "Một số nguyên duy nhất.",
+            "Một chuỗi các ký tự hoặc số.",
+            "Một hàm toán học phức tạp.",
+            "Một file văn bản chứa mô tả bài toán."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Một chuỗi các ký tự hoặc số."
+        },
+        {
+          "id": "ai-chuong-6-19",
+          "prompt": "Trong Simulated Annealing, xác suất chấp nhận một bước đi tệ hơn phụ thuộc vào hai yếu tố nào?",
+          "options": [
+            "Độ chênh lệch giá trị hàm mục tiêu và nhiệt độ hiện tại T.",
+            "Thời gian chạy máy tính và bộ nhớ RAM.",
+            "Số lượng Agent và kích thước môi trường.",
+            "Số lần lặp lại và tên của thuật toán."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Độ chênh lệch giá trị hàm mục tiêu và nhiệt độ hiện tại T."
+        },
+        {
+          "id": "ai-chuong-6-20",
+          "prompt": "Thuật toán Local Beam Search khác với leo núi thuần túy ở điểm nào?",
+          "options": [
+            "Nó sử dụng K trạng thái song song thay vì chỉ một trạng thái duy nhất.",
+            "Nó không bao giờ dừng lại.",
+            "Nó chỉ dùng cho các bài toán liên tục.",
+            "Nó không sử dụng cảm biến."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Nó sử dụng K trạng thái song song thay vì chỉ một trạng thái duy nhất."
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "id": "chuong-7",
+      "title": "Chương 7: Tìm kiếm trong môi trường phức hợp",
+      "theory": [],
+      "questions": [
+        {
+          "id": "ai-chuong-7-1",
+          "prompt": "Trong môi trường ngẫu nhiên (Stochastic environments), đặc điểm nào sau đây là đúng?",
+          "options": [
+            "Trạng thái tiếp theo hoàn toàn có thể dự đoán được dựa trên hành động của Agent.",
+            "Một hành động đơn lẻ có thể dẫn đến nhiều kết quả khác nhau do yếu tố ngẫu nhiên.",
+            "Agent không cần cảm biến để nhận biết môi trường.",
+            "Chi phí đường đi luôn luôn là một hằng số cố định."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Một hành động đơn lẻ có thể dẫn đến nhiều kết quả khác nhau do yếu tố ngẫu nhiên."
+        },
+        {
+          "id": "ai-chuong-7-2",
+          "prompt": "Cấu trúc nào thường được dùng để biểu diễn bài toán tìm kiếm trong môi trường ngẫu nhiên?",
+          "options": [
+            "Cây tìm kiếm thông thường.",
+            "Đồ thị AND-OR (AND-OR graph).",
+            "Danh sách liên kết đơn.",
+            "Bảng băm (Hash table)."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Đồ thị AND-OR (AND-OR graph)."
+        },
+        {
+          "id": "ai-chuong-7-3",
+          "prompt": "Trong đồ thị AND-OR, các nút OR đại diện cho điều gì?",
+          "options": [
+            "Các kết quả ngẫu nhiên của môi trường.",
+            "Các lựa chọn hành động khác nhau của Agent.",
+            "Các mục tiêu cần đạt được đồng thời.",
+            "Các trạng thái thất bại của hệ thống."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Các lựa chọn hành động khác nhau của Agent."
+        },
+        {
+          "id": "ai-chuong-7-4",
+          "prompt": "Trong đồ thị AND-OR, các nút AND đại diện cho điều gì?",
+          "options": [
+            "Các lựa chọn hành động của Agent.",
+            "Các kết quả khác nhau có thể xảy ra của một hành động do môi trường ngẫu nhiên.",
+            "Trạng thái bắt đầu của bài toán.",
+            "Chi phí thấp nhất của đường đi."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Các kết quả khác nhau có thể xảy ra của một hành động do môi trường ngẫu nhiên."
+        },
+        {
+          "id": "ai-chuong-7-5",
+          "prompt": "Giải pháp cho một bài toán tìm kiếm AND-OR không phải là một chuỗi hành động đơn lẻ mà là một:",
+          "options": [
+            "Kế hoạch có điều kiện.",
+            "Trạng thái mục tiêu duy nhất.",
+            "Thuật toán leo núi.",
+            "Quần thể các cá thể di truyền."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Kế hoạch có điều kiện."
+        },
+        {
+          "id": "ai-chuong-7-6",
+          "prompt": "Một môi trường được gọi là không thể quan sát khi nào?",
+          "options": [
+            "Khi Agent không có cảm biến.",
+            "Khi môi trường quá rộng lớn.",
+            "Khi Agent chỉ thấy được trạng thái môi trường lúc đầu.",
+            "Khi trạng thái môi trường thay đổi quá nhanh."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Khi Agent không có cảm biến."
+        },
+        {
+          "id": "ai-chuong-7-7",
+          "prompt": "Đối với bài toán không có cảm biến (Sensorless problems), Agent phải tìm kiếm trong không gian nào?",
+          "options": [
+            "Không gian trạng thái vật lý ban đầu.",
+            "Không gian trạng thái niềm tin.",
+            "Không gian các biến số ngẫu nhiên.",
+            "Không gian bộ nhớ đệm của máy tính."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Không gian trạng thái niềm tin."
+        },
+        {
+          "id": "ai-chuong-7-8",
+          "prompt": "Trạng thái niềm tin (Belief state) được định nghĩa là gì?",
+          "options": [
+            "Tập hợp tất cả các trạng thái vật lý mà Agent tin mình có thể đang ở đó.",
+            "Trạng thái mục tiêu mà Agent mong muốn đạt được.",
+            "Một chuỗi các hành động đã thực hiện trong quá khứ.",
+            "Sự tin tưởng của Agent vào độ chính xác của cảm biến."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Tập hợp tất cả các trạng thái vật lý mà Agent tin mình có thể đang ở đó."
+        },
+        {
+          "id": "ai-chuong-7-9",
+          "prompt": "Trong môi trường quan sát một phần (Partially observable), Agent sử dụng thành phần nào để cập nhật trạng thái niềm tin sau khi thực hiện hành động?",
+          "options": [
+            "Chỉ dùng mô hình chuyển trạng thái.",
+            "Sự kết hợp giữa hành động và các quan sát mới nhận được.",
+            "Chỉ dùng các giá trị ngẫu nhiên.",
+            "Không cần cập nhật trạng thái niềm tin."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Sự kết hợp giữa hành động và các quan sát mới nhận được."
+        },
+        {
+          "id": "ai-chuong-7-10",
+          "prompt": "Tìm kiếm trực tuyến (Online search) khác với tìm kiếm ngoại tuyến (Offline search) ở điểm nào?",
+          "options": [
+            "Agent thực hiện hành động và tính toán song song.",
+            "Agent chỉ cần Internet để hoạt động.",
+            "Agent không bao giờ tìm thấy mục tiêu.",
+            "Agent sử dụng nhiều bộ nhớ hơn tìm kiếm ngoại tuyến."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Agent thực hiện hành động và tính toán song song."
+        },
+        {
+          "id": "ai-chuong-7-11",
+          "prompt": "Vấn đề lớn nhất mà Agent gặp phải trong tìm kiếm trực tuyến là gì?",
+          "options": [
+            "Các trạng thái lặp lại.",
+            "Các hành động không thể đảo ngược.",
+            "Chi phí tính toán quá thấp.",
+            "Không gian trạng thái quá nhỏ."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Các hành động không thể đảo ngược."
+        },
+        {
+          "id": "ai-chuong-7-12",
+          "prompt": "Thuật toán tìm kiếm trực tuyến nào có thể được sử dụng nếu các hành động là có thể đảo ngược?",
+          "options": [
+            "Tìm kiếm theo chiều sâu trực tuyến.",
+            "Chỉ duy nhất leo núi ngẫu nhiên.",
+            "Thuật toán di truyền quần thể lớn.",
+            "Không có thuật toán nào khả thi."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Tìm kiếm theo chiều sâu trực tuyến."
+        },
+        {
+          "id": "ai-chuong-7-13",
+          "prompt": "Khái niệm Competitive ratio trong tìm kiếm trực tuyến dùng để so sánh điều gì?",
+          "options": [
+            "Chi phí thực tế Agent bỏ ra so với chi phí tối ưu nếu biết trước bản đồ.",
+            "Tốc độ của hai Agent khác nhau.",
+            "Số lượng nút trong Frontier và Explorerset.",
+            "Độ chính xác của các cảm biến khác nhau."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Chi phí thực tế Agent bỏ ra so với chi phí tối ưu nếu biết trước bản đồ."
+        },
+        {
+          "id": "ai-chuong-7-14",
+          "prompt": "Trong bài toán máy hút bụi ngẫu nhiên, nếu hút bụi ở một ô bẩn nhưng đôi khi làm bẩn thêm ô bên cạnh, đây là ví dụ của:",
+          "options": [
+            "Môi trường xác định.",
+            "Môi trường ngẫu nhiên.",
+            "Môi trường tĩnh.",
+            "Môi trường đơn tác tử."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Môi trường ngẫu nhiên."
+        },
+        {
+          "id": "ai-chuong-7-15",
+          "prompt": "Một nút lá trong giải pháp của cây tìm kiếm AND-OR phải là:",
+          "options": [
+            "Một nút bắt đầu.",
+            "Một nút mục tiêu.",
+            "Một nút ngẫu nhiên.",
+            "Một nút hành động."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Một nút mục tiêu."
+        },
+        {
+          "id": "ai-chuong-7-16",
+          "prompt": "Tại sao trong môi trường không quan sát được, một chuỗi hành động có thể đưa Agent đến mục tiêu dù Agent không biết vị trí bắt đầu?",
+          "options": [
+            "Vì chuỗi hành động đó có tính chất ép buộc đưa mọi trạng thái niềm tin về trạng thái mục tiêu.",
+            "Vì Agent gặp may mắn.",
+            "Vì môi trường tự động dịch chuyển Agent.",
+            "Vì không gian trạng thái vật lý chỉ có một trạng thái duy nhất."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Vì chuỗi hành động đó có tính chất ép buộc đưa mọi trạng thái niềm tin về trạng thái mục tiêu."
+        },
+        {
+          "id": "ai-chuong-7-17",
+          "prompt": "Khi Agent di chuyển trong môi trường chưa biết (Unknown environment), việc khám phá (Exploration) nhằm mục đích gì?",
+          "options": [
+            "Để làm Agent tiêu tốn nhiều năng lượng hơn.",
+            "Để xây dựng bản đồ hoặc học về mô hình chuyển trạng thái của môi trường.",
+            "Để kết thúc trò chơi nhanh nhất.",
+            "Để tránh việc phải thực hiện các hành động phức tạp."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Để xây dựng bản đồ hoặc học về mô hình chuyển trạng thái của môi trường."
+        },
+        {
+          "id": "ai-chuong-7-18",
+          "prompt": "Trong đồ thị trạng thái hữu hạn, khi nào bước đi ngẫu nhiên đều trên các hành động khả dụng sẽ đến mục tiêu với xác suất 1 nếu chạy đủ lâu?",
+          "options": [
+            "Khi Agent có bộ nhớ cực lớn.",
+            "Khi mục tiêu có thể đạt được từ mọi trạng thái và không gian là hữu hạn.",
+            "Khi Agent chạy nhanh hơn tốc độ môi trường.",
+            "Khi Agent sử dụng hàm Heuristic mạnh."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Khi mục tiêu có thể đạt được từ mọi trạng thái và không gian là hữu hạn."
+        },
+        {
+          "id": "ai-chuong-7-19",
+          "prompt": "Một môi trường được coi là an toàn để khám phá (Safely explorable) nếu:",
+          "options": [
+            "Luôn có đường đi từ mọi trạng thái để quay về hoặc đi đến mục tiêu.",
+            "Luôn có đường đi từ mọi trạng thái có thể tới mọi trạng thái khác chưa được khám phá.",
+            "Không có chướng ngại vật nào, Agent có thể di chuyển tuỳ ý.",
+            "Môi trường không bao giờ thay đổi, Agent có thể nhìn thấy toàn bộ môi trường."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Luôn có đường đi từ mọi trạng thái để quay về hoặc đi đến mục tiêu."
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "id": "chuong-8",
+      "title": "Chương 8: Bài toán thỏa mãn ràng buộc",
+      "theory": [],
+      "questions": [
+        {
+          "id": "ai-chuong-8-1",
+          "prompt": "Một bài toán thỏa mãn ràng buộc (CSP) được định nghĩa bởi ba thành phần chính nào?",
+          "options": [
+            "Các biến, các miền giá trị và các ràng buộc.",
+            "Trạng thái bắt đầu, hành động và chi phí đường đi.",
+            "Cảm biến, bộ phận thực thi và môi trường.",
+            "Quần thể, lai ghép và đột biến."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Các biến, các miền giá trị và các ràng buộc."
+        },
+        {
+          "id": "ai-chuong-8-2",
+          "prompt": "Trong CSP, thành phần nào xác định các giá trị có thể có cho một biến?",
+          "options": [
+            "Constraints (Ràng buộc).",
+            "Domains (Miền giá trị).",
+            "Variables (Biến).",
+            "Assignments (Phép gán)."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Domains (Miền giá trị)."
+        },
+        {
+          "id": "ai-chuong-8-3",
+          "prompt": "Một phép gán được gọi là hoàn chỉnh (Complete assignment) khi nào?",
+          "options": [
+            "Khi chỉ một vài biến quan trọng được gán giá trị.",
+            "Khi mọi biến đều đã được gán một giá trị.",
+            "Khi các giá trị được gán không vi phạm bất kỳ ràng buộc nào.",
+            "Khi miền giá trị của các biến đều là số nguyên."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Khi mọi biến đều đã được gán một giá trị."
+        },
+        {
+          "id": "ai-chuong-8-4",
+          "prompt": "Một phép gán được gọi là nhất quán (Consistent assignment) nếu nó thỏa mãn điều kiện gì?",
+          "options": [
+            "Không vi phạm bất kỳ ràng buộc nào.",
+            "Tất cả các biến đều có cùng một giá trị.",
+            "Chỉ áp dụng cho các bài toán tìm đường.",
+            "Được thực hiện bởi thuật toán DFS."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Không vi phạm bất kỳ ràng buộc nào."
+        },
+        {
+          "id": "ai-chuong-8-5",
+          "prompt": "Giải pháp của một bài toán CSP là một phép gán thỏa mãn hai đặc điểm nào?",
+          "options": [
+            "Ngẫu nhiên và nhanh chóng.",
+            "Hoàn chỉnh và nhất quán.",
+            "Một phần và không vi phạm ràng buộc.",
+            "Có chi phí đường đi thấp nhất."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Hoàn chỉnh và nhất quán."
+        },
+        {
+          "id": "ai-chuong-8-6",
+          "prompt": "Ràng buộc giữa hai biến (ví dụ: X ̸= Y ) được phân loại là loại ràng buộc nào?",
+          "options": [
+            "Unary constraint (Ràng buộc đơn nhất).",
+            "Binary constraint (Ràng buộc nhị phân).",
+            "Global constraint (Ràng buộc toàn cục).",
+            "Preference constraint (Ràng buộc mềm)."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Binary constraint (Ràng buộc nhị phân)."
+        },
+        {
+          "id": "ai-chuong-8-7",
+          "prompt": "Đồ thị ràng buộc (Constraint Graph) là công cụ dùng để biểu diễn điều gì?",
+          "options": [
+            "Các bước di chuyển của Agent.",
+            "Các biến dưới dạng nút và các ràng buộc nhị phân dưới dạng cạnh.",
+            "Thứ tự các trạng thái trong cây tìm kiếm.",
+            "Phân phối xác suất của các giá trị."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Các biến dưới dạng nút và các ràng buộc nhị phân dưới dạng cạnh."
+        },
+        {
+          "id": "ai-chuong-8-8",
+          "prompt": "Thuật toán tìm kiếm cơ bản thường được áp dụng cho CSP là gì?",
+          "options": [
+            "Breadth-First Search.",
+            "Backtracking Search.",
+            "Uniform-Cost Search.",
+            "Bidirectional Search."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Backtracking Search."
+        },
+        {
+          "id": "ai-chuong-8-9",
+          "prompt": "Backtracking Search thực chất là một dạng của thuật toán tìm kiếm nào?",
+          "options": [
+            "Depth-First Search với việc gán giá trị cho từng biến một.",
+            "Breadth-First Search với việc kiểm tra mục tiêu.",
+            "Local Search với việc khởi động lại ngẫu nhiên.",
+            "A* với hàm Heuristic tối ưu."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Depth-First Search với việc gán giá trị cho từng biến một."
+        },
+        {
+          "id": "ai-chuong-8-10",
+          "prompt": "Chiến lược Minimum Remaining Values (MRV) giúp chọn biến tiếp theo dựa trên tiêu chí nào?",
+          "options": [
+            "Biến có nhiều giá trị hợp lệ nhất trong miền giá trị.",
+            "Biến có ít giá trị hợp lệ nhất.",
+            "Biến xuất hiện đầu tiên trong danh sách Alphabet.",
+            "Biến có chi phí gán thấp nhất."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Biến có ít giá trị hợp lệ nhất."
+        },
+        {
+          "id": "ai-chuong-8-11",
+          "prompt": "Chiến lược Degree Heuristic được sử dụng để giải quyết vấn đề gì?",
+          "options": [
+            "Chọn giá trị tốt nhất cho một biến.",
+            "Phá vỡ sự bế tắc khi có nhiều biến cùng thỏa mãn tiêu chí MRV bằng cách chọn biến tham gia vào nhiều ràng buộc nhất.",
+            "Loại bỏ các biến không quan trọng khỏi đồ thị.",
+            "Tăng kích thước miền giá trị của các biến."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Phá vỡ sự bế tắc khi có nhiều biến cùng thỏa mãn tiêu chí MRV bằng cách chọn biến tham gia vào nhiều ràng buộc nhất."
+        },
+        {
+          "id": "ai-chuong-8-12",
+          "prompt": "Sau khi chọn một biến, chiến lược Least Constraining Value (LCV) ưu tiên chọn giá trị nào?",
+          "options": [
+            "Giá trị loại bỏ ít lựa chọn nhất cho các biến láng giềng.",
+            "Giá trị lớn nhất trong miền giá trị.",
+            "Giá trị gây ra nhiều xung đột nhất để thử thách thuật toán.",
+            "Giá trị ngẫu nhiên."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Giá trị loại bỏ ít lựa chọn nhất cho các biến láng giềng."
+        },
+        {
+          "id": "ai-chuong-8-13",
+          "prompt": "Kỹ thuật Forward Checking giúp cải thiện hiệu suất tìm kiếm như thế nào?",
+          "options": [
+            "Lưu lại toàn bộ lịch sử các phép gán sai.",
+            "Theo dõi và thu hẹp miền giá trị của các biến chưa gán có liên quan trực tiếp đến biến vừa gán.",
+            "Tự động gán giá trị cho tất cả các biến cùng một lúc.",
+            "Chuyển bài toán CSP thành bài toán tìm kiếm mù."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Theo dõi và thu hẹp miền giá trị của các biến chưa gán có liên quan trực tiếp đến biến vừa gán."
+        },
+        {
+          "id": "ai-chuong-8-14",
+          "prompt": "Một cung X → Y được gọi là nhất quán cung (Arc Consistent) khi nào?",
+          "options": [
+            "Với mọi giá trị của X, tồn tại giá trị của Y thỏa mãn ràng buộc giữa chúng.",
+            "Với mọi giá trị của X, mọi giá trị của Y thỏa mãn ràng buộc giữa chúng.",
+            "Khi X và Y có cùng miền giá trị.",
+            "Khi X không có ràng buộc nào với Y ."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Với mọi giá trị của X, tồn tại giá trị của Y thỏa mãn ràng buộc giữa chúng."
+        },
+        {
+          "id": "ai-chuong-8-15",
+          "prompt": "Thuật toán AC-3 được sử dụng phổ biến để thực hiện việc gì trong CSP?",
+          "options": [
+            "Tìm kiếm giải pháp cuối cùng.",
+            "Lan truyền ràng buộc để đảm bảo tính nhất quán cung trên toàn đồ thị.",
+            "Khởi tạo ngẫu nhiên các cá thể cho quần thể.",
+            "Tính toán chi phí Heuristic."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Lan truyền ràng buộc để đảm bảo tính nhất quán cung trên toàn đồ thị."
+        },
+        {
+          "id": "ai-chuong-8-16",
+          "prompt": "Trong CSP, việc lan truyền ràng buộc (Constraint Propagation) giúp ích gì cho quá trình tìm kiếm?",
+          "options": [
+            "Làm cho không gian trạng thái rộng hơn.",
+            "Phát hiện sớm các thất bại và thu hẹp không gian tìm kiếm bằng cách loại bỏ các giá trị không khả thi.",
+            "Tăng số lượng biến cần gán.",
+            "Thay thế hoàn toàn thuật toán Backtracking."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Phát hiện sớm các thất bại và thu hẹp không gian tìm kiếm bằng cách loại bỏ các giá trị không khả thi."
+        },
+        {
+          "id": "ai-chuong-8-17",
+          "prompt": "Loại bài toán CSP nào có thể được giải trong thời gian tuyến tính O(n)? Giả sử kích thước miền giá trị bị chặn bởi một hằng số.",
+          "options": [
+            "CSP có đồ thị ràng buộc dạng cây.",
+            "CSP có đồ thị ràng buộc là một vòng khép kín.",
+            "CSP có số lượng ràng buộc gấp đôi số lượng biến.",
+            "Mọi bài toán CSP đều có thể giải trong thời gian tuyến tính."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "CSP có đồ thị ràng buộc dạng cây."
+        },
+        {
+          "id": "ai-chuong-8-18",
+          "prompt": "Thuật toán tìm kiếm cục bộ thường dùng cho CSP là gì?",
+          "options": [
+            "Min-conflicts.",
+            "BFS.",
+            "AC-3.",
+            "IDS."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Min-conflicts."
+        },
+        {
+          "id": "ai-chuong-8-19",
+          "prompt": "Thuật toán Min-conflicts chọn giá trị mới cho một biến dựa trên tiêu chí nào?",
+          "options": [
+            "Giá trị gây ra số lượng vi phạm ràng buộc ít nhất.",
+            "Giá trị chưa từng được sử dụng trước đó.",
+            "Giá trị lớn nhất có thể gán.",
+            "Giá trị do người dùng nhập vào."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Giá trị gây ra số lượng vi phạm ràng buộc ít nhất."
+        },
+        {
+          "id": "ai-chuong-8-20",
+          "prompt": "Với bài toán tô màu bản đồ Úc (Map Coloring), ràng buộc hai vùng kề nhau không được cùng màu là loại ràng buộc gì?",
+          "options": [
+            "Ràng buộc nhị phân.",
+            "Ràng buộc đơn nhất.",
+            "Ràng buộc toàn cục.",
+            "Không phải là ràng buộc."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Ràng buộc nhị phân."
+        },
+        {
+          "id": "ai-chuong-8-21",
+          "prompt": "Trong bài toán 8-Queens dưới dạng CSP, mỗi biến thường đại diện cho điều gì?",
+          "options": [
+            "Từng hàng của bàn cờ.",
+            "Vị trí cột của quân hậu trong từng hàng cụ thể.",
+            "Tổng số ô trên bàn cờ.",
+            "Số lượng quân hậu còn lại."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Vị trí cột của quân hậu trong từng hàng cụ thể."
+        },
+        {
+          "id": "ai-chuong-8-22",
+          "prompt": "Một bài toán CSP được gọi là Overconstrained nếu:",
+          "options": [
+            "Có quá nhiều giải pháp hợp lệ.",
+            "Không tồn tại phép gán nào thỏa mãn tất cả các ràng buộc.",
+            "Có ít hơn 2 biến.",
+            "Miền giá trị của các biến là vô hạn."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Không tồn tại phép gán nào thỏa mãn tất cả các ràng buộc."
+        },
+        {
+          "id": "ai-chuong-8-23",
+          "prompt": "Tại sao MRV thường được gọi là Fail-first heuristic?",
+          "options": [
+            "Vì nó cố tình làm thuật toán thất bại.",
+            "Vì nó ưu tiên thử các biến khó gán nhất để sớm phát hiện nhánh tìm kiếm không có lời giải.",
+            "Vì nó chỉ được dùng khi thuật toán đã thất bại 10 lần.",
+            "Vì nó làm tăng số lần quay lui."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Vì nó ưu tiên thử các biến khó gán nhất để sớm phát hiện nhánh tìm kiếm không có lời giải."
+        },
+        {
+          "id": "ai-chuong-8-24",
+          "prompt": "Thuật toán Min-conflicts có ưu điểm gì nổi bật trong thực tế (ví dụ với bài toán N-Queens)?",
+          "options": [
+            "Có thể giải bài toán hàng triệu quân hậu trong thời gian gần như không đổi.",
+            "Luôn tìm thấy giải pháp trong bước đầu tiên.",
+            "Không cần sử dụng hàm mục tiêu.",
+            "Tiết kiệm bộ nhớ hơn Backtracking gấp 100 lần."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Có thể giải bài toán hàng triệu quân hậu trong thời gian gần như không đổi."
+        },
+        {
+          "id": "ai-chuong-8-25",
+          "prompt": "Sự khác biệt giữa gán một phần (Partial assignment) và gán hoàn chỉnh (Com-plete assignment) là gì?",
+          "options": [
+            "Số lượng biến đã được nhận giá trị.",
+            "Độ chính xác của các giá trị.",
+            "Thời gian thực hiện phép gán.",
+            "Loại miền giá trị được sử dụng."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Số lượng biến đã được nhận giá trị."
+        },
+        {
+          "id": "ai-chuong-8-26",
+          "prompt": "Trong đồ thị ràng buộc, nếu một nút không có cạnh nối với các nút khác, biến đó có đặc điểm gì?",
+          "options": [
+            "Biến đó không tham gia vào bất kỳ ràng buộc nhị phân nào.",
+            "Biến đó không thể gán giá trị.",
+            "Biến đó là biến quan trọng nhất.",
+            "Biến đó luôn có miền giá trị rỗng."
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Biến đó không tham gia vào bất kỳ ràng buộc nhị phân nào."
+        },
+        {
+          "id": "ai-chuong-8-27",
+          "prompt": "Thuật toán nào sau đây KHÔNG phải là kỹ thuật lan truyền ràng buộc?",
+          "options": [
+            "Node consistency.",
+            "Arc consistency.",
+            "Path consistency.",
+            "Simulated Annealing."
+          ],
+          "correctOptionIndex": 3,
+          "explanation": "Simulated Annealing."
+        },
+        {
+          "id": "ai-chuong-8-28",
+          "prompt": "Nếu sau khi chạy AC-3, miền giá trị của một biến trở nên rỗng, ta có thể kết luận gì?",
+          "options": [
+            "Bài toán có vô số lời giải.",
+            "Bài toán không có lời giải.",
+            "Cần thêm nhiều biến hơn.",
+            "Thuật toán AC-3 bị lỗi."
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Bài toán không có lời giải."
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "id": "tu-luan",
+      "title": "Phần tự luận",
+      "theory": [],
+      "questions": [],
+      "openQuestions": [
+        {
+          "id": "ai-tu-luan-1",
+          "prompt": "Cho một ví dụ về AI Agent, phân tích agent đó thông qua PEAS, giải thích và phân loại tính chất của môi trường tương ứng.",
+          "answer": "Ví dụ robot hút bụi. P: mức sạch, điện năng và số lần va chạm. E: các phòng, bụi và vật cản. A: bánh xe và bộ hút. S: cảm biến bụi, va chạm và pin. Nếu robot chỉ thấy vùng gần mình, nhà có người di chuyển và bánh xe có thể trượt, môi trường quan sát một phần, động và ngẫu nhiên. Quyết định nối tiếp vì đường đi hiện tại ảnh hưởng vị trí và pin cho lượt sau."
+        },
+        {
+          "id": "ai-tu-luan-2",
+          "prompt": "a) Mô tả thuật toán BFS/DFS/A* và nhận xét về tính đầy đủ, tính tối ưu và độ phức tạp của nó.\nb) Cho trước đoạn code về BFS/DFS/A*, hãy chỉ ra lỗi sai trong đó.",
+          "answer": "BFS dùng hàng đợi FIFO để duyệt theo tầng; đầy đủ khi hệ số nhánh hữu hạn và tối ưu về chi phí khi mọi cạnh cùng chi phí. DFS dùng ngăn xếp; đầy đủ trên đồ thị hữu hạn nếu đánh dấu đã thăm, có thể mắc kẹt trên nhánh vô hạn và không bảo đảm tối ưu. Với danh sách kề và tập đã thăm, cả hai tốn O(V+E) thời gian và O(V) bộ nhớ phụ. A* lấy nút có g+h nhỏ nhất; với hệ số nhánh hữu hạn, chi phí bước có cận dưới dương và heuristic nhất quán, A* graph search đầy đủ và tối ưu. Thời gian và bộ nhớ có thể tăng theo hàm mũ của độ sâu nghiệm. Khi rà mã, kiểm tra FIFO/LIFO, xử lý trạng thái lặp và cập nhật g khi tìm được đường rẻ hơn. Đề chưa cung cấp đoạn mã cụ thể để xác định dòng sai."
+        },
+        {
+          "id": "ai-tu-luan-3",
+          "prompt": "Xem bài tập về AND-OR graph ở slide 31/chương 7 và slide 2/chương 8.",
+          "answer": "Đề dẫn tới hình trên slide nên cần hình để xác định nhánh cụ thể. Cách làm: tại nút OR chọn một hành động có lời giải; tại nút AND phải giải được mọi kết quả có thể xảy ra. Lần ngược từ các lá mục tiêu và viết kế hoạch có điều kiện cho từng kết quả."
+        },
+        {
+          "id": "ai-tu-luan-4",
+          "prompt": "Xét bài toán tô màu bản đồ (map coloring) hoặc bài toán N-Queens.\na)\tHãy mô hình hoá bài toán này về dạng CSP (chỉ ra 3 yếu tố).\nb)\tCho ví dụ về một phương án (assignment) đầy đủ (complete) nhưng không nhất quán (inconsistent).\nc)\tCho ví dụ về một giải pháp (solution).",
+          "answer": "Ví dụ tô bản đồ gồm ba vùng A, B, C đôi một kề nhau. Biến: màu của từng vùng. Miền: đỏ, xanh, vàng. Ràng buộc: A ≠ B, A ≠ C, B ≠ C. Gán (đỏ, đỏ, xanh) là đầy đủ nhưng vi phạm A ≠ B. Gán (đỏ, xanh, vàng) là nghiệm."
+        },
+        {
+          "id": "ai-tu-luan-5",
+          "prompt": "a) AI tạo sinh (Generative AI) và AI dự đoán (Predictive AI) là gì?\nb)\tCho 2 ví dụ về mỗi loại AI trên.\nc)\tAI có những tác động tích cực và tiêu cực thế nào đến cuộc sống hiện đại?",
+          "answer": "AI tạo sinh học để tạo nội dung mới, ví dụ tạo ảnh từ mô tả và viết bản nháp email. AI dự đoán ước lượng nhãn hoặc giá trị, ví dụ dự báo nhu cầu bán hàng và phân loại thư rác. AI có thể giảm việc lặp lại và hỗ trợ tiếp cận thông tin, nhưng dữ liệu thiên lệch có thể dẫn tới đối xử bất công, còn nội dung sai có thể gây hiểu nhầm."
+        },
+        {
+          "id": "ai-tu-luan-6",
+          "prompt": "a) Quy tắc vàng là gì?\nb) Ví dụ về điều tốt và không tốt trong cuộc sống, phân tích và lý giải những điều đó theo quy tắc vàng.\nb) Ví dụ về điều tốt và không tốt trong lĩnh vực IT, phân tích và lý giải những điều đó theo quy tắc vàng.",
+          "answer": "Quy tắc vàng: hãy đối xử với người khác như cách mình muốn được đối xử trong hoàn cảnh tương tự. Trong đời sống, trả đồ nhặt được thể hiện sự tôn trọng; phát tán chuyện riêng tư có thể làm người khác tổn thương. Trong IT, hỏi ý kiến trước khi chia sẻ ảnh của người dùng tôn trọng quyền lựa chọn; tự ý đăng thông tin cá nhân của họ đi ngược lại nguyên tắc đó."
+        }
+      ]
+    }
+  ]
+}

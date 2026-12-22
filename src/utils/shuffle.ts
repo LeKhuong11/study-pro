@@ -9,8 +9,35 @@ function shuffle<T>(items: T[]): T[] {
   return copy
 }
 
+export const maxQuestionsPerAttempt = 50
+
+function sampleQuestions(questions: Question[]) {
+  if (questions.length <= maxQuestionsPerAttempt) return questions
+
+  const groups = new Map<Question['difficulty'], Question[]>()
+  for (const question of questions) {
+    const group = groups.get(question.difficulty)
+    if (group) group.push(question)
+    else groups.set(question.difficulty, [question])
+  }
+
+  let covered = 0
+  let selected = 0
+  return Array.from(groups.values()).flatMap(group => {
+    covered += group.length
+    const target = Math.round(covered * maxQuestionsPerAttempt / questions.length)
+    const sample = shuffle(group).slice(0, target - selected)
+    selected = target
+    return sample
+  })
+}
+
 export function prepareQuestions(questions: Question[], randomize: boolean) {
-  return (randomize ? shuffle(questions) : questions).map(question => {
+  const sampled = sampleQuestions(questions)
+  const selected = new Set(sampled)
+  const ordered = randomize ? shuffle(sampled) : questions.filter(question => selected.has(question))
+
+  return ordered.map(question => {
     const options = question.options.map((text, id) => ({ text, id }))
     return {
       ...question,
