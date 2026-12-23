@@ -1,4 +1,5 @@
 ﻿import { useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { BookOpen, ChevronLeft, CircleAlert, CircleCheck, ChevronRight, ListChecks, Shuffle, Timer } from 'lucide-react'
 import type { HistoryEntry, Mode, Subject, Topic } from '../types'
 import { maxQuestionsPerAttempt } from '../utils/shuffle'
@@ -25,7 +26,7 @@ export function HomePage({ subjects, history, wrongCounts, onSubject }: {
         <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Ôn tập</h1>
         <p className="muted mt-1">Ôn lý thuyết và luyện trắc nghiệm theo từng chủ đề.</p>
       </div>
-      <div className="grid gap-4">
+      <div className="grid gap-4 md:grid-cols-2">
         {subjects.map(subject => {
           const hasTopics = subject.topics.length > 0
           const latest = history.find(entry => entry.subjectId === subject.id)
@@ -34,24 +35,24 @@ export function HomePage({ subjects, history, wrongCounts, onSubject }: {
           const wrong = wrongCounts[subject.id] ?? 0
           return (
             <button key={subject.id} onClick={() => onSubject(subject)}
-              className="panel group w-full text-left transition-shadow hover:border-indigo-400 hover:shadow-md">
+              className="panel group flex h-full w-full flex-col text-left transition-shadow hover:border-blue-400 hover:shadow-md">
               <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <span className="badge">{subject.badge}</span>
                 {hasTopics && <span className={latest ? 'badge' : 'muted'}>{latest ? `Gần nhất: ${latest.score}/${latest.total}` : 'Chưa làm bài'}</span>}
               </div>
-              <span className="flex items-center gap-3">
+              <span className="mb-4 flex items-center gap-3">
                 <SubjectIcon icon={subject.icon} />
                 <span>
-                  <span className="block text-lg font-bold text-[#44eac8]">{subject.name}</span>
+                  <span className="block text-lg font-bold">{subject.name}</span>
                   <span className="muted mt-1 block">{subject.shortDesc}</span>
                 </span>
               </span>
-              <span className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3.5 text-xs font-semibold dark:border-slate-800">
+              <span className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3.5 text-xs font-semibold dark:border-slate-800">
                 <span className="text-slate-600 dark:text-slate-400">
                   {hasTopics ? `${subject.topics.length} chủ đề · ${total} câu hỏi` : 'Chưa có tài liệu'}
                   {wrong > 0 && <span className="text-amber-800 dark:text-amber-400"> · {wrong} câu cần ôn lại</span>}
                 </span>
-                <span className="inline-flex items-center gap-1 text-indigo-700 dark:text-indigo-400">
+                <span className="inline-flex items-center gap-1 text-blue-700 dark:text-blue-400">
                   {hasTopics ? 'Vào ôn' : 'Xem khóa học'} <ChevronRight size={16} />
                 </span>
               </span>
@@ -61,6 +62,12 @@ export function HomePage({ subjects, history, wrongCounts, onSubject }: {
       </div>
     </section>
   )
+}
+
+function topicSummary(topic: Topic) {
+  return topic.openQuestions.length > 0 && !topic.questions.length && !topic.ungradedQuestions?.length
+    ? `${topic.openQuestions.length} câu tự luận`
+    : `${topic.theory.length ? `${topic.theory.length} mục lý thuyết` : 'Chưa có lý thuyết'} · ${topic.questions.length + (topic.ungradedQuestions?.length ?? 0)} câu trắc nghiệm`
 }
 
 export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onTheory, onQuiz, onQuizAll, onReview }: {
@@ -73,13 +80,15 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onT
   onQuizAll: () => void
   onReview: () => void
 }) {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const selected = subject.topics.find(topic => topic.id === searchParams.get('topic')) ?? subject.topics[0]
   return (
     <section className="space-y-5">
       <button className="back" onClick={onBack}><ChevronLeft size={17} /> Danh sách môn học</button>
       <div className="flex items-center gap-3">
         <SubjectIcon icon={subject.icon} />
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#44eac8]">{subject.name}</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight">{subject.name}</h1>
           <p className="muted mt-1">{subject.shortDesc}</p>
         </div>
       </div>
@@ -98,7 +107,7 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onT
       {allQuestionCount > 0 && (
         <article className="panel flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="flex items-center gap-2 font-bold"><ListChecks size={20} className="shrink-0 text-indigo-500" /> Trắc nghiệm tất cả chủ đề</h2>
+            <h2 className="flex items-center gap-2 font-bold"><ListChecks size={20} className="shrink-0 text-blue-500" /> Trắc nghiệm tất cả chủ đề</h2>
             <p className="muted mt-1">
               {Math.min(allQuestionCount, maxQuestionsPerAttempt)} câu ngẫu nhiên từ {allQuestionCount} câu · Không giới hạn thời gian
             </p>
@@ -106,20 +115,31 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onT
           <button className="primary shrink-0" onClick={onQuizAll}>Bắt đầu ôn tổng hợp</button>
         </article>
       )}
-      <div className="space-y-4">
-        {subject.topics.map(topic => (
+      {selected && (
+        <div className="grid items-start gap-5 md:grid-cols-[3fr_7fr]">
+          <nav aria-label="Chủ đề" className="panel space-y-1 p-2 md:sticky md:top-20">
+            {subject.topics.map(topic => {
+              const active = topic.id === selected.id
+              return (
+                <button key={topic.id} aria-current={active ? 'true' : undefined}
+                  onClick={() => setSearchParams({ topic: topic.id }, { replace: true })}
+                  className={'block w-full rounded-xl px-3 py-2.5 text-left transition-colors ' +
+                    (active ? 'bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300' : 'hover:bg-slate-100 dark:hover:bg-slate-800')}>
+                  <span className="block text-sm font-semibold">{topic.title}</span>
+                  <span className="muted mt-0.5 block text-xs">{topicSummary(topic)}</span>
+                </button>
+              )
+            })}
+          </nav>
+          {[selected].map(topic => (
           <article className="panel space-y-4" key={topic.id}>
             <div>
               <h2 className="font-bold sm:text-lg">{topic.title}</h2>
-              <p className="muted mt-1">
-                {topic.openQuestions.length > 0 && !topic.questions.length && !topic.ungradedQuestions?.length
-                  ? `${topic.openQuestions.length} câu tự luận`
-                  : `${topic.theory.length ? `${topic.theory.length} mục lý thuyết` : 'Chưa có lý thuyết'} · ${topic.questions.length + (topic.ungradedQuestions?.length ?? 0)} câu trắc nghiệm`}
-              </p>
+              <p className="muted mt-1">{topicSummary(topic)}</p>
             </div>
             {(topic.theory.length > 0 || topic.questions.length > 0) && (
               <div className="grid grid-cols-2 gap-3">
-                <button className="secondary" onClick={() => onTheory(topic)}><BookOpen size={16} className="shrink-0 text-indigo-500" /> Học lý thuyết</button>
+                <button className="secondary" onClick={() => onTheory(topic)}><BookOpen size={16} className="shrink-0 text-blue-500" /> Học lý thuyết</button>
                 <button className="primary" disabled={!topic.questions.length} onClick={() => onQuiz(topic)}><CircleCheck size={16} className="shrink-0" /> Làm trắc nghiệm</button>
               </div>
             )}
@@ -147,7 +167,7 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onT
                   {question.code && <pre className="code-block" tabIndex={0}><code>{question.code}</code></pre>}
                   {question.answer ? (
                     <details>
-                      <summary className="text-sm font-semibold text-indigo-700 dark:text-indigo-400">Xem đáp án</summary>
+                      <summary className="text-sm font-semibold text-blue-700 dark:text-blue-400">Xem đáp án</summary>
                       <p className="my-2 whitespace-pre-wrap font-mono text-sm">{question.answer}</p>
                       {question.explanation && <p className="explanation">{question.explanation}</p>}
                     </details>
@@ -156,8 +176,9 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onT
               </details>
             ))}
           </article>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </section>
   )
 }
@@ -179,9 +200,9 @@ export function QuizSetupPage({ title, count, onBack, onStart }: {
         <p className="muted mt-1">{count} câu trắc nghiệm · Chọn chế độ làm bài</p>
       </div>
       <label className="panel flex cursor-pointer items-center gap-3">
-        <Shuffle size={20} className="shrink-0 text-indigo-500" />
+        <Shuffle size={20} className="shrink-0 text-blue-500" />
         <span className="flex-1 font-semibold">Trộn câu hỏi &amp; đáp án</span>
-        <input type="checkbox" role="switch" className="size-5 accent-indigo-600"
+        <input type="checkbox" role="switch" className="size-5 accent-blue-600"
           checked={randomize} onChange={event => setRandomize(event.target.checked)} />
       </label>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -190,8 +211,8 @@ export function QuizSetupPage({ title, count, onBack, onStart }: {
           <span className="block text-lg font-bold">Chế độ Ôn luyện</span>
           <span className="muted block">Xem đáp án và giải thích ngay. Không giới hạn thời gian.</span>
         </button>
-        <button className="panel space-y-2 text-left hover:border-indigo-500" onClick={() => onStart('Thi thử', randomize)}>
-          <Timer className="text-indigo-600 dark:text-indigo-400" />
+        <button className="panel space-y-2 text-left hover:border-blue-500" onClick={() => onStart('Thi thử', randomize)}>
+          <Timer className="text-blue-600 dark:text-blue-400" />
           <span className="block text-lg font-bold">Chế độ Thi thử</span>
           <span className="muted block">{count * secondsPerQuestion / 60} phút. Xem đáp án sau khi nộp bài.</span>
         </button>

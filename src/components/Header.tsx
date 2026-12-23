@@ -16,7 +16,7 @@ export function Header({ theme, history, onHome, onTheme, onClear }: Props) {
 
   return (
     <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-4">
+      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-2 px-4">
         <button onClick={onHome} className="flex items-center gap-2 rounded-xl" aria-label="Study Pro, trang chủ">
           <img src={import.meta.env.BASE_URL + 'favicon.svg'} width={32} height={32} alt="" className="size-8 shrink-0" />
           <span className="flex items-baseline gap-1.5">

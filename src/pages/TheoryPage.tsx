@@ -40,7 +40,7 @@ export function TheoryPage({ topic, onBack, onQuiz }: {
               <div className="flashcard">
                 <div className={`flashcard-inner motion-safe:transition-transform motion-safe:duration-500 ${flipped ? 'flashcard-flipped' : ''}`}>
                   <div aria-hidden={flipped} className="flashcard-face panel grid min-h-52 place-items-center text-center text-xl font-bold">{card.flashcard?.front ?? card.heading}</div>
-                  <div aria-hidden={!flipped} className="flashcard-face flashcard-answer grid min-h-52 place-items-center rounded-3xl bg-linear-to-br from-indigo-700 to-blue-700 p-6 text-white">
+                  <div aria-hidden={!flipped} className="flashcard-face flashcard-answer grid min-h-52 place-items-center rounded-3xl bg-linear-to-br from-blue-700 to-blue-700 p-6 text-white">
                     <p className="whitespace-pre-wrap">{card.flashcard?.back ?? card.content}</p>
                   </div>
                 </div>

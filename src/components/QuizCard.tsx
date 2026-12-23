@@ -19,7 +19,7 @@ export function QuizCard({ question, number, answer, reveal, onAnswer }: Props) 
   return (
     <article className="panel min-w-0 space-y-4">
       <h2 className="leading-relaxed">
-        <span className="mr-2 font-bold text-indigo-600 dark:text-sky-400">Câu {number}.</span>
+        <span className="mr-2 font-bold text-blue-600 dark:text-sky-400">Câu {number}.</span>
         {question.difficulty && (
           <span className={`mr-2 rounded-full border px-2 py-0.5 text-xs font-semibold ${difficultyColors[question.difficulty] ?? ''}`}>
             {question.difficulty}
@@ -36,8 +36,8 @@ export function QuizCard({ question, number, answer, reveal, onAnswer }: Props) 
             : reveal && selected
               ? 'border-rose-500 bg-rose-500/10 text-rose-700 dark:text-rose-400'
               : selected
-                ? 'border-indigo-500 bg-indigo-500/10'
-                : 'border-slate-200 enabled:hover:border-indigo-400 dark:border-slate-700'
+                ? 'border-blue-500 bg-blue-500/10'
+                : 'border-slate-200 enabled:hover:border-blue-400 dark:border-slate-700'
 
           return (
             <li key={choice.id}>

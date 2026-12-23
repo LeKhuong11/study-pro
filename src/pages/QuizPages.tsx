@@ -78,7 +78,7 @@ export function QuizPage({ title, questions, mode, deadline, initialIndex, initi
       <div className="flex justify-between gap-2 muted">
         <span>Câu {index + 1}/{questions.length}</span><span>Đã trả lời {answered}/{questions.length}</span>
       </div>
-      <progress className="block h-2 w-full overflow-hidden rounded-full accent-indigo-600" value={answered} max={questions.length} aria-label="Tiến độ làm bài" />
+      <progress className="block h-2 w-full overflow-hidden rounded-full accent-blue-600" value={answered} max={questions.length} aria-label="Tiến độ làm bài" />
       <QuizCard key={question.id} question={question} number={index + 1} answer={answers[question.id]}
         reveal={mode === 'Ôn luyện' && answers[question.id] !== undefined} onAnswer={choose} />
       <div className="flex flex-wrap gap-2">
@@ -104,9 +104,9 @@ export function ResultPage({ questions, answers, score, onRetry, onBack }: {
   return (
     <section className="space-y-4">
       <div className="panel space-y-4 text-center">
-        <Trophy className="mx-auto size-12 rounded-2xl bg-indigo-50 p-2 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400" />
+        <Trophy className="mx-auto size-12 rounded-2xl bg-blue-50 p-2 text-blue-600 dark:bg-blue-950 dark:text-blue-400" />
         <h1 className="text-2xl font-extrabold">Kết quả làm bài</h1>
-        <p className="text-4xl font-extrabold text-indigo-700 dark:text-indigo-400">{score}/{questions.length}</p>
+        <p className="text-4xl font-extrabold text-blue-700 dark:text-blue-400">{score}/{questions.length}</p>
         <p className="muted">{percent}% đúng · {percent === 100 ? 'Bạn đã trả lời đúng tất cả các câu.' : 'Xem lại lời giải để củng cố kiến thức.'}</p>
         {wrongCount > 0 && <p className="text-sm font-semibold text-amber-800 dark:text-amber-400">Đã lưu {wrongCount} câu sai hoặc bỏ trống để ôn lại.</p>}
         <div className="grid gap-2 sm:grid-cols-3">

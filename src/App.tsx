@@ -125,7 +125,7 @@ function App() {
         onHome={() => navigate('/')}
         onTheme={() => setTheme(theme === 'light' ? 'dark' : 'light')}
         onClear={() => { setHistory([]); writeStorage(historyKey, []) }} />
-      <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-20">
+      <main className="mx-auto w-full max-w-[1320px] px-4 pt-6 pb-20">
         <Routes>
           <Route path="/" element={<HomePage subjects={subjects} history={history}
             wrongCounts={Object.fromEntries(subjects.map(subject => [subject.id, reviewQuestions(subject).length]))}
@@ -185,14 +185,14 @@ function SubjectRoute({ page, reviewQuestions, onFinish }: {
     }
     case 'theory':
       return topic
-        ? <TheoryPage key={topicPath(topic.id)} topic={topic} onBack={() => navigate(base)}
+        ? <TheoryPage key={topicPath(topic.id)} topic={topic} onBack={() => navigate(base + '?topic=' + encodeURIComponent(topic.id))}
             onQuiz={() => navigate(topicPath(topic.id) + '/setup')} />
         : <NotFound />
     case 'setup':
       if (!topic) return <NotFound />
       if (topic.questions.length === 0) return <Navigate to={base} replace />
       return <QuizSetupPage key={topicPath(topic.id)} title={topic.title} count={Math.min(topic.questions.length, maxQuestionsPerAttempt)}
-        onBack={() => navigate(base)}
+        onBack={() => navigate(base + '?topic=' + encodeURIComponent(topic.id))}
         onStart={(mode, randomize) => start({ title: topic.title, questions: topic.questions }, mode, randomize)} />
     case 'quiz':
     case 'result': {
