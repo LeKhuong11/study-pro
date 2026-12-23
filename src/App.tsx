@@ -3,7 +3,6 @@ import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } fr
 import { Header } from './components/Header'
 import { subjects } from './data/subjects'
 import { HomePage, QuizSetupPage, secondsPerQuestion, SubjectPage } from './pages/StudyPages'
-import { TheoryPage } from './pages/TheoryPage'
 import { QuizPage, ResultPage } from './pages/QuizPages'
 import type { Answers } from './pages/QuizPages'
 import type { HistoryEntry, Mode, Question, Subject } from './types'
@@ -178,15 +177,13 @@ function SubjectRoute({ page, reviewQuestions, onFinish }: {
       const allQuestions = subject.topics.flatMap(item => item.questions)
       return <SubjectPage subject={subject} wrongCount={questions.length} allQuestionCount={allQuestions.length}
         onBack={() => navigate('/')}
-        onTheory={item => navigate(topicPath(item.id) + '/theory')}
         onQuiz={item => navigate(topicPath(item.id) + '/setup')}
         onQuizAll={() => start({ title: 'Trắc nghiệm tất cả chủ đề', questions: allQuestions }, 'Ôn luyện', true)}
         onReview={() => start({ title: 'Ôn lại các câu hay sai', questions }, 'Ôn luyện', true)} />
     }
     case 'theory':
       return topic
-        ? <TheoryPage key={topicPath(topic.id)} topic={topic} onBack={() => navigate(base + '?topic=' + encodeURIComponent(topic.id))}
-            onQuiz={() => navigate(topicPath(topic.id) + '/setup')} />
+        ? <Navigate to={base + '?topic=' + encodeURIComponent(topic.id)} replace />
         : <NotFound />
     case 'setup':
       if (!topic) return <NotFound />

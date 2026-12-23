@@ -1,7 +1,8 @@
 ﻿import { useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { BookOpen, ChevronLeft, CircleAlert, CircleCheck, ChevronRight, ListChecks, Shuffle, Timer } from 'lucide-react'
+import { ChevronLeft, CircleAlert, CircleCheck, ChevronRight, ListChecks, Shuffle, Timer } from 'lucide-react'
 import type { HistoryEntry, Mode, Subject, Topic } from '../types'
+import { TheoryContent } from '../components/TheoryContent'
 import { maxQuestionsPerAttempt } from '../utils/shuffle'
 
 function SubjectIcon({ icon }: { icon?: string }) {
@@ -34,8 +35,8 @@ export function HomePage({ subjects, history, wrongCounts, onSubject }: {
             sum + topic.questions.length + topic.openQuestions.length + (topic.ungradedQuestions?.length ?? 0), 0)
           const wrong = wrongCounts[subject.id] ?? 0
           return (
-            <button key={subject.id} onClick={() => onSubject(subject)}
-              className="panel group flex h-full w-full flex-col text-left transition-shadow hover:border-blue-400 hover:shadow-md">
+            <button key={subject.id} disabled={!hasTopics} onClick={() => onSubject(subject)}
+              className="panel flex h-full w-full flex-col text-left transition-shadow enabled:hover:border-blue-400 enabled:hover:shadow-md disabled:cursor-default disabled:opacity-60">
               <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <span className="badge">{subject.badge}</span>
                 {hasTopics && <span className={latest ? 'badge' : 'muted'}>{latest ? `Gần nhất: ${latest.score}/${latest.total}` : 'Chưa làm bài'}</span>}
@@ -49,12 +50,14 @@ export function HomePage({ subjects, history, wrongCounts, onSubject }: {
               </span>
               <span className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3.5 text-xs font-semibold dark:border-slate-800">
                 <span className="text-slate-600 dark:text-slate-400">
-                  {hasTopics ? `${subject.topics.length} chủ đề · ${total} câu hỏi` : 'Chưa có tài liệu'}
+                  {hasTopics ? `${subject.topics.length} chủ đề · ${total} câu hỏi` : 'Chưa có đề'}
                   {wrong > 0 && <span className="text-amber-800 dark:text-amber-400"> · {wrong} câu cần ôn lại</span>}
                 </span>
-                <span className="inline-flex items-center gap-1 text-blue-700 dark:text-blue-400">
-                  {hasTopics ? 'Vào ôn' : 'Xem khóa học'} <ChevronRight size={16} />
-                </span>
+                {hasTopics ? (
+                  <span className="inline-flex items-center gap-1 text-blue-700 dark:text-blue-400">
+                    Vào ôn <ChevronRight size={16} />
+                  </span>
+                ) : <span className="text-slate-500">Sắp mở</span>}
               </span>
             </button>
           )
@@ -70,12 +73,11 @@ function topicSummary(topic: Topic) {
     : `${topic.theory.length ? `${topic.theory.length} mục lý thuyết` : 'Chưa có lý thuyết'} · ${topic.questions.length + (topic.ungradedQuestions?.length ?? 0)} câu trắc nghiệm`
 }
 
-export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onTheory, onQuiz, onQuizAll, onReview }: {
+export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onQuiz, onQuizAll, onReview }: {
   subject: Subject
   wrongCount: number
   allQuestionCount: number
   onBack: () => void
-  onTheory: (topic: Topic) => void
   onQuiz: (topic: Topic) => void
   onQuizAll: () => void
   onReview: () => void
@@ -131,24 +133,25 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onT
               )
             })}
           </nav>
-          {[selected].map(topic => (
-          <article className="panel space-y-4" key={topic.id}>
-            <div>
-              <h2 className="font-bold sm:text-lg">{topic.title}</h2>
-              <p className="muted mt-1">{topicSummary(topic)}</p>
-            </div>
-            {(topic.theory.length > 0 || topic.questions.length > 0) && (
-              <div className="grid grid-cols-2 gap-3">
-                <button className="secondary" onClick={() => onTheory(topic)}><BookOpen size={16} className="shrink-0 text-blue-500" /> Học lý thuyết</button>
-                <button className="primary" disabled={!topic.questions.length} onClick={() => onQuiz(topic)}><CircleCheck size={16} className="shrink-0" /> Làm trắc nghiệm</button>
+          <article className="panel min-w-0 space-y-5" key={selected.id}>
+            <header className="flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <h2 className="font-bold sm:text-lg">{selected.title}</h2>
+                <p className="muted mt-1">{topicSummary(selected)}</p>
               </div>
-            )}
-            {!!topic.ungradedQuestions?.length && (
+              {selected.questions.length > 0 && (
+                <button className="primary ml-auto" onClick={() => onQuiz(selected)}>
+                  <CircleCheck size={16} /> Làm trắc nghiệm
+                </button>
+              )}
+            </header>
+            <TheoryContent items={selected.theory} />
+            {!!selected.ungradedQuestions?.length && (
               <details className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
                 <summary className="text-sm font-semibold">Xem câu hỏi trắc nghiệm</summary>
                 <p className="muted mt-2">Tài liệu này chưa có đáp án để tính điểm.</p>
                 <ol className="mt-3 space-y-4">
-                  {topic.ungradedQuestions.map((question, index) => (
+                  {selected.ungradedQuestions.map((question, index) => (
                     <li key={question.id} className="space-y-2 border-t border-slate-200 pt-3 dark:border-slate-700">
                       <p className="whitespace-pre-wrap"><strong>Câu {index + 1}.</strong> {question.prompt}</p>
                       <ol type="A" className="list-[upper-alpha] space-y-1 pl-6 text-sm">
@@ -159,9 +162,9 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onT
                 </ol>
               </details>
             )}
-            {topic.openQuestions.map((question, index) => (
+            {selected.openQuestions.map((question, index) => (
               <details key={question.id} className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
-                <summary className="text-sm font-semibold">Câu tự luận{topic.openQuestions.length > 1 ? ` ${index + 1}` : ''}</summary>
+                <summary className="text-sm font-semibold">Câu tự luận{selected.openQuestions.length > 1 ? ` ${index + 1}` : ''}</summary>
                 <div className="mt-3 space-y-3">
                   <p className="whitespace-pre-wrap">{question.prompt}</p>
                   {question.code && <pre className="code-block" tabIndex={0}><code>{question.code}</code></pre>}
@@ -176,7 +179,6 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onT
               </details>
             ))}
           </article>
-          ))}
         </div>
       )}
     </section>
