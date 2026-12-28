@@ -1,15 +1,14 @@
-import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { subjects } from '../data/subjects'
-import { SubjectPage } from '../pages/SubjectPage'
-import { QuizSetupPage } from '../pages/QuizSetupPage'
-import { QuizPage } from '../pages/QuizPage'
-import { ResultPage } from '../pages/ResultPage'
-import { NotFound } from '../pages/NotFound'
+import { SubjectPage } from '../pages/subject-page'
+import { QuizSetupPage } from '../pages/quiz-setup-page'
+import { QuizPage } from '../pages/quiz-page'
+import { ResultPage } from '../pages/result-page'
+import { NotFound } from '../pages/not-found-page'
 import type { Mode, Question, Subject } from '../types'
 import { maxQuestionsPerAttempt } from '../utils/shuffle'
-import { createSession, type Answers, type AttemptState, type QuizSource, type Session } from '../utils/quizSession'
-import { subjectPath } from './subjectPath'
-import { Link } from 'react-router'
+import { createSession, type Answers, type AttemptState, type QuizSource, type Session } from '../utils/quiz-session'
+import { subjectPath } from './subject-path'
 
 export type SubjectPageName = 'subject' | 'theory' | 'setup' | 'quiz' | 'result'
 
@@ -63,7 +62,10 @@ export function SubjectRoute({ page, reviewQuestions, onFinish }: {
         onStart={(mode, randomize, limit) => start({ title: topic.title, questions: topic.questions }, mode, randomize, limit)} />
     case 'quiz':
     case 'result': {
-      if (state?.subjectId !== subject.id || state?.session?.id !== attemptId || !state.session.questions.length) {
+      if (state?.subjectId !== subject.id || state?.session?.id !== attemptId ||
+          !Array.isArray(state.session.questions) || !state.session.questions.length ||
+          !state.answers || typeof state.answers !== 'object' ||
+          !Number.isInteger(state.index) || state.index < 0 || state.index >= state.session.questions.length) {
         return (
           <section className="panel space-y-3">
             <h1 className="text-xl font-bold">Không tìm thấy lượt làm bài</h1>

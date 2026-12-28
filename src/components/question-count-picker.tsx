@@ -1,9 +1,8 @@
-export function QuestionCountPicker({ max, value, onChange }: {
-  max: number
+export function QuestionCountPicker({ choices, value, onChange }: {
+  choices: number[]
   value: number
   onChange: (value: number) => void
 }) {
-  const choices = [20, 30, 40, 50].filter(count => count < max).concat(max)
   return (
     <fieldset className="mt-4">
       <legend className="mb-1.5 text-sm font-medium">Số câu mỗi lượt</legend>

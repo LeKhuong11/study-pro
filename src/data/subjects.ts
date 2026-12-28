@@ -1,4 +1,4 @@
-﻿import quiz from './python/quiz_python.json'
+﻿import quiz from './python/quiz-python.json'
 import theory from './python/python-theory.json'
 import ai from './ai/course-ai.json'
 import security from './security/course-security.json'

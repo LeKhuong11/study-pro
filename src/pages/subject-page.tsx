@@ -1,11 +1,11 @@
-import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { ChevronLeft, CircleAlert, CircleCheck, ListChecks } from 'lucide-react'
 import type { Subject, Topic } from '../types'
-import { TheoryContent } from '../components/TheoryContent'
+import { TheoryContent } from '../components/theory-content'
 import { maxQuestionsPerAttempt } from '../utils/shuffle'
-import { SubjectIcon } from '../components/SubjectIcon'
-import { QuestionCountPicker } from '../components/QuestionCountPicker'
+import { SubjectIcon } from '../components/subject-icon'
+import { useQuestionCount } from '../hooks/use-question-count'
+import { QuestionCountPicker } from '../components/question-count-picker'
 
 function topicSummary(topic: Topic) {
   return topic.openQuestions.length > 0 && !topic.questions.length && !topic.ungradedQuestions?.length
@@ -23,7 +23,7 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onQ
   onReview: () => void
 }) {
   const maxCount = Math.min(allQuestionCount, maxQuestionsPerAttempt)
-  const [count, setCount] = useState(maxCount)
+  const { choices, count, selectCount } = useQuestionCount(maxCount)
   const [searchParams, setSearchParams] = useSearchParams()
   const selected = subject.topics.find(topic => topic.id === searchParams.get('topic')) ?? subject.topics[0]
   return (
@@ -55,7 +55,7 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onQ
             <p className="muted mt-1">
               {count} câu ngẫu nhiên từ {allQuestionCount} câu · Không giới hạn thời gian
             </p>
-            <QuestionCountPicker max={maxCount} value={count} onChange={setCount} />
+            <QuestionCountPicker choices={choices} value={count} onChange={selectCount} />
           </div>
           <button className="primary shrink-0 motion-safe:transition-[background-color,scale] motion-safe:duration-150 motion-safe:ease-out motion-safe:active:scale-[0.98]" onClick={() => onQuizAll(count)}>Bắt đầu ôn tổng hợp</button>
         </article>

@@ -1,9 +1,9 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Timer } from 'lucide-react'
-import { QuizCard } from '../components/QuizCard'
+import { QuizCard } from '../components/quiz-card'
 import type { Mode } from '../types'
 import type { QuizQuestion } from '../utils/shuffle'
-import type { Answers } from '../utils/quizSession'
+import type { Answers } from '../utils/quiz-session'
 
 export function QuizPage({ title, questions, mode, deadline, initialIndex, initialAnswers, onProgress, onExit, onFinish }: {
   title: string

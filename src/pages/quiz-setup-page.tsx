@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { ChevronLeft, CircleCheck, Shuffle, Timer } from 'lucide-react'
 import type { Mode } from '../types'
-import { secondsPerQuestion } from '../utils/quizSession'
-import { QuestionCountPicker } from '../components/QuestionCountPicker'
+import { secondsPerQuestion } from '../utils/quiz-session'
+import { useQuestionCount } from '../hooks/use-question-count'
+import { QuestionCountPicker } from '../components/question-count-picker'
 
 export function QuizSetupPage({ title, count, onBack, onStart }: {
   title: string
@@ -10,7 +11,7 @@ export function QuizSetupPage({ title, count, onBack, onStart }: {
   onBack: () => void
   onStart: (mode: Mode, randomize: boolean, count: number) => void
 }) {
-  const [limit, setLimit] = useState(count)
+  const { choices, count: limit, selectCount } = useQuestionCount(count)
   const [randomize, setRandomize] = useState(true)
   return (
     <section className="space-y-5">
@@ -19,7 +20,7 @@ export function QuizSetupPage({ title, count, onBack, onStart }: {
         <h1 className="text-2xl font-extrabold">{title}</h1>
         <p className="muted mt-1">{count} câu trắc nghiệm · Chọn chế độ làm bài</p>
       </div>
-      <QuestionCountPicker max={count} value={limit} onChange={setLimit} />
+      <QuestionCountPicker choices={choices} value={limit} onChange={selectCount} />
       <label className="panel flex cursor-pointer items-center gap-3">
         <Shuffle size={20} className="shrink-0 text-blue-500" />
         <span className="flex-1 font-semibold">Trộn câu hỏi &amp; đáp án</span>

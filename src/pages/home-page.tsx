@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react'
 import type { HistoryEntry, Subject } from '../types'
-import { SubjectIcon } from '../components/SubjectIcon'
+import { SubjectIcon } from '../components/subject-icon'
 
 export function HomePage({ subjects, history, wrongCounts, onSubject }: {
   subjects: Subject[]

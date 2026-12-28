@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Trophy } from 'lucide-react'
-import { QuizCard } from '../components/QuizCard'
+import { QuizCard } from '../components/quiz-card'
 import type { QuizQuestion } from '../utils/shuffle'
-import type { Answers } from '../utils/quizSession'
+import type { Answers } from '../utils/quiz-session'
 
 export function ResultPage({ questions, answers, score, onRetry, onBack }: {
   questions: QuizQuestion[]
