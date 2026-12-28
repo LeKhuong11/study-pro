@@ -9,6 +9,7 @@ import type { Mode, Question, Subject } from '../types'
 import { maxQuestionsPerAttempt } from '../utils/shuffle'
 import { createSession, type Answers, type AttemptState, type QuizSource, type Session } from '../utils/quizSession'
 import { subjectPath } from './subjectPath'
+import { Link } from 'react-router'
 
 export type SubjectPageName = 'subject' | 'theory' | 'setup' | 'quiz' | 'result'
 
