@@ -1,0 +1,273 @@
+{
+  "topics": [
+    {
+      "id": "de-on-tap",
+      "title": "Trắc nghiệm ôn cuối kỳ",
+      "theory": [],
+      "questions": [
+        {
+          "id": "attt-01",
+          "prompt": "Một ngân hàng yêu cầu nhân viên giao dịch phải được sự phê duyệt của quản lý khi khách hàng muốn mở tài khoản mới. Một cuộc kiểm toán gần đây cho thấy trong năm trước đã có bốn trường hợp nhân viên giao dịch tự mở tài khoản mà không có sự phê duyệt của quản lý. Giám đốc ngân hàng cho rằng nguyên tắc phân tách nhiệm vụ sẽ ngăn chặn điều này xảy ra.\nĐể thực hiện đúng nguyên tắc phân tách nhiệm vụ, ngân hàng có thể:",
+          "options": [
+            "Yêu cầu sử dụng hai mật khẩu khác nhau do hai cá nhân khác nhau nắm giữ để mở tài khoản",
+            "Quản lý việc tạo tài khoản theo phương pháp kiểm soát truy cập dựa trên vai trò (RBAC)",
+            "Yêu cầu tất cả tài khoản mới phải được xử lý bởi người khác, không phải nhân viên giao dịch vì họ có nhiệm vụ khác nhau",
+            "Quản lý việc tạo tài khoản theo phương pháp kiểm soát truy cập dựa trên quy tắc (Rule-based)"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Hai người xác nhận độc lập khiến một nhân viên không thể tự hoàn tất cả hai bước. Điểm quyết định là hệ thống buộc phải có người thứ hai phê duyệt. Chỉ đặt tên hai vai trò trong hệ thống vẫn chưa đủ nếu một người có thể giữ cả hai vai trò."
+        },
+        {
+          "id": "attt-02",
+          "prompt": "Bộ phận IT cần ngăn người dùng cài đặt các ứng dụng chưa được kiểm thử.\nGiải pháp nào sau đây sẽ cho kết quả TỐT NHẤT?",
+          "options": [
+            "Luân chuyển công việc (Job rotation)",
+            "Đặc quyền tối thiểu (Least privilege)",
+            "Khóa tài khoản (Account lockout)",
+            "Phần mềm diệt virus (Antivirus)"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Giới hạn quyền cài phần mềm của tài khoản người dùng giúp thực thi chính sách này. Người dùng chỉ cần quyền chạy các ứng dụng phục vụ công việc. Phần mềm diệt virus có thể phát hiện mã độc, nhưng một ứng dụng chưa được công ty kiểm thử vẫn có thể hoàn toàn sạch."
+        },
+        {
+          "id": "attt-03",
+          "prompt": "Một quản trị viên bảo mật được giao nhiệm vụ xem xét tình trạng bảo mật của hình ảnh hệ thống doanh nghiệp chuẩn dành cho máy ảo. Quản trị viên tiến hành xem xét kỹ lưỡng nhật ký hệ thống, quy trình cài đặt và cấu hình mạng của VM. Sau khi xem xét nhật ký truy cập và tài khoản người dùng, quản trị viên xác định rằng một số tài khoản sẽ không được sử dụng trong môi trường thực tế.\nĐiều nào sau đây sẽ khắc phục các thiếu sót đó?",
+          "options": [
+            "Kiểm soát truy cập bắt buộc (Mandatory access controls)",
+            "Vô hiệu hóa đăng nhập từ xa",
+            "Tăng cường bảo mật máy chủ (Host hardening)",
+            "Vô hiệu hóa các dịch vụ không cần thiết"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Loại bỏ hoặc vô hiệu hóa tài khoản thừa là một bước tăng cường bảo mật máy chủ. Đề phát hiện tài khoản dư trong bản mẫu máy ảo. Nếu giữ tài khoản đó, mỗi máy ảo tạo từ mẫu đều thừa hưởng nó; chỉ tắt dịch vụ mạng sẽ không xử lý được tài khoản này."
+        },
+        {
+          "id": "attt-04",
+          "prompt": "Một kẻ tấn công phát hiện ra một lỗ hổng mới trong một ứng dụng doanh nghiệp. Kẻ tấn công khai thác lỗ hổng đó bằng cách phát triển phần mềm độc hại mới. Sau khi cài đặt phần mềm độc hại, kẻ tấn công được cấp quyền truy cập vào máy bị nhiễm.\nĐiều nào sau đây mô tả đúng tình huống trên?",
+          "options": [
+            "Khai thác lỗ hổng zero-day (Zero-day exploit)",
+            "Thực thi mã từ xa (Remote code execution)",
+            "Chiếm quyền phiên làm việc (Session hijacking)",
+            "Chèn lệnh (Command injection)"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "A là đáp án phù hợp nhất nếu “lỗ hổng mới” ở đây là lỗ hổng chưa được biết đến trước khi bị khai thác. Chỉ biết kẻ tấn công vừa phát hiện lỗ hổng hoặc dùng phần mềm độc hại mới thì chưa đủ để khẳng định đây là zero-day."
+        },
+        {
+          "id": "attt-05",
+          "prompt": "Một ứng dụng web được cấu hình để nhắm mục tiêu vào trình duyệt và cho phép truy cập vào tài khoản ngân hàng nhằm chuyển tiền sang tài khoản nước ngoài.\nĐây là ví dụ của loại tấn công nào?\nLàm rõ tình huống: mã script bị chèn vào trang và chạy trong trình duyệt của nạn nhân.",
+          "options": [
+            "SQL injection",
+            "Thao túng tiêu đề (Header manipulation)",
+            "Tấn công cross-site scripting (XSS)",
+            "Khai thác Flash cookie"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "XSS liên quan đến mã bị chèn và chạy trong trình duyệt. Riêng hành vi chuyển tiền trái phép chưa đủ để phân biệt XSS với CSRF. Với CSRF, trình duyệt của người đang đăng nhập bị khiến gửi một yêu cầu ngoài ý muốn. Chi tiết giúp chọn XSS trong đề là trang có chứa đoạn mã bị chèn."
+        },
+        {
+          "id": "attt-06",
+          "prompt": "Điều nào sau đây mô tả sự khác biệt chính giữa tấn công vishing và phishing?",
+          "options": [
+            "Phishing được kẻ tấn công sử dụng để đánh cắp danh tính của một người",
+            "Tấn công vishing đòi hỏi phải có một số hiểu biết về mục tiêu tấn công",
+            "Tấn công vishing được thực hiện thông qua dịch vụ điện thoại",
+            "Phishing là một dạng tấn công kỹ nghệ xã hội (social engineering)"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Vishing là lừa đảo qua cuộc gọi thoại. Ví dụ, người gọi có thể giả danh bộ phận hỗ trợ để hỏi thông tin đăng nhập. Cả vishing lẫn các hình thức phishing khác đều có thể giả danh; dấu hiệu để phân biệt ở đây là kênh thoại."
+        },
+        {
+          "id": "attt-07",
+          "prompt": "Trong một cuộc kiểm toán bên thứ ba, người ta xác định rằng một thành viên của nhóm tường lửa có thể yêu cầu, phê duyệt và triển khai một bộ quy tắc mới trên tường lửa.\nĐiều nào sau đây mà nhóm kiểm toán có khả năng cao nhất sẽ khuyến nghị?",
+          "options": [
+            "Kiểm soát truy cập tùy quyền (DAC) cho nhóm tường lửa",
+            "Chính sách phân tách nhiệm vụ cho nhóm tường lửa",
+            "Đặc quyền tối thiểu (Least privilege) cho nhóm tường lửa",
+            "Kiểm soát truy cập bắt buộc (MAC) cho nhóm tường lửa"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Tách người yêu cầu, phê duyệt và triển khai giúp hạn chế việc một người tự thông qua thay đổi. Vấn đề kiểm toán phát hiện là cùng một người vừa đề xuất vừa tự duyệt quy tắc. Cần có một người phê duyệt độc lập kể cả khi từng thành viên đều có lý do nghiệp vụ để truy cập tường lửa."
+        },
+        {
+          "id": "attt-08",
+          "prompt": "Chính sách công ty yêu cầu sử dụng cụm mật khẩu (passphrase) thay vì mật khẩu thông thường.\nKiểm soát kỹ thuật nào sau đây BẮT BUỘC phải có để thúc đẩy việc sử dụng passphrase?",
+          "options": [
+            "Tái sử dụng (Reuse)",
+            "Độ dài (Length)",
+            "Lịch sử (History)",
+            "Độ phức tạp (Complexity)"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Cụm mật khẩu cần chính sách độ dài phù hợp để người dùng có thể dùng nhiều từ. Ví dụ, bốn từ ghép thành một cụm có thể dài dù chỉ dùng chữ cái. Quy định bắt buộc ký tự đặc biệt kiểm soát thành phần mật khẩu, còn lựa chọn trong đề hỏi thuộc tính hỗ trợ dùng một cụm nhiều từ."
+        },
+        {
+          "id": "attt-09",
+          "prompt": "Bộ phận hỗ trợ nhận được nhiều cảnh báo thay đổi mật khẩu từ người dùng trong phòng kế toán. Các cảnh báo này xảy ra nhiều lần trong cùng một ngày đối với từng tài khoản bị ảnh hưởng.\nKiểm soát nào sau đây nên được triển khai để ngăn chặn hoạt động này?",
+          "options": [
+            "Tái sử dụng mật khẩu (Password Reuse)",
+            "Độ phức tạp mật khẩu (Password Complexity)",
+            "Lịch sử mật khẩu (Password History)",
+            "Tuổi tối thiểu của mật khẩu (Password Minimum Age)"
+          ],
+          "correctOptionIndex": 3,
+          "explanation": "Tuổi tối thiểu đặt khoảng chờ giữa hai lần đổi mật khẩu. Lịch sử mật khẩu kiểm tra mật khẩu mới có trùng các mật khẩu cũ hay không. Trong đề, dấu hiệu cần xử lý là tần suất đổi nhiều lần trong ngày, kể cả khi mỗi lần người dùng chọn một mật khẩu khác."
+        },
+        {
+          "id": "attt-10",
+          "prompt": "Mặc dù một ứng dụng web có vẻ chỉ cho phép nhập chữ cái vào trường bình luận của biểu mẫu, một người dùng độc hại vẫn có thể thực hiện tấn công SQL injection bằng cách gửi các ký tự đặc biệt qua trường bình luận đó.\nLập trình viên ứng dụng đã không triển khai điều nào sau đây?",
+          "options": [
+            "Hệ thống kiểm soát phiên bản (Revision control system)",
+            "Xử lý ngoại lệ phía client (Client-side exception handling)",
+            "Kiểm tra dữ liệu đầu vào phía server (Server-side validation)",
+            "Tăng cường bảo mật server (Server hardening)"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Máy chủ phải kiểm tra dữ liệu vì người gửi có thể bỏ qua các giới hạn trên giao diện. Giao diện chỉ nhận chữ là ràng buộc tại trình duyệt. Máy chủ cần tự kiểm tra trường bình luận theo quy tắc của ứng dụng; khi lưu dữ liệu vào SQL còn cần dùng truy vấn tham số hóa."
+        },
+        {
+          "id": "attt-11",
+          "prompt": "Nhật ký máy chủ ghi nhận một tham số HTTP chứa chuỗi lệnh hệ điều hành nhằm đọc tệp hệ thống. Đây là dấu hiệu của loại tấn công nào?",
+          "options": [
+            "Chèn lệnh (Command injection)",
+            "Tấn công mật khẩu (Password attack)",
+            "Tràn bộ đệm (Buffer overflow)",
+            "Tấn công cross-site scripting (XSS)"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Tham số HTTP chứa dấu hiệu gọi lệnh hệ điều hành, phù hợp với chèn lệnh. Mục tiêu bị nhắm tới là trình xử lý lệnh trên máy chủ. Nếu là XSS, dấu hiệu đặc trưng sẽ là mã chạy trong trình duyệt của người xem trang."
+        },
+        {
+          "id": "attt-12",
+          "prompt": "Kẻ tấn công dùng công cụ nghe lén mạng để bắt các gói tin của một giao dịch nạp 20 USD vào thẻ quà tặng. Sau đó, kẻ tấn công sử dụng chức năng của công cụ để đẩy lại các gói tin đó lên mạng, nạp thêm 20 USD vào thẻ. Thao tác này có thể lặp lại nhiều lần.\nĐiều nào sau đây mô tả đúng loại tấn công này?",
+          "options": [
+            "Tấn công tràn số nguyên (Integer overflow)",
+            "Tấn công Smurf",
+            "Tấn công phát lại (Replay attack)",
+            "Tấn công tràn bộ đệm (Buffer overflow)",
+            "Tấn công cross-site scripting (XSS)"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Giao dịch đã gửi bị phát lại và hệ thống xử lý lần nữa. Số tiền tăng thêm vì hệ thống coi bản sao của yêu cầu đã xử lý là một giao dịch mới. Dấu hiệu là cùng một thông điệp tạo hiệu lực hai lần, dù nội dung và số tiền không đổi."
+        },
+        {
+          "id": "attt-13",
+          "prompt": "Một quản trị viên bảo mật được giao nhiệm vụ thực hiện đánh giá nhằm xác lập tình trạng bảo mật cơ sở của hạ tầng IT doanh nghiệp. Đánh giá phải báo cáo các lỗ hổng và điểm yếu thực sự trong hạ tầng. Do chi phí thuê chuyên gia bên ngoài cao, việc kiểm thử phải được thực hiện bằng nguồn lực nội bộ hoặc tài nguyên giá rẻ. Không được có khả năng làm hỏng bất kỳ thành phần nào trong quá trình kiểm thử.\nQuản trị viên được giao thực hiện loại đánh giá nào?",
+          "options": [
+            "Chuyển giao rủi ro (Risk transference)",
+            "Kiểm thử xâm nhập (Penetration test)",
+            "Đánh giá mối đe dọa (Threat assessment)",
+            "Đánh giá lỗ hổng (Vulnerability assessment)"
+          ],
+          "correctOptionIndex": 3,
+          "explanation": "Đánh giá lỗ hổng nhằm nhận diện điểm yếu mà không cần chứng minh bằng khai thác. Yêu cầu của báo cáo là liệt kê các điểm yếu đang tồn tại, chẳng hạn bản vá còn thiếu. Kết quả đánh giá cần được kiểm tra lại vì một cảnh báo từ công cụ chưa tự nó chứng minh hệ thống đã bị xâm nhập."
+        },
+        {
+          "id": "attt-14",
+          "prompt": "Một quản lý chương trình bảo mật muốn kiểm thử chủ động tình trạng bảo mật của một hệ thống. Hệ thống chưa đưa vào sản xuất và không có yêu cầu về thời gian hoạt động hay người dùng thực tế.\nPhương pháp nào sau đây sẽ tạo ra báo cáo cho thấy các lỗ hổng đã thực sự bị khai thác?",
+          "options": [
+            "Đánh giá ngang hàng (Peer review)",
+            "Kiểm thử thành phần (Component testing)",
+            "Kiểm thử xâm nhập (Penetration testing)",
+            "Kiểm thử lỗ hổng (Vulnerability testing)"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Kiểm thử xâm nhập có thể cung cấp bằng chứng về tác động thực tế trong phạm vi được phép. Chi tiết phân biệt hai loại báo cáo là bằng chứng: phát hiện một cấu hình yếu chỉ nêu nguy cơ, còn xác nhận quyền truy cập ngoài dự kiến cho thấy tác động đã xảy ra trong lần kiểm thử."
+        },
+        {
+          "id": "attt-15",
+          "prompt": "Trong một cuộc kiểm toán gần đây, người ta phát hiện rằng nhiều dịch vụ và máy tính để bàn bị thiếu các bản vá bảo mật.\nĐiều nào sau đây MÔ TẢ TỐT NHẤT loại đánh giá đã được thực hiện để phát hiện vấn đề này?",
+          "options": [
+            "Lập bản đồ mạng (Network mapping)",
+            "Quét lỗ hổng (Vulnerability scan)",
+            "Quét cổng (Port scan)",
+            "Phân tích giao thức (Protocol analysis)"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Quét lỗ hổng có thể đối chiếu phiên bản và bản vá còn thiếu. Quét cổng cho biết dịch vụ nào đang lắng nghe. Muốn kết luận máy thiếu bản vá nào, cần thêm thông tin như phiên bản phần mềm hoặc danh sách bản cập nhật đã cài."
+        },
+        {
+          "id": "attt-16",
+          "prompt": "Điều nào sau đây mô tả đúng nhất quy trình trong đó các ký tự dấu chấm phẩy, dấu gạch ngang, dấu nháy và dấu phẩy bị loại bỏ khỏi một chuỗi?",
+          "options": [
+            "Xử lý lỗi để bảo vệ chống lại việc khai thác chương trình",
+            "Xử lý ngoại lệ để bảo vệ chống lại tấn công XSRF",
+            "Kiểm tra đầu vào để bảo vệ chống lại SQL injection",
+            "Đệm dữ liệu (Padding) để bảo vệ chống lại tràn bộ đệm chuỗi"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Trong các lựa chọn, lọc ký tự thuộc nhóm kiểm tra đầu vào. Khi phòng SQL injection, cần ưu tiên truy vấn tham số hóa; chỉ xóa ký tự là chưa đủ. Xóa dấu nháy còn có thể làm hỏng dữ liệu hợp lệ, chẳng hạn tên riêng. Truy vấn tham số hóa giữ cấu trúc câu SQL tách biệt với giá trị người dùng nhập."
+        },
+        {
+          "id": "attt-17",
+          "prompt": "Một nhà phân tích bảo mật truy cập các trang web của công ty và nhập dữ liệu ngẫu nhiên vào các biểu mẫu. Phản hồi nhận được bao gồm loại cơ sở dữ liệu đang sử dụng và các lệnh SQL mà cơ sở dữ liệu chấp nhận.\nNhà phân tích nên sử dụng biện pháp nào để ngăn chặn lỗ hổng này?",
+          "options": [
+            "Fuzzing ứng dụng (Application fuzzing)",
+            "Xử lý lỗi (Error handling)",
+            "Kiểm tra đầu vào (Input validation)",
+            "Hủy tham chiếu con trỏ (Pointer dereference)"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Trả thông báo lỗi chung cho người dùng và ghi chi tiết vào nhật ký nội bộ giúp tránh lộ cấu trúc hệ thống. Manh mối là thông tin bị lộ trong phản hồi của ứng dụng. Kiểm tra đầu vào có thể chặn một số yêu cầu sai, nhưng các lỗi khác vẫn có thể tiết lộ chi tiết nếu ứng dụng tiếp tục gửi nguyên thông báo lỗi cho người dùng."
+        },
+        {
+          "id": "attt-18",
+          "prompt": "Một ứng dụng gần đây bị xâm phạm sau khi nhận dữ liệu không hợp lệ qua biểu mẫu web.\nĐiều nào sau đây CÓ KHẢ NĂNG CAO NHẤT đã ngăn chặn được điều này?",
+          "options": [
+            "Kiểm tra đầu vào (Input validation)",
+            "Máy chủ proxy (Proxy server)",
+            "Kiểm thử tải (Stress testing)",
+            "Mã hóa (Encoding)"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Kiểm tra kiểu, miền giá trị và định dạng ở phía máy chủ giúp loại dữ liệu không hợp lệ. Ví dụ, trường số lượng yêu cầu số nguyên dương phải từ chối chữ hoặc số âm. Mã hóa dữ liệu khi truyền vẫn có thể chuyển nguyên một giá trị sai tới ứng dụng."
+        },
+        {
+          "id": "attt-19",
+          "prompt": "Một tổ chức thuê chuyên gia kiểm thử xâm nhập để kiểm tra bảo mật mười máy chủ web. Chuyên gia có thể giành được quyền truy cập root/quản trị viên trên nhiều máy chủ bằng cách khai thác các lỗ hổng liên quan đến việc triển khai SMTP, POP, DNS, FTP, Telnet và IMAP.\nChuyên gia nên đưa ra khuyến nghị nào để bảo vệ máy chủ web tốt hơn trong tương lai?",
+          "options": [
+            "Sử dụng honeypot",
+            "Vô hiệu hóa các dịch vụ không cần thiết",
+            "Triển khai bảo mật tầng truyền tải (TLS)",
+            "Tăng cường ghi nhật ký sự kiện ứng dụng"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Gỡ hoặc tắt dịch vụ không phục vụ chức năng web giúp giảm bề mặt tấn công. Các máy có nhiệm vụ phục vụ web, nhưng điểm yếu lại nằm ở nhiều dịch vụ khác. Tắt dịch vụ không cần dùng sẽ loại bỏ điểm truy cập đó; bật TLS chỉ bảo vệ đường truyền của dịch vụ còn hoạt động."
+        },
+        {
+          "id": "attt-20",
+          "prompt": "Tràn bộ đệm (Buffer overflow) có thể dẫn đến:",
+          "options": [
+            "Mất dữ liệu do thực thi lệnh trái phép",
+            "Leo thang đặc quyền do ghi đè TPM",
+            "Giảm độ mạnh của khóa do thao túng salt",
+            "Sử dụng lặp lại các khóa một lần (one-time keys)"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Ghi vượt giới hạn bộ đệm có thể làm hỏng dữ liệu và trong một số trường hợp dẫn đến thực thi mã trái phép. Bộ đệm là vùng nhớ được cấp để chứa dữ liệu. Khi chương trình ghi quá ranh giới, dữ liệu ở vùng nhớ kế bên có thể bị sửa; mức độ ảnh hưởng tùy chương trình và các cơ chế bảo vệ."
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "id": "tu-luan-rsa",
+      "title": "Tự luận RSA · 2 dạng bài ôn cuối kỳ",
+      "theory": [],
+      "questions": [],
+      "openQuestions": [
+        {
+          "id": "attt-rsa-1",
+          "prompt": "Bài 1 — Dạng tương tự bài RSA Algorithm Exercise\n\nCho: p = 107, q = 199, e = 13\n\nYêu cầu:\n1. Tính n = p × q\n2. Tính φ(n) = (p − 1)(q − 1)\n3. Xác định Public Key (e·n)\n4. Tìm Private Key d sao cho: d × e ≡ 1 (mod φ(n))",
+          "answer": "n = 107 × 199 = 21293.\nφ(n) = 106 × 198 = 20988.\nTheo thứ tự (e, n) trong đề, khóa công khai là (13, 21293).\nd = 3229 vì 13 × 3229 = 41977 = 2 × 20988 + 1.",
+          "explanation": "1. Tính n\nn = 107 × 199 = 21293.\n\n2. Tính φ(n)\nVì p và q là hai số nguyên tố khác nhau, φ(n) = (107 − 1)(199 − 1) = 106 × 198 = 20988.\n\n3. Xác định Public Key\nKhóa công khai gồm hai thành phần. Viết theo thứ tự của đề, (e, n) = (13, 21293).\n\n4. Tìm d\nĐiều kiện đồng dư nghĩa là 13d chia cho 20988 dư 1. Do đó 13d = 1 + k × 20988 với k nguyên. Ta chọn k sao cho vế phải chia hết cho 13.\n• k = 1: 20989 = 13 × 1614 + 7, còn dư 7.\n• k = 2: 41977 = 13 × 3229, chia hết.\nVậy d = 3229. Kiểm tra: 13 × 3229 = 2 × 20988 + 1."
+        },
+        {
+          "id": "attt-rsa-2",
+          "prompt": "Bài 2 — Dạng tương tự bài Given/Verify\n\nCho: p = 113, q = 191, e = 65537\n\nYêu cầu:\n1. Tính φ(n)\n2. Kiểm tra rằng: gcd(e, φ(n)) = 1 (Điều kiện hợp lệ)",
+          "answer": "φ(n) = (p − 1)(q − 1) = 112 × 190 = 21280 = 2⁵ × 5 × 7 × 19.\n65537 là số nguyên tố và lớn hơn 21280, nên gcd(65537, 21280) = 1. Kết luận này xác nhận điều kiện nguyên tố cùng nhau mà đề yêu cầu.",
+          "explanation": "Bước 1 · Tính φ(n)\nVì n = p × q với p, q là hai số nguyên tố khác nhau, ta dùng công thức φ(n) = (p − 1)(q − 1).\nThay số: φ(n) = (113 − 1)(191 − 1) = 112 × 190 = 21280.\n\nBước 2 · Dùng thuật toán Euclid\nChia số lớn cho số nhỏ. Ở dòng kế tiếp, lấy số chia cũ chia cho số dư vừa tìm. Cách này giữ nguyên ước chung lớn nhất vì gcd(a, b) = gcd(b, a mod b).\n65537 = 3 × 21280 + 1697\n21280 = 12 × 1697 + 916\n1697 = 1 × 916 + 781\n916 = 1 × 781 + 135\n781 = 5 × 135 + 106\n135 = 1 × 106 + 29\n106 = 3 × 29 + 19\n29 = 1 × 19 + 10\n19 = 1 × 10 + 9\n10 = 1 × 9 + 1\n9 = 9 × 1 + 0\n\nBước 3 · Đọc kết quả\nKhi phép chia có dư 0 thì dừng. Số dư khác 0 cuối cùng là 1, nên gcd(65537, 21280) = 1. Vậy e thỏa điều kiện nguyên tố cùng nhau với φ(n)."
+        }
+      ]
+    }
+  ]
+}

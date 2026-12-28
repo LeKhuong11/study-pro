@@ -1,6 +1,7 @@
 ﻿import quiz from './python/quiz_python.json'
 import theory from './python/python-theory.json'
 import ai from './ai/course-ai.json'
+import security from './security/course-security.json'
 import type { Subject } from '../types'
 
 const theoryDifficulties: Record<number, string> = theory.difficulties
@@ -50,6 +51,38 @@ export const subjects: Subject[] = [
     name: 'An toàn thông tin',
     shortDesc: 'Ôn kiến thức nền tảng về bảo mật dữ liệu và hệ thống.',
     badge: 'Bảo mật',
+    topics: security.topics,
+  },
+  {
+    id: 'cong-nghe-phan-mem',
+    icon: 'cong-nghe-phan-mem.svg',
+    name: 'Công nghệ phần mềm',
+    shortDesc: 'Ôn quy trình phát triển, thiết kế và kiểm thử phần mềm.',
+    badge: 'Phần mềm',
+    topics: [],
+  },
+  {
+    id: 'he-thong-nhung',
+    icon: 'he-thong-nhung.svg',
+    name: 'Hệ thống nhúng',
+    shortDesc: 'Ôn vi điều khiển và cách phần mềm tương tác với phần cứng.',
+    badge: 'Kỹ thuật',
+    topics: [],
+  },
+  {
+    id: 'giao-duc-quoc-phong',
+    icon: 'giao-duc-quoc-phong.svg',
+    name: 'Giáo dục quốc phòng',
+    shortDesc: 'Ôn kiến thức cơ bản về quốc phòng và an ninh.',
+    badge: 'Đại cương',
+    topics: [],
+  },
+  {
+    id: 'toan-2',
+    icon: 'toan-2.svg',
+    name: 'Toán 2',
+    shortDesc: 'Ôn khái niệm, công thức và các dạng bài tập của học phần Toán 2.',
+    badge: 'Toán học',
     topics: [],
   },
 ]

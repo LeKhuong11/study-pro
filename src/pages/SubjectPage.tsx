@@ -1,71 +1,11 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { ChevronLeft, CircleAlert, CircleCheck, ChevronRight, ListChecks, Shuffle, Timer } from 'lucide-react'
-import type { HistoryEntry, Mode, Subject, Topic } from '../types'
+import { ChevronLeft, CircleAlert, CircleCheck, ListChecks } from 'lucide-react'
+import type { Subject, Topic } from '../types'
 import { TheoryContent } from '../components/TheoryContent'
 import { maxQuestionsPerAttempt } from '../utils/shuffle'
-
-function SubjectIcon({ icon }: { icon?: string }) {
-  if (!icon) return null
-
-  return (
-    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-slate-100 dark:bg-slate-200">
-      <img src={import.meta.env.BASE_URL + icon} alt="" width={28} height={28} className="size-7 object-contain" />
-    </span>
-  )
-}
-
-export function HomePage({ subjects, history, wrongCounts, onSubject }: {
-  subjects: Subject[]
-  history: HistoryEntry[]
-  wrongCounts: Record<string, number>
-  onSubject: (subject: Subject) => void
-}) {
-  return (
-    <section className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Ôn tập</h1>
-        <p className="muted mt-1">Ôn lý thuyết và luyện trắc nghiệm theo từng chủ đề.</p>
-      </div>
-      <div className="grid gap-4 md:grid-cols-2">
-        {subjects.map(subject => {
-          const hasTopics = subject.topics.length > 0
-          const latest = history.find(entry => entry.subjectId === subject.id)
-          const total = subject.topics.reduce((sum, topic) =>
-            sum + topic.questions.length + topic.openQuestions.length + (topic.ungradedQuestions?.length ?? 0), 0)
-          const wrong = wrongCounts[subject.id] ?? 0
-          return (
-            <button key={subject.id} disabled={!hasTopics} onClick={() => onSubject(subject)}
-              className="panel flex h-full w-full flex-col text-left transition-shadow enabled:hover:border-blue-400 enabled:hover:shadow-md disabled:cursor-default disabled:opacity-60">
-              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-                <span className="badge">{subject.badge}</span>
-                {hasTopics && <span className={latest ? 'badge' : 'muted'}>{latest ? `Gần nhất: ${latest.score}/${latest.total}` : 'Chưa làm bài'}</span>}
-              </div>
-              <span className="mb-4 flex items-center gap-3">
-                <SubjectIcon icon={subject.icon} />
-                <span>
-                  <span className="block text-lg font-bold">{subject.name}</span>
-                  <span className="muted mt-1 block">{subject.shortDesc}</span>
-                </span>
-              </span>
-              <span className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3.5 text-xs font-semibold dark:border-slate-800">
-                <span className="text-slate-600 dark:text-slate-400">
-                  {hasTopics ? `${subject.topics.length} chủ đề · ${total} câu hỏi` : 'Chưa có đề'}
-                  {wrong > 0 && <span className="text-amber-800 dark:text-amber-400"> · {wrong} câu cần ôn lại</span>}
-                </span>
-                {hasTopics ? (
-                  <span className="inline-flex items-center gap-1 text-blue-700 dark:text-blue-400">
-                    Vào ôn <ChevronRight size={16} />
-                  </span>
-                ) : <span className="text-slate-500">Sắp mở</span>}
-              </span>
-            </button>
-          )
-        })}
-      </div>
-    </section>
-  )
-}
+import { SubjectIcon } from '../components/SubjectIcon'
+import { QuestionCountPicker } from '../components/QuestionCountPicker'
 
 function topicSummary(topic: Topic) {
   return topic.openQuestions.length > 0 && !topic.questions.length && !topic.ungradedQuestions?.length
@@ -79,9 +19,11 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onQ
   allQuestionCount: number
   onBack: () => void
   onQuiz: (topic: Topic) => void
-  onQuizAll: () => void
+  onQuizAll: (count: number) => void
   onReview: () => void
 }) {
+  const maxCount = Math.min(allQuestionCount, maxQuestionsPerAttempt)
+  const [count, setCount] = useState(maxCount)
   const [searchParams, setSearchParams] = useSearchParams()
   const selected = subject.topics.find(topic => topic.id === searchParams.get('topic')) ?? subject.topics[0]
   return (
@@ -111,10 +53,11 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onQ
           <div>
             <h2 className="flex items-center gap-2 font-bold"><ListChecks size={20} className="shrink-0 text-blue-500" /> Trắc nghiệm tất cả chủ đề</h2>
             <p className="muted mt-1">
-              {Math.min(allQuestionCount, maxQuestionsPerAttempt)} câu ngẫu nhiên từ {allQuestionCount} câu · Không giới hạn thời gian
+              {count} câu ngẫu nhiên từ {allQuestionCount} câu · Không giới hạn thời gian
             </p>
+            <QuestionCountPicker max={maxCount} value={count} onChange={setCount} />
           </div>
-          <button className="primary shrink-0" onClick={onQuizAll}>Bắt đầu ôn tổng hợp</button>
+          <button className="primary shrink-0 motion-safe:transition-[background-color,scale] motion-safe:duration-150 motion-safe:ease-out motion-safe:active:scale-[0.98]" onClick={() => onQuizAll(count)}>Bắt đầu ôn tổng hợp</button>
         </article>
       )}
       {selected && (
@@ -181,44 +124,6 @@ export function SubjectPage({ subject, wrongCount, allQuestionCount, onBack, onQ
           </article>
         </div>
       )}
-    </section>
-  )
-}
-
-export const secondsPerQuestion = 60
-
-export function QuizSetupPage({ title, count, onBack, onStart }: {
-  title: string
-  count: number
-  onBack: () => void
-  onStart: (mode: Mode, randomize: boolean) => void
-}) {
-  const [randomize, setRandomize] = useState(true)
-  return (
-    <section className="space-y-5">
-      <button className="back" onClick={onBack}><ChevronLeft size={17} /> Chủ đề</button>
-      <div>
-        <h1 className="text-2xl font-extrabold">{title}</h1>
-        <p className="muted mt-1">{count} câu trắc nghiệm · Chọn chế độ làm bài</p>
-      </div>
-      <label className="panel flex cursor-pointer items-center gap-3">
-        <Shuffle size={20} className="shrink-0 text-blue-500" />
-        <span className="flex-1 font-semibold">Trộn câu hỏi &amp; đáp án</span>
-        <input type="checkbox" role="switch" className="size-5 accent-blue-600"
-          checked={randomize} onChange={event => setRandomize(event.target.checked)} />
-      </label>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <button className="panel space-y-2 text-left hover:border-emerald-500" onClick={() => onStart('Ôn luyện', randomize)}>
-          <CircleCheck className="text-emerald-600" />
-          <span className="block text-lg font-bold">Chế độ Ôn luyện</span>
-          <span className="muted block">Xem đáp án và giải thích ngay. Không giới hạn thời gian.</span>
-        </button>
-        <button className="panel space-y-2 text-left hover:border-blue-500" onClick={() => onStart('Thi thử', randomize)}>
-          <Timer className="text-blue-600 dark:text-blue-400" />
-          <span className="block text-lg font-bold">Chế độ Thi thử</span>
-          <span className="muted block">{count * secondsPerQuestion / 60} phút. Xem đáp án sau khi nộp bài.</span>
-        </button>
-      </div>
     </section>
   )
 }

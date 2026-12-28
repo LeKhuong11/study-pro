@@ -11,8 +11,8 @@ function shuffle<T>(items: T[]): T[] {
 
 export const maxQuestionsPerAttempt = 50
 
-function sampleQuestions(questions: Question[]) {
-  if (questions.length <= maxQuestionsPerAttempt) return questions
+function sampleQuestions(questions: Question[], limit: number) {
+  if (questions.length <= limit) return questions
 
   const groups = new Map<Question['difficulty'], Question[]>()
   for (const question of questions) {
@@ -25,15 +25,15 @@ function sampleQuestions(questions: Question[]) {
   let selected = 0
   return Array.from(groups.values()).flatMap(group => {
     covered += group.length
-    const target = Math.round(covered * maxQuestionsPerAttempt / questions.length)
+    const target = Math.round(covered * limit / questions.length)
     const sample = shuffle(group).slice(0, target - selected)
     selected = target
     return sample
   })
 }
 
-export function prepareQuestions(questions: Question[], randomize: boolean) {
-  const sampled = sampleQuestions(questions)
+export function prepareQuestions(questions: Question[], randomize: boolean, limit = maxQuestionsPerAttempt) {
+  const sampled = sampleQuestions(questions, Math.min(limit, maxQuestionsPerAttempt))
   const selected = new Set(sampled)
   const ordered = randomize ? shuffle(sampled) : questions.filter(question => selected.has(question))
 
