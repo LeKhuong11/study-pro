@@ -1,5 +1,6 @@
 import type { Mode, Question } from '../types'
 import { maxQuestionsPerAttempt, prepareQuestions, type QuizQuestion } from './shuffle'
+import { sampleQuestionsByTopic } from './sample-questions-by-topic'
 
 export type Answers = Record<string, string | undefined>
 
@@ -8,6 +9,7 @@ export const secondsPerQuestion = 60
 export interface QuizSource {
   title: string
   questions: Question[]
+  topics?: { questions: Question[] }[]
 }
 
 export interface Session {
@@ -28,7 +30,9 @@ export interface AttemptState {
 }
 
 export function createSession(source: QuizSource, mode: Mode, randomize: boolean, limit = maxQuestionsPerAttempt): Session {
-  const questions = prepareQuestions(source.questions, randomize, limit)
+  const count = Math.min(limit, maxQuestionsPerAttempt)
+  const pool = source.topics ? sampleQuestionsByTopic(source.topics, count) : source.questions
+  const questions = prepareQuestions(pool, randomize, count)
   return {
     id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
     source,

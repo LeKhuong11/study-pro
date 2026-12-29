@@ -12,7 +12,10 @@
     "fn": "Hàm",
     "cls": "Class",
     "mod": "Module",
-    "exc": "Lỗi & ngoại lệ"
+    "exc": "Lỗi & ngoại lệ",
+    "numpy": "NumPy",
+    "matplotlib": "Matplotlib",
+    "pandas": "Pandas"
   },
   "difficulties": {
     "1": "Dễ",
@@ -20,6 +23,234 @@
     "3": "Khó"
   },
   "theory": [
+    {
+      "id": "python-th-numpy-01",
+      "topicId": "numpy",
+      "difficulty": 1,
+      "heading": "Mảng ndarray và cách tạo mảng",
+      "content": "Mảng NumPy có kiểu phần tử chung, truy cập theo chỉ số từ 0. Tạo bằng array, zeros, ones, arange hoặc linspace.",
+      "code": "import numpy as np\nprint(np.arange(1, 6, 2))\nprint(np.linspace(0, 1, 3))",
+      "output": "[1 3 5]\n[0.  0.5 1. ]",
+      "commonMistakes": [
+        "arange không lấy mốc dừng. linspace mặc định lấy cả hai đầu."
+      ]
+    },
+    {
+      "id": "python-th-numpy-02",
+      "topicId": "numpy",
+      "difficulty": 1,
+      "heading": "Số chiều, shape, size và dtype",
+      "content": "ndim đếm số chiều, shape cho kích thước từng chiều, size đếm tổng số phần tử, dtype cho kiểu dữ liệu. Dùng astype để chuyển kiểu.",
+      "code": "import numpy as np\na = np.array([[1, 2, 3], [4, 5, 6]], dtype='float64')\nprint(a.ndim, a.shape, a.size, a.dtype)",
+      "output": "2 (2, 3) 6 float64",
+      "commonMistakes": [
+        "Shape của mảng một chiều có 5 phần tử là (5,), dạng tuple một phần tử."
+      ]
+    },
+    {
+      "id": "python-th-numpy-03",
+      "topicId": "numpy",
+      "difficulty": 2,
+      "heading": "Chỉ số, lát cắt và lọc theo điều kiện",
+      "content": "Dùng a[hàng, cột] với mảng hai chiều. Lát cắt bỏ mốc dừng. Mặt nạ Boolean chọn phần tử thỏa điều kiện.",
+      "code": "import numpy as np\na = np.array([[1, 2, 3], [4, 5, 6]])\nprint(a[1, 2])\nprint(a[a > 3])",
+      "output": "6\n[4 5 6]",
+      "commonMistakes": [
+        "Kết hợp hai mặt nạ bằng (a > 2) & (a < 5), đặt ngoặc cho từng điều kiện."
+      ]
+    },
+    {
+      "id": "python-th-numpy-04",
+      "topicId": "numpy",
+      "difficulty": 2,
+      "heading": "Phép toán theo phần tử và broadcasting",
+      "content": "Các phép +, -, *, / áp dụng theo từng phần tử. Broadcasting cho phép ghép các chiều từ phải sang trái khi kích thước bằng nhau hoặc một bên bằng 1. Dùng @ để nhân ma trận.",
+      "code": "import numpy as np\na = np.array([[1, 2], [3, 4]])\nprint(a + np.array([10, 20]))",
+      "output": "[[11 22]\n [13 24]]",
+      "commonMistakes": [
+        "Phép * giữa hai mảng thực hiện nhân từng phần tử."
+      ]
+    },
+    {
+      "id": "python-th-numpy-05",
+      "topicId": "numpy",
+      "difficulty": 2,
+      "heading": "Tổng hợp theo trục",
+      "content": "sum, mean, min, max và std có thể tính trên cả mảng hoặc theo axis. Với mảng hai chiều, axis=0 gộp các hàng và cho kết quả theo cột, axis=1 gộp các cột và cho kết quả theo hàng. cumsum tính tổng tích lũy.",
+      "code": "import numpy as np\na = np.array([[1, 2], [3, 4]])\nprint(a.sum(axis=0))\nprint(a.sum(axis=1))",
+      "output": "[4 6]\n[3 7]",
+      "commonMistakes": [
+        "cumsum() không truyền axis sẽ tính trên mảng đã được trải phẳng."
+      ]
+    },
+    {
+      "id": "python-th-numpy-06",
+      "topicId": "numpy",
+      "difficulty": 2,
+      "heading": "Đổi hình dạng, ghép mảng và sao chép",
+      "content": "reshape đổi shape với cùng số phần tử. T chuyển vị mảng hai chiều. concatenate ghép theo một trục có sẵn. Lát cắt cơ bản thường chia sẻ dữ liệu với mảng gốc, dùng copy() khi cần bản độc lập.",
+      "code": "import numpy as np\na = np.arange(6).reshape(2, 3)\nb = a[:, 0].copy()\nb[0] = 99\nprint(a[0, 0], a.T.shape)",
+      "output": "0 (3, 2)",
+      "commonMistakes": [
+        "Các chiều ngoài trục ghép phải có kích thước bằng nhau khi dùng concatenate."
+      ]
+    },
+    {
+      "id": "python-th-matplotlib-01",
+      "topicId": "matplotlib",
+      "difficulty": 1,
+      "heading": "Figure, Axes và biểu đồ đường",
+      "content": "Figure là toàn bộ hình, Axes là vùng vẽ. plt.subplots() tạo cả hai. ax.plot(x, y) nối các điểm theo thứ tự dữ liệu. plt.show() hiển thị hình.",
+      "code": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([1, 2, 3], [2, 5, 3])\nplt.show()",
+      "output": "Đường đi qua (1, 2), (2, 5) và (3, 3).",
+      "commonMistakes": [
+        "Hai dãy x và y cần có số phần tử tương ứng."
+      ]
+    },
+    {
+      "id": "python-th-matplotlib-02",
+      "topicId": "matplotlib",
+      "difficulty": 1,
+      "heading": "Chọn loại biểu đồ",
+      "content": "plot phù hợp với xu hướng, bar so sánh các nhóm, scatter biểu diễn từng cặp điểm, hist chia dữ liệu số thành các khoảng để đếm tần suất.",
+      "code": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.bar(['A', 'B', 'C'], [2, 5, 3])\nplt.show()",
+      "output": "Ba cột A, B, C có chiều cao tương ứng 2, 5, 3.",
+      "commonMistakes": [
+        "Trong histogram, bins xác định các khoảng gom dữ liệu."
+      ]
+    },
+    {
+      "id": "python-th-matplotlib-03",
+      "topicId": "matplotlib",
+      "difficulty": 2,
+      "heading": "Màu, nét, marker và style",
+      "content": "Có thể chỉnh màu, kiểu nét và ký hiệu điểm bằng color, linestyle và marker. plt.style.use('classic') áp dụng bộ kiểu cho các hình vẽ sau đó.",
+      "code": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([0, 1, 2], [3, 1, 2], 'r--s')\nplt.show()",
+      "output": "Nét đứt đỏ nối ba điểm có ký hiệu hình vuông.",
+      "commonMistakes": [
+        "Dấu s là marker hình vuông, -- là nét đứt."
+      ]
+    },
+    {
+      "id": "python-th-matplotlib-04",
+      "topicId": "matplotlib",
+      "difficulty": 2,
+      "heading": "Tiêu đề, nhãn trục, chú giải và chú thích",
+      "content": "Dùng set_title, set_xlabel và set_ylabel để đặt tên. Dùng label cùng legend() để hiện chú giải cho chuỗi dữ liệu. annotate() giúp chú thích một điểm, grid() bật lưới.",
+      "code": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([1, 2], [4, 7], label='Điểm')\nax.set_xlabel('Lần đo')\nax.legend()\nax.annotate('Cao nhất', xy=(2, 7))\nplt.show()",
+      "output": "Hình có nhãn trục X, chú giải Điểm và chú thích tại (2, 7).",
+      "commonMistakes": [
+        "Nên gán label cho dữ liệu trước khi gọi legend()."
+      ]
+    },
+    {
+      "id": "python-th-matplotlib-05",
+      "topicId": "matplotlib",
+      "difficulty": 2,
+      "heading": "Nhiều vùng vẽ và lưu hình",
+      "content": "plt.subplots(hàng, cột) tạo lưới các vùng vẽ. Với lưới 2×3, axs[1, 2] là vùng cuối của hàng dưới. Dùng fig.savefig để lưu hình.",
+      "code": "import matplotlib.pyplot as plt\nfig, axs = plt.subplots(2, 3, layout='constrained')\naxs[1, 2].plot([1, 2], [3, 4])\nfig.savefig('chart.png', dpi=150)",
+      "output": "Biểu đồ nằm ở ô hàng 2, cột 3 trong chart.png.",
+      "commonMistakes": [
+        "Với cấu hình mặc định, lưới chỉ có một hàng hoặc một cột trả về mảng Axes một chiều nếu có nhiều ô."
+      ]
+    },
+    {
+      "id": "python-th-matplotlib-06",
+      "topicId": "matplotlib",
+      "difficulty": 2,
+      "heading": "Biểu đồ 3D và lưới tam giác",
+      "content": "Tạo trục 3D với projection='3d', sau đó dùng plot hay scatter với ba dãy tọa độ. Dùng triplot để vẽ các cạnh trong lưới tam giác hai chiều.",
+      "code": "import matplotlib.pyplot as plt\nfig = plt.figure()\nax = fig.add_subplot(111, projection='3d')\nax.scatter([1, 2], [3, 4], [5, 6])\nplt.show()",
+      "output": "Hai điểm 3D tại (1, 3, 5) và (2, 4, 6).",
+      "commonMistakes": [
+        "Truyền projection khi tạo Axes."
+      ]
+    },
+    {
+      "id": "python-th-pandas-01",
+      "topicId": "pandas",
+      "difficulty": 1,
+      "heading": "Series, DataFrame và đọc tệp CSV",
+      "content": "Series là dãy một chiều có nhãn. DataFrame là bảng hai chiều có nhãn hàng và cột, mỗi cột có thể mang một kiểu riêng. Dùng pd.read_csv để đọc CSV, to_csv(index=False) để lưu mà không thêm cột chỉ mục.",
+      "code": "import pandas as pd\ndf = pd.DataFrame({'ten': ['An', 'Bình'], 'diem': [8, 9]})\nprint(df.shape, df['diem'].tolist())",
+      "output": "(2, 2) [8, 9]",
+      "commonMistakes": [
+        "df['diem'] trả về Series, df[['diem']] trả về DataFrame."
+      ]
+    },
+    {
+      "id": "python-th-pandas-02",
+      "topicId": "pandas",
+      "difficulty": 1,
+      "heading": "Khám phá dữ liệu và kiểm tra kiểu",
+      "content": "head() xem các hàng đầu. shape cho số hàng và cột, dtypes cho kiểu từng cột, info() tóm tắt cấu trúc và số giá trị có dữ liệu. describe() mặc định tóm tắt các cột số khi bảng có cột số.",
+      "code": "import pandas as pd\ndf = pd.DataFrame({'diem': [6, 8, 10]})\nprint(df.head(2)['diem'].tolist())\nprint(df['diem'].describe()['mean'])",
+      "output": "[6, 8]\n8.0",
+      "commonMistakes": [
+        "shape và dtypes là thuộc tính, gọi trực tiếp không kèm ()."
+      ]
+    },
+    {
+      "id": "python-th-pandas-03",
+      "topicId": "pandas",
+      "difficulty": 2,
+      "heading": "Chọn hàng, cột và lọc dữ liệu",
+      "content": "loc chọn theo nhãn, iloc chọn theo vị trí từ 0. Với nhãn duy nhất và tồn tại, lát cắt loc lấy cả mốc cuối, iloc bỏ mốc cuối. Lọc bằng df[điều kiện] hoặc df.loc[điều kiện, cột].",
+      "code": "import pandas as pd\ndf = pd.DataFrame({'diem': [6, 8, 9]}, index=['a', 'b', 'c'])\nprint(df.loc['a':'b', 'diem'].tolist())\nprint(df.loc[df['diem'] >= 8, 'diem'].tolist())",
+      "output": "[6, 8]\n[8, 9]",
+      "commonMistakes": [
+        "Dùng & hoặc | cho nhiều điều kiện và đặt ngoặc quanh từng điều kiện."
+      ]
+    },
+    {
+      "id": "python-th-pandas-04",
+      "topicId": "pandas",
+      "difficulty": 2,
+      "heading": "Dữ liệu thiếu và trùng lặp",
+      "content": "isna() nhận diện dữ liệu thiếu, fillna() điền giá trị, dropna() loại hàng thiếu theo mặc định. duplicated() nhận diện hàng trùng và drop_duplicates() loại bỏ chúng.",
+      "code": "import pandas as pd\ns = pd.Series([8.0, None, 8.0])\nprint(s.isna().sum())\nprint(s.fillna(0).drop_duplicates().tolist())",
+      "output": "1\n[8.0, 0.0]",
+      "commonMistakes": [
+        "Chuỗi rỗng trong DataFrame không tự được coi là dữ liệu thiếu bởi isna()."
+      ]
+    },
+    {
+      "id": "python-th-pandas-05",
+      "topicId": "pandas",
+      "difficulty": 2,
+      "heading": "Tạo cột, sắp xếp và cập nhật",
+      "content": "Tạo cột bằng phép gán. Dùng sort_values để sắp theo giá trị, ascending=False để giảm dần. Dùng loc để sửa đồng thời theo điều kiện và cột.",
+      "code": "import pandas as pd\ndf = pd.DataFrame({'diem': [6, 9, 8]})\ndf['bonus'] = df['diem'] + 1\ndf.loc[df['bonus'] > 9, 'bonus'] = 9\nprint(df.sort_values('diem', ascending=False)['bonus'].tolist())",
+      "output": "[9, 9, 7]",
+      "commonMistakes": [
+        "Gán trực tiếp qua df.loc[điều kiện, cột] để tránh gán qua nhiều bước."
+      ]
+    },
+    {
+      "id": "python-th-pandas-06",
+      "topicId": "pandas",
+      "difficulty": 2,
+      "heading": "Gom nhóm và tính thống kê",
+      "content": "groupby chia dữ liệu theo khóa rồi tính sum, mean, count hoặc agg. count đếm giá trị có dữ liệu trong cột, size đếm số hàng trong nhóm.",
+      "code": "import pandas as pd\ndf = pd.DataFrame({'lop': ['A', 'A', 'B'], 'diem': [6, 8, 9]})\nprint(df.groupby('lop')['diem'].mean().to_dict())",
+      "output": "{'A': 7.0, 'B': 9.0}",
+      "commonMistakes": [
+        "Nếu cần giữ khóa nhóm thành cột, dùng groupby(..., as_index=False) khi tổng hợp."
+      ]
+    },
+    {
+      "id": "python-th-pandas-07",
+      "topicId": "pandas",
+      "difficulty": 2,
+      "heading": "Ghép bảng và căn chỉnh theo nhãn",
+      "content": "merge nối bảng theo khóa. inner giữ khóa khớp ở hai bảng, left giữ mọi hàng bên trái. concat ghép hàng theo mặc định. Phép toán giữa các Series căn theo nhãn chỉ mục.",
+      "code": "import pandas as pd\na = pd.DataFrame({'id': [1, 2]})\nb = pd.DataFrame({'id': [2, 3], 'diem': [8, 9]})\nprint(a.merge(b, on='id', how='inner')['id'].tolist())",
+      "output": "[2]",
+      "commonMistakes": [
+        "Nếu khóa lặp ở cả hai bảng, merge có thể tạo nhiều hàng cho cùng một khóa."
+      ]
+    },
     {
       "id": "python-th-cb-01",
       "topicId": "cb",

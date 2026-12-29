@@ -14,7 +14,8 @@
     "mod": "Module",
     "exc": "Lỗi & ngoại lệ",
     "numpy": "NumPy",
-    "matplotlib": "Matplotlib"
+    "matplotlib": "Matplotlib",
+    "pandas": "Pandas"
   },
   "difficulties": {
     "1": "Dễ",
@@ -22,6 +23,224 @@
     "3": "Khó"
   },
   "questions": [
+    {
+      "id": "python-180",
+      "topicId": "pandas",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Đối tượng nào biểu diễn bảng hai chiều có nhãn hàng và cột?",
+      "options": [
+        "Series",
+        "DataFrame",
+        "Index",
+        "tuple"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "DataFrame là bảng hai chiều. Series biểu diễn dữ liệu một chiều có nhãn."
+    },
+    {
+      "id": "python-181",
+      "topicId": "pandas",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Lệnh nào thường dùng để đọc CSV thành DataFrame?",
+      "options": [
+        "pd.load_csv('diem.csv')",
+        "pd.open('diem.csv')",
+        "pd.read_csv('diem.csv')",
+        "pd.to_csv('diem.csv')"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "pd.read_csv() đọc CSV. to_csv() dùng để xuất bảng."
+    },
+    {
+      "id": "python-182",
+      "topicId": "pandas",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Với DataFrame có cột diem, df[['diem']] trả về đối tượng nào?",
+      "options": [
+        "DataFrame một cột",
+        "Series",
+        "Một số",
+        "list"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Một danh sách tên cột bên trong dấu [] chọn một DataFrame."
+    },
+    {
+      "id": "python-183",
+      "topicId": "pandas",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Muốn lấy hàng theo vị trí đầu tiên, kể cả khi nhãn hàng đầu là 'An', nên dùng lệnh nào?",
+      "options": [
+        "df.loc[0]",
+        "df['An']",
+        "df.iloc[1]",
+        "df.iloc[0]"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "iloc dùng vị trí bắt đầu từ 0."
+    },
+    {
+      "id": "python-184",
+      "topicId": "pandas",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Phương thức nào đánh dấu các ô bị thiếu bằng True?",
+      "options": [
+        "fillna()",
+        "isna()",
+        "dropna()",
+        "count()"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "isna() tạo mặt nạ Boolean để nhận diện giá trị thiếu."
+    },
+    {
+      "id": "python-185",
+      "topicId": "pandas",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Phép nối how='left' giữ những hàng nào khi mỗi khóa chỉ xuất hiện một lần trong mỗi bảng?",
+      "options": [
+        "Chỉ hàng khớp",
+        "Mọi hàng của bảng phải",
+        "Mọi hàng của bảng trái",
+        "Chỉ hàng không khớp"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Left join giữ các hàng bên trái. Hàng thiếu đối tác có giá trị thiếu ở các cột lấy từ bên phải."
+    },
+    {
+      "id": "python-186",
+      "topicId": "pandas",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Chọn biểu thức để lọc các hàng có diem từ 7 đến 9, tính cả hai đầu.",
+      "code": "import pandas as pd\ndf = pd.DataFrame({'diem': [6, 7, 9, 10]})\nprint(df.loc[___, 'diem'].tolist())",
+      "options": [
+        "(df['diem'] >= 7) & (df['diem'] <= 9)",
+        "(df['diem'] > 7) & (df['diem'] < 9)",
+        "(df['diem'] >= 7) | (df['diem'] <= 9)",
+        "df['diem'] == 7"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Toán tử & yêu cầu cả hai điều kiện đúng. >= và <= giữ hai đầu."
+    },
+    {
+      "id": "python-187",
+      "topicId": "pandas",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã in ra gì?",
+      "code": "import pandas as pd\ndf = pd.DataFrame({'diem': [6, 8, 9]}, index=['a', 'b', 'c'])\nprint(df.loc['a':'b', 'diem'].tolist())",
+      "options": [
+        "[6]",
+        "[8, 9]",
+        "[6, 8]",
+        "[6, 8, 9]"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "loc cắt theo nhãn và lấy cả hàng có nhãn b."
+    },
+    {
+      "id": "python-188",
+      "topicId": "pandas",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã in ra gì?",
+      "code": "import pandas as pd\ndf = pd.DataFrame({'diem': [6, 8, 9]}, index=['a', 'b', 'c'])\nprint(df.iloc[1:2, 0].tolist())",
+      "options": [
+        "[6, 8]",
+        "[8]",
+        "[8, 9]",
+        "[9]"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "iloc chọn vị trí 1 và dừng trước vị trí 2, cột đầu tiên có vị trí 0."
+    },
+    {
+      "id": "python-189",
+      "topicId": "pandas",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã in ra gì?",
+      "code": "import pandas as pd\ns = pd.Series([3.0, None, 5.0])\nprint(s.fillna(0).sum())",
+      "options": [
+        "3.0",
+        "0.0",
+        "NaN",
+        "8.0"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "fillna(0) thay giá trị thiếu bằng 0 nên tổng bằng 8.0."
+    },
+    {
+      "id": "python-190",
+      "topicId": "pandas",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã in ra gì?",
+      "code": "import pandas as pd\ndf = pd.DataFrame({'lop': ['A', 'B', 'A'], 'diem': [6, 9, 8]})\nprint(df.groupby('lop')['diem'].mean().loc['A'])",
+      "options": [
+        "7.0",
+        "8.0",
+        "14.0",
+        "6.0"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Nhóm A có điểm 6 và 8, trung bình bằng 7.0."
+    },
+    {
+      "id": "python-191",
+      "topicId": "pandas",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã in ra gì?",
+      "code": "import pandas as pd\ndf = pd.DataFrame({'ten': ['An', 'Bình', 'Chi'], 'diem': [7, 9, 8]})\nprint(df.sort_values('diem', ascending=False)['ten'].tolist())",
+      "options": [
+        "['An', 'Chi', 'Bình']",
+        "['Bình', 'An', 'Chi']",
+        "['Bình', 'Chi', 'An']",
+        "['Chi', 'Bình', 'An']"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Sắp giảm dần theo điểm cho thứ tự 9, 8, 7."
+    },
+    {
+      "id": "python-192",
+      "topicId": "pandas",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Đoạn mã in ra gì?",
+      "code": "import pandas as pd\na = pd.DataFrame({'id': [1, 2, 3]})\nb = pd.DataFrame({'id': [2, 3, 4]})\nprint(a.merge(b, on='id', how='inner')['id'].tolist())",
+      "options": [
+        "[1, 2, 3, 4]",
+        "[2, 3]",
+        "[1, 4]",
+        "[1, 2, 3]"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Inner join chỉ giữ khóa xuất hiện ở cả hai bảng."
+    },
+    {
+      "id": "python-193",
+      "topicId": "pandas",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Dòng nào đầu tiên gây lỗi khi chạy?",
+      "code": "[0] import pandas as pd\n[1] df = pd.DataFrame({'diem': [7, 9]})\n[2] print(df.loc[0, 'diem'])\n[3] print(df.iloc[2, 0])\n[4] print(df.shape)",
+      "options": [
+        "Dòng 1",
+        "Dòng 2",
+        "Dòng 4",
+        "Dòng 3"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Bảng có hai hàng với vị trí 0 và 1. iloc[2, 0] gây IndexError."
+    },
     {
       "id": "python-001",
       "topicId": "cb",

@@ -47,7 +47,11 @@ export function SubjectRoute({ page, reviewQuestions, onFinish }: {
       return <SubjectPage key={subject.id} subject={subject} wrongCount={questions.length} allQuestionCount={allQuestions.length}
         onBack={() => navigate('/')}
         onQuiz={item => navigate(topicPath(item.id) + '/setup')}
-        onQuizAll={limit => start({ title: 'Trắc nghiệm tất cả chủ đề', questions: allQuestions }, 'Ôn luyện', true, limit)}
+        onQuizAll={limit => start({
+          title: 'Trắc nghiệm tất cả chủ đề',
+          questions: allQuestions,
+          topics: subject.topics.map(({ questions }) => ({ questions })),
+        }, 'Ôn luyện', true, limit)}
         onReview={() => start({ title: 'Ôn lại các câu hay sai', questions }, 'Ôn luyện', true)} />
     }
     case 'theory':
