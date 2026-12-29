@@ -12,7 +12,9 @@
     "fn": "Hàm",
     "cls": "Class",
     "mod": "Module",
-    "exc": "Lỗi & ngoại lệ"
+    "exc": "Lỗi & ngoại lệ",
+    "numpy": "NumPy",
+    "matplotlib": "Matplotlib"
   },
   "difficulties": {
     "1": "Dễ",
@@ -2539,6 +2541,309 @@
       ],
       "correctOptionIndex": 3,
       "explanation": "Dấu âm áp dụng sau lũy thừa nên số hạng đầu là -4. Lũy thừa kết hợp từ phải sang trái nên số hạng sau là 2 mũ 9 = 512."
+    },
+    {
+      "id": "python-161",
+      "topicId": "matplotlib",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Kiểu biểu đồ nào hợp lệ trong Matplotlib?",
+      "options": [
+        "Tất cả đều sai",
+        "classic",
+        "modern",
+        "trendy",
+        "fancy"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "'classic' là một style hợp lệ có sẵn trong Matplotlib (dùng với plt.style.use('classic')). Các tên còn lại như modern, trendy, fancy không tồn tại."
+    },
+    {
+      "id": "python-162",
+      "topicId": "numpy",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Kích thước mảng 1 chiều (1-D) với 5 phần tử là?",
+      "options": [
+        "(5,0)",
+        "(1, 5)",
+        "(5, 1)",
+        "Tất cả đều sai",
+        "(1, 0)"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Thuộc tính shape của mảng 1-D có 5 phần tử trong NumPy là tuple 1 phần tử: (5,). Không có đáp án nào đúng nên chọn 'Tất cả đều sai'."
+    },
+    {
+      "id": "python-163",
+      "topicId": "matplotlib",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Lệnh nào để tạo một biểu đồ đường ở dạng hình vuông màu đỏ với x = x, y = y?",
+      "options": [
+        "ax.plot(x, y, 'r-', marker = 's')",
+        "Tất cả đều sai",
+        "ax.plot(x, y, 'r', 's')",
+        "ax.plot(x, y, 'R-', marker = 'sqr')",
+        "ax.plot(x, y, 'red', marker = 'square')"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "'r-' là đường liền màu đỏ (r = red, - = solid line) và marker='s' là điểm đánh dấu hình vuông (s = square). Các đáp án khác sai cú pháp hoặc sai tên marker ('sqr', 'square')."
+    },
+    {
+      "id": "python-164",
+      "topicId": "fn",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Điền ... trước tham số khi không biết chính xác số lượng tham số truyền vào?",
+      "code": "def my_function(... kids):\n    print(\"The youngest child is \" + kids[2])",
+      "options": [
+        "*",
+        "**",
+        "&",
+        "Không cần điền"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Trong Python, dấu * trước tên tham số (thường gọi là *args) dùng để gom các đối số vị trí không cố định thành một tuple, nhờ đó bên trong hàm có thể truy cập kids[2]."
+    },
+    {
+      "id": "python-165",
+      "topicId": "matplotlib",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Làm thế nào để tạo biểu đồ 3D trong Matplotlib?",
+      "options": [
+        "scatter_3d()",
+        "create_3d_plot()",
+        "plot() với tham số projection='3d'",
+        "plot_3d()",
+        "Tất cả đều sai"
+      ],
+      "correctOptionIndex": 4,
+      "explanation": "Trong Matplotlib, projection='3d' được truyền khi khởi tạo trục/subplot (ví dụ: fig.add_subplot(111, projection='3d') hoặc plt.axes(projection='3d')), không phải truyền vào hàm plot(). Các tên hàm scatter_3d(), create_3d_plot(), plot_3d() cũng không phải hàm chuẩn để khởi tạo."
+    },
+    {
+      "id": "python-166",
+      "topicId": "dk",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Điền ... để tìm ra số lớn nhất trong 3 số nhập vào:",
+      "code": "def find_max(a, b, c):\n    max = a\n    if (...): max = b\n    if (...): max = c\n    return max",
+      "options": [
+        "max < b, max < c",
+        "Tất cả đều sai",
+        "max < b, max <= c",
+        "max <= b, max <= c",
+        "max <= b, max < c"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Chỉ cần cập nhật giá trị lớn nhất khi gặp số lớn hơn giá trị max hiện tại (max < b và max < c)."
+    },
+    {
+      "id": "python-167",
+      "topicId": "fn",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Kết quả của chương trình sau:",
+      "code": "def my_function(x):\n    return 3 * x\nprint(my_function(3))\nprint(my_function(5))\nprint(my_function(9))",
+      "options": [
+        "9, 5, 27",
+        "Tất cả đều sai",
+        "Lỗi",
+        "9, 15, 27",
+        "3, 5, 9"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Hàm trả về 3 * x lần lượt với x = 3, 5, 9 nên kết quả là 3*3 = 9, 3*5 = 15, 3*9 = 27."
+    },
+    {
+      "id": "python-168",
+      "topicId": "matplotlib",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Mục đích của phương thức legend() trong Matplotlib?",
+      "options": [
+        "Hiển thị nhãn các trục",
+        "Hiển thị chú thích",
+        "Hiển thị lưới (grid)",
+        "Hiển thị tiêu đề biểu đồ"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Phương thức legend() dùng để hiển thị bảng chú thích (legend) mô tả các đường/dữ liệu trên biểu đồ."
+    },
+    {
+      "id": "python-169",
+      "topicId": "numpy",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Lấy tất cả các phần tử trong mảng numpy lớn hơn 10?",
+      "options": [
+        "arr.extract(arr>10)",
+        "arr[arr > 10]",
+        "np.extract(arr, arr>10)",
+        "arr.filter(arr, arr>10)"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Trong NumPy, dùng boolean indexing arr[arr > 10] để lọc ra tất cả các phần tử thỏa điều kiện lớn hơn 10."
+    },
+    {
+      "id": "python-170",
+      "topicId": "matplotlib",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Phương thức triplot() dùng để?",
+      "options": [
+        "Tất cả đều sai",
+        "Đặt màu tam giác",
+        "Vẽ một lưới tam giác",
+        "Tạo về mặt tam giác 3D",
+        "Đặt nhãn tam giác"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Phương thức triplot() trong Matplotlib vẽ một lưới tam giác (các cạnh và đỉnh của phép tam giác hóa Delaunay hoặc lưới không có cấu trúc)."
+    },
+    {
+      "id": "python-171",
+      "topicId": "numpy",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Cách thức truy cập phần tử dòng thứ 2 và cột thứ 3 của mảng 2-D trong numpy?",
+      "options": [
+        "arr[1][2]",
+        "arr[2, 3]",
+        "arr[1, 2]",
+        "Tất cả đều sai",
+        "arr[2][3]"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Chỉ số (index) trong Python/NumPy bắt đầu từ 0 nên dòng thứ 2 có chỉ số 1, cột thứ 3 có chỉ số 2 → arr[1, 2]."
+    },
+    {
+      "id": "python-172",
+      "topicId": "fn",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Nếu muốn biến bên ngoài vẫn có tác dụng bên trong hàm thì cần khai báo lại biến này bên trong hàm với từ khoá nào?",
+      "options": [
+        "def",
+        "Đáp án khác",
+        "global",
+        "Không thể thực hiện"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Từ khóa global được dùng bên trong hàm để tham chiếu và chỉnh sửa biến toàn cục (biến được khai báo bên ngoài hàm)."
+    },
+    {
+      "id": "python-173",
+      "topicId": "numpy",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Kết quả của đoạn lệnh sau là?",
+      "code": "arr = np.array([1,2,3])\nprint(np.cumsum(arr))",
+      "options": [
+        "Tất cả đều sai",
+        "[1 3 6]",
+        "[3 6 9]",
+        "[6]",
+        "[9]"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Hàm np.cumsum() tính tổng cộng dồn (cumulative sum): [1, 1+2, 1+2+3] = [1 3 6]."
+    },
+    {
+      "id": "python-174",
+      "topicId": "numpy",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Cú pháp để cộng các phần tử của hai mảng arr1 và array2",
+      "options": [
+        "sum(arr1, arr2)",
+        "np.append(arr1, arr2)",
+        "Tất cả đều sai",
+        "np.extend(arr1, arr2)",
+        "np.add(arr1, arr2)"
+      ],
+      "correctOptionIndex": 4,
+      "explanation": "Hàm np.add(arr1, arr2) thực hiện cộng từng phần tử tương ứng của hai mảng NumPy."
+    },
+    {
+      "id": "python-175",
+      "topicId": "matplotlib",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Tạo một ô phụ trong một hình có ba ô cạnh nhau và hai hàng ô phụ?",
+      "options": [
+        "ax1 = fig.add_subplot(3*2)",
+        "Tất cả đều sai",
+        "ax1 = fig.add_subplot(123)",
+        "ax1 = fig.add_subplot(231)",
+        "ax1 = fig.add_subplot(321)"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "2 hàng, 3 cột, ô đầu tiên được viết rút gọn là fig.add_subplot(231) (tương đương fig.add_subplot(2, 3, 1))."
+    },
+    {
+      "id": "python-176",
+      "topicId": "numpy",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Cú pháp để tạo mảng số thực là?",
+      "options": [
+        "Tất cả đều sai",
+        "arr = np.array([1, 2, 3, 4]).toFloat()",
+        "arr = np.array([1, 2, 3, 4], dtype = 'f')",
+        "arr = np.array([1, 2, 3, 4])"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Tham số dtype='f' chỉ định kiểu số thực (float32) trong NumPy. Hàm toFloat() không tồn tại, còn nếu không truyền dtype thì mảng sẽ mặc định là số nguyên (int)."
+    },
+    {
+      "id": "python-177",
+      "topicId": "matplotlib",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Tùy chỉnh màu trong biểu đồ cột của Matplotlib?",
+      "options": [
+        "Tham số color trong bar()",
+        "Tất cả đều sai",
+        "Tham số bar_color trong bar()",
+        "set_color()",
+        "customize_color()"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Trong Matplotlib, plt.bar(..., color=...) hoặc ax.bar(..., color=...) dùng để đặt màu cho các cột."
+    },
+    {
+      "id": "python-178",
+      "topicId": "matplotlib",
+      "difficulty": 1,
+      "type": "multiple-choice",
+      "prompt": "Làm thế nào để thêm chú thích cho biểu đồ?",
+      "options": [
+        "Tất cả đều sai",
+        "annotate()",
+        "add_annotation()",
+        "text()",
+        "add_text()"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Phương thức annotate() dùng để thêm chú thích (thường kèm mũi tên chỉ vào điểm dữ liệu cụ thể). Lưu ý: text() cũng chèn chữ lên biểu đồ tại tọa độ (x, y) nhưng không có cơ chế trỏ mũi tên."
+    },
+    {
+      "id": "python-179",
+      "topicId": "numpy",
+      "difficulty": 2,
+      "type": "multiple-choice",
+      "prompt": "Thực hiện phép nhân từng phần tử của hai mảng numpy a và b là?",
+      "options": [
+        "Tất cả đều sai",
+        "np.mult(a, b)",
+        "a * b",
+        "a.dot(b)",
+        "np.multiply(a, b)"
+      ],
+      "correctOptionIndex": 4,
+      "explanation": "Cả np.multiply(a, b) và a * b đều thực hiện phép nhân từng phần tử (element-wise) trong NumPy. a.dot(b) là tích vô hướng/nhân ma trận, còn np.mult() không tồn tại."
     }
   ]
 }
