@@ -24,6 +24,13 @@
   },
   "theory": [
     {
+      "id": "python-th-numpy-intro",
+      "topicId": "numpy",
+      "difficulty": 1,
+      "heading": "NumPy là gì?",
+      "content": "NumPy là thư viện Python dùng để tính toán với dữ liệu số. Kiểu dữ liệu chính là ndarray, tức mảng có thể có một hoặc nhiều chiều. NumPy cho phép thực hiện phép tính trên cả mảng chỉ với một biểu thức. Ví dụ, với a = np.array([1, 2, 3]), biểu thức a * 2 cho mảng [2, 4, 6]. Tên viết tắt thường dùng là np."
+    },
+    {
       "id": "python-th-numpy-01",
       "topicId": "numpy",
       "difficulty": 1,
@@ -96,6 +103,13 @@
       ]
     },
     {
+      "id": "python-th-matplotlib-intro",
+      "topicId": "matplotlib",
+      "difficulty": 1,
+      "heading": "Matplotlib là gì?",
+      "content": "Matplotlib là thư viện Python dùng để biến dữ liệu thành biểu đồ. Mô-đun matplotlib.pyplot cung cấp các lệnh tạo biểu đồ đường, cột và nhiều dạng biểu đồ khác. Tên viết tắt thường dùng là plt. Ví dụ, dùng biểu đồ đường để xem điểm thay đổi qua các tuần, hoặc biểu đồ cột để so sánh điểm giữa các lớp."
+    },
+    {
       "id": "python-th-matplotlib-01",
       "topicId": "matplotlib",
       "difficulty": 1,
@@ -166,6 +180,13 @@
       "commonMistakes": [
         "Truyền projection khi tạo Axes."
       ]
+    },
+    {
+      "id": "python-th-pandas-intro",
+      "topicId": "pandas",
+      "difficulty": 1,
+      "heading": "Pandas là gì?",
+      "content": "Pandas là thư viện Python dùng để đọc, xử lý và phân tích dữ liệu dạng bảng. DataFrame biểu diễn cả bảng có hàng và cột. Series biểu diễn một dãy giá trị có nhãn, chẳng hạn một cột điểm trong bảng. Ví dụ, dùng Pandas để đọc bảng điểm từ tệp CSV, lọc sinh viên đạt từ 8 điểm, điền dữ liệu thiếu và tính điểm trung bình theo lớp. Tên viết tắt thường dùng là pd."
     },
     {
       "id": "python-th-pandas-01",
